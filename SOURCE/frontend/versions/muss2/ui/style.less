@@ -1,0 +1,264 @@
+// The shared Web font named Segoe UI uses segoeuib (bold) even at weight 400.
+@font-face { font-family: 'V56 UI'; font-weight: 400; src: local('Segoe UI'), local('SegoeUI'); }
+.muss2-native-ui {
+  font-family: 'V56 UI', system-ui, Arial, sans-serif; font-size: 14px; line-height: 1.4; color: #e8e5dc;
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: #25242a; border: 1px solid #7f7762; padding: 6px 10px; }
+  button:disabled { cursor: default; opacity: .5; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #e1cc85; outline-offset: 1px; }
+  .selected, button[aria-pressed='true'] { border-color: #e9d09b; box-shadow: inset 0 0 8px #c19e4055; }
+  input, select { background: #16161a; border: 1px solid #8b877b; box-sizing: border-box; }
+}
+.muss2-portrait { position: fixed; top: 17px; left: 8px; width: 340px; height: 144px; pointer-events: auto;
+  &.compact { width: 136px; }
+  .vip-star-entry { position: absolute; left: 10px; top: 113px; width: 96px; height: 24px; padding: 0; background: transparent; border: 0; color: #eee; line-height: 24px; text-shadow: 0 1px 2px black; }
+  .hud-fold { position: absolute; left: 311px; top: 3px; width: 24px; height: 24px; border: 0; background: transparent; }
+  &.compact .hud-fold { left: 116px; top: 13px; width: 20px; }
+  span { position: absolute; text-align: center; white-space: nowrap; line-height: 28px; height: 28px; font-weight: 400; text-shadow: 0 1px 2px black; }
+  .hero-name { left: 119px; top: 1px; width: 188px; color: #eee; font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+  .hero-level, .hero-reset { top: 29px; width: 76px; color: #f8d148; font-size: 14px; }
+  .hero-level { left: 118px; }
+  .hero-reset { left: 199px; }
+  .hero-fps, .hero-ping { top: 58px; height: 26px; line-height: 26px; color: #62df58; font-size: 14px; }
+  .hero-fps { left: 118px; width: 56px; }
+  .hero-ping { left: 180px; width: 50px; }
+}
+.native-shortcuts { position: fixed; right: 12px; bottom: 68px; display: flex; gap: 8px; pointer-events: auto; }
+.muss2-panel { position: fixed; right: 24px; bottom: 85px; pointer-events: auto; background: #202026; border: 2px ridge #8d887b; box-sizing: border-box;
+  .panel-drag { height: 32px; background: #18181c; text-align: center; padding-top: 6px; box-sizing: border-box; cursor: move; color: #d8c395; }
+  .panel-close { position: absolute; right: 8px; top: 5px; padding: 0 8px; z-index: 2; }
+  h2 { font-size: 18px; color: #e8d295; margin: 8px 0 14px; }
+  .native-content { padding: 14px 20px; max-height: 418px; overflow-y: auto; }
+  .native-message { padding: 7px 14px; margin: 0; background: #1b1b20; color: #e6ce9d; max-height: 50px; overflow: auto; }
+  &.star-panel { border: 0; background: transparent; .panel-drag { background: transparent; position: absolute; left: 8px; top: 7px; width: 395px; z-index: 2; } }
+}
+.star-native { position: relative; width: 446px; background: url('/muss2/star_skin.png') 0 0 / 512px 2048px no-repeat;
+  .atlas-hit { background: transparent; border: 0; padding: 0; }
+  .atlas-action { background: transparent; border: 0; padding: 0; font-size: 13px; }
+  .star-wait { position: absolute; left: 105px; top: 45px; width: 325px; height: 329px; background: #121317; text-align: center; padding: 70px 15px 0; box-sizing: border-box; }
+  .star-steps { display: flex; justify-content: space-between; font-size: 12px; span { text-align: center; width: 20%; } }
+  .star-stat { font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 5px; span:last-child { white-space: nowrap; } }
+  .star-progress { background: #111; i { display: block; height: 100%; background: #eee3bd; } }
+  .star-points { font-size: 12px; }
+  .jewel-row { text-align: right; font-size: 12px; padding-right: 8px; &.selected { outline: 1px solid #d8be77; } }
+  input { font-size: 13px; text-align: center; }
+}
+.vip-plans { display: flex; gap: 12px; margin: 12px 0; button { display: grid; gap: 7px; width: 50%; min-height: 110px; } }
+.reset-options, .reset-actions { display: flex; gap: 12px; margin: 12px 0; button { flex: 1; } }
+.native-content { dl { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; } dd { margin: 0; color: #d9c694; text-align: right; } label { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
+.calendar table { border-collapse: collapse; width: 100%; font-size: 13px; th, td { border: 1px solid #56535a; padding: 5px; white-space: pre-line; overflow-wrap: anywhere; } }
+.muss2-bosses { position: fixed; top: 175px; right: 12px; display: flex; gap: 8px; pointer-events: auto;
+  article { width: 210px; background: #18191b; border: 1px solid #888; padding: 8px; font-size: 12px; } strong { display: block; color: #e6ce93; } progress { width: 100%; accent-color: #9b2727; }
+  ol { padding-left: 22px; margin: 5px 0; } li span { display: inline-block; min-width: 90px; } p { margin: 5px 0 0; }
+}
+@media (max-height: 580px) { .muss2-panel { bottom: 8px; } }
+// Keep all shortcuts together, clear of the desktop chat hit area.
+.extra-recall-entry { position: fixed; left: 12px; top: 165px; pointer-events: auto; }
+.extra-war-hud { position: fixed; left: 12px; top: 205px; pointer-events: auto; max-width: 260px;
+  article { background: #171719ed; border: 1px solid #817866; padding: 9px; margin: 7px 0; }
+  p { margin: 6px 0; }
+}
+.muss2-extra {
+  width: 560px;
+  .native-content { max-height: 420px; box-sizing: border-box; overflow-x: hidden; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border-bottom: 1px solid #575253; padding: 5px; text-align: left; overflow-wrap: anywhere; }
+  label { margin: 12px 0 6px; align-items: center; }
+  input, select { width: 100%; min-width: 0; padding: 5px; }
+  textarea { width: 100%; min-height: 90px; box-sizing: border-box; background: #151519; color: inherit; }
+  .extra-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+  .extra-pages { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  .extra-confirm { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 5px 3px 5px 0; }
+  .extra-confirm [role='status'] { color: #efd69a; }
+  .extra-item { display: inline-flex; align-items: center; gap: 6px; margin: 4px; vertical-align: middle; }
+  .extra-icon { position: relative; width: 32px; height: 32px; display: inline-block; .item-icon { width: 100%; height: 100%; object-fit: contain; } }
+  .extra-reward, .extra-invite { border: 1px solid #666053; padding: 10px; margin: 12px 0; }
+  .donation-qr { max-width: 100%; width: 280px; display: block; margin: 12px auto; }
+}
+
+.mu-mobile .muss2-stick {
+  position: fixed; width: clamp(68px, calc(24vh * var(--v56-scale,1)), calc(116px * var(--v56-scale,1))); aspect-ratio: 1; left: max(32px, env(safe-area-inset-left)); bottom: 80px;
+  border-radius: 50%; border: 2px solid #d4b976b0; pointer-events: none;
+  box-shadow: inset 0 0 0 3px #120e0ad9, inset 0 0 22px #070605b0, 0 2px 6px #080604b0;
+  background: radial-gradient(circle, #100f0d84 0 40%, #967d4840 41% 43%, #17151187 44% 70%, #75674eb0);
+  i { position: absolute; inset: 7%; }
+  i:before { content: ''; position: absolute; left: 46%; width: 8%; height: 8%; transform: rotate(45deg); border-left: 2px solid #f7d890; border-top: 2px solid #f7d890; }
+  i:nth-child(2) { transform: rotate(90deg); }
+  i:nth-child(3) { transform: rotate(180deg); }
+  i:nth-child(4) { transform: rotate(270deg); }
+  span { position:absolute; inset:30%; border-radius:50%; border:2px solid #eacd85; background:radial-gradient(circle at 36% 25%,#bdac7f,#674423 45%,#22190f 80%); box-shadow:0 2px 7px #000; }
+  .muss2-drag { position:absolute; inset:0; pointer-events:auto; touch-action:none; border-radius:50%; }
+}
+.mu-mobile {
+  .mobile-move-button { left:50%; transform:translateX(-50%); }
+  .muss2-portrait { transform:scale(.78); transform-origin:top left; top:5px; left:4px; }
+  .native-shortcuts { right:50%; transform:translateX(50%); bottom:66px; gap:4px; white-space:nowrap; }
+  .extra-recall-entry { top:122px; }
+  .muss2-panel { z-index:800; }
+  .hud:has(.muss2-panel) .mobile-controls { visibility:hidden; }
+}
+@media(max-width:720px) {
+  .mu-mobile .muss2-portrait:not(.compact) { transform:scale(.64); }
+  .mu-mobile .muss2-native-ui .native-shortcuts button { min-width: 0; padding-inline: 8px; }
+  .mu-mobile .native-shortcuts { bottom: 103px; }
+}
+
+// Keep both actions on screen on short landscape phones, including widths just above 760px.
+@media (max-height: 560px) and (orientation: landscape) {
+  .mu-mobile .ws-page {
+    .ws-card { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); gap: 10px; padding: 14px 17px; }
+    .ws-side { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; }
+    .ws-marker, .ws-headline, .ws-tab-desc, .ws-lead { display: none; }
+    .ws-tabs, .ws-side-actions { flex-direction: row; flex: none; }
+    .ws-side-actions { order: -1; padding: 0; margin: 0 auto 0 0; }
+    .ws-side-actions .ws-btn, .ws-tab { width: auto; padding: 8px 10px; white-space: nowrap; }
+    .ws-top { top: 10px; right: 14px; gap: 4px; }
+    .ws-language { width: 128px; }
+    .ws-main { padding: 0 12px 10px; }
+    &:has(.ws-card) .ws-logo { align-self: flex-start; margin-left: 10px; }
+  }
+}
+
+.muss2-login-expired {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(350px, 84vw); padding: 22px; box-sizing: border-box; text-align: center;
+  color: #f4dfb1; background: #151519f7; border: 1px solid #a6834f; pointer-events: auto;
+  box-shadow: 0 5px 24px #000a; font: 15px/1.5 'Segoe UI', Arial, sans-serif;
+  p { margin: 8px 0 16px; color: #ece6da; }
+  button { color: #20180b; background: #e7c78b; border: 1px solid #ffe1ad; border-radius: 3px; padding: 10px 16px; font: inherit; cursor: pointer; }
+}
+
+// The supplied V56 paintings use centred cover at all display ratios.
+.native-start, .app .loading-screen {
+  position: fixed; inset: 0; z-index: 1100; pointer-events: auto;
+  background: #000 url('/muss2/loading.png') center / cover no-repeat;
+  .loading-art { display: none; }
+  .loading-bar-wrap { position: absolute !important; bottom: 3%; }
+}
+.native-start {
+  [role=progressbar] {
+    position: absolute; left: 50%; bottom: max(3%, min(7.1vh, calc(50% - 24.1vw)));
+    width: min(90vw, max(48vw, 85.33vh)); height: 2px; transform: translateX(-50%);
+    background: #4d3e29;
+    div { height: 100%; background: #ffe4aa; transform-origin: left; box-shadow: 0 0 6px #ed9738; transition: transform .25s linear; }
+  }
+  a { position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); color: #f6e1ae; background: #110f0de8; padding: 8px 16px; }
+}
+
+// PartyUI.dll uses the first 225 columns for stone, two frame strips
+// and three 108x29 button states at x=768.
+.muss2-native-ui {
+  .native-shortcuts button, .extra-menu button, [data-panel=party] .native-content button:not(.party-row) { position: relative; }
+  .native-shortcuts button, .extra-menu button, [data-panel=party] button:not(.party-row) {
+    isolation: isolate; background: #131312; border: 0; min-width: 74px;
+    font: 600 12px/17px system-ui, sans-serif; color: #ebebeb; text-shadow: 0 1px 1px #000;
+    &::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+      background: url('/muss2/party_skin.png') 83.843% 0 / 948.148% 1765.517% no-repeat;
+    }
+    &:hover:not(:disabled)::before { background-position-y: 6.004%; }
+    &:active:not(:disabled)::before { background-position-y: 12.008%; }
+  }
+  [data-panel=party] {
+    width: 320px; padding: 7px; border: 0; background: #202026; color: #ebebeb; font-size: 13px;
+    .panel-drag { font: 700 14px/26px system-ui, sans-serif; height: 26px; padding: 0; color: #ebebeb; white-space: pre; }
+    &[data-centered=true] { inset: 0; margin: auto; }
+    > [data-no-drag] { height: calc(100% - 26px); }
+    button.panel-close:not(.party-row) { top: 9px; right: 11px; min-width: 21px; width: 21px; padding: 0; height: 21px; }
+    .native-content { padding: 4px 7px 10px; max-height: 100%; scrollbar-width: thin; scrollbar-color: #706a64 #1d1919; }
+    .party-row {
+      width: 100%; display: grid; grid-template-columns: 1fr 78px 44px; align-items: center;
+      height: 23px; padding: 0 5px; margin: 1px 0; background: #1414199b; border: none; text-align: center;
+      span:first-child { text-align: left; }
+      &.party-label { background: transparent; color: #ccc; font-size: 12px; }
+      &[aria-pressed=true] { background: #585863bb; box-shadow: none; }
+      &:hover:not(.party-label) { background: #666678aa; }
+    }
+    .party-location, .party-empty { border-bottom: 1px solid #7d7a8496; padding: 5px 0; font-size: 12px; margin: 0 0 6px; }
+    .party-empty { text-align: center; }
+    label { display: flex; gap: 8px; white-space: nowrap; }
+    input { background: #16161b; border: 0; }
+    h3 { font-size: 13px; }
+    .native-content > button:not(.party-row) { margin: 4px 3px 0 0; min-height: 25px; padding: 4px 10px; }
+    .native-content > button:last-child { margin-top: 8px; color: #ccc; }
+  }
+  .party-stone {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    i, b { position: absolute; background: url('/muss2/party_skin.png') no-repeat; }
+    i { width: 225px; top: 0; bottom: 0; left: 0; }
+    i + i { left: 225px; }
+    b { left: 0; right: 0; top: 0; height: 7px; background-size: 445.217% 512px; background-position: 32.242% 0; }
+    b + b { top: auto; bottom: 0; background-position: 64.483% -75px; }
+    &::before, &::after { content: ''; position: absolute; z-index: 1; top: 7px; bottom: 7px; width: 7px;
+      background: url('/muss2/party_skin.png') -512px 0 / 1024px 3413.333% no-repeat; }
+    &::before { left: 0; }
+    &::after { right: 0; background-position-x: -735px; }
+  }
+}
+
+// PartyUI miniRenderHook draws two columns of five at device-pixel size.
+// Keep the original scoped skill, hover and exit handlers on the same rows.
+.hud:has(.muss2-portrait) .party-list {
+  display: grid; grid-auto-flow: column; grid-template: repeat(5, 37px) / repeat(2, 97px);
+  width: 194px; height: 192px; box-sizing: border-box; padding-top: 4px;
+  transform: scale(var(--v56-scale,1)) !important;
+  font: 400 12px/16px 'V56 UI', system-ui, sans-serif;
+  background: #26262c url('/muss2/party_skin.png') no-repeat;
+  box-shadow: inset 0 0 0 1px #080609, inset 0 0 0 2px #594d40, inset 0 0 0 4px #151310;
+  .party-list-row {
+    position: relative; top: auto !important; width: 89px !important; height: 36px !important; margin: 0 4px;
+    &::before, &::after { content: ''; pointer-events: none; position: absolute; left: 5px; top: 25px; height: 3px; }
+    &::before { width: 80px; background: #100d11; box-shadow: 0 0 0 1px #100d11; }
+    &::after {
+      width: 80px;
+      background: repeating-linear-gradient(90deg,transparent 0 6.5px,#100d11 6.5px 8px),
+        linear-gradient(90deg,#962830 calc(var(--party-tenths) * 10%),#271f26 0);
+    }
+  }
+  .party-list-fill { inset: 0 !important; width: auto !important; height: auto !important; background: #121217a0;
+    &.far { background: #5b262a55; }
+    &.defense { background: #2d523055; }
+    &.hovered { background: #aaaaaa30; }
+  }
+  .party-list-back, .party-list-part:not(.party-list-exit) { display: none; }
+  .party-list-name { left: 5px !important; top: 5px !important; width: 79px !important; line-height: 16px; color: #ebebeb !important; }
+  .party-list-row:has(.far) .party-list-name { color: #aaa !important; }
+  .party-list-row:has(.party-list-exit) .party-list-name { width: 66px !important; }
+  .party-list-exit { left: 74px !important; top: 7px !important; }
+}
+@media (max-width: 900px), (max-height: 510px) {
+  .hud:has(.muss2-portrait) .party-list { transform: scale(calc(.74 * var(--v56-scale,1))) !important; }
+}
+@media (max-width: 660px) {
+  .hud:has(.muss2-portrait) .party-list { transform: scale(calc(.6 * var(--v56-scale,1))) !important; }
+}
+
+.app:has(.loading-screen, .native-start) .mobile-controls { visibility: hidden; }
+
+// Scale the complete artwork, including descendants and the pointer hit area.
+.hud:has(.muss2-portrait) {
+  .mobile-menu-cluster { transform-origin:right top; transform:scale(var(--v56-dock,1)); }
+  .mobile-move-button { transform-origin:center top; transform:translateX(-50%) scale(var(--v56-dock,1)); }
+  .mobile-skill-pad { bottom:calc(63px * var(--v56-scale,1)); transform:scale(var(--v56-dock,1)); transform-origin:bottom right; }
+  .mobile-picker-panel { transform:scale(min(1,var(--v56-scale,1))); }
+  .buff-bar, .map-name-banner { scale:min(1,var(--v56-scale,1)); }
+  .muss2-native-ui {
+    .muss2-portrait { transform:scale(var(--v56-dock,1)); transform-origin:top left; }
+    .native-shortcuts { transform-origin:right bottom; transform:scale(var(--v56-dock,1)); bottom:calc(68px * var(--v56-scale,1)); }
+    .spell-preview { transform:translateX(-50%) scale(min(1,var(--v56-scale,1))); transform-origin:top center; }
+    .extra-war-hud, .extra-recall-entry { transform:scale(var(--v56-dock,1)); transform-origin:left top; }
+    .v56-boss { transform:translateY(-50%) scale(var(--v56-dock,1)); transform-origin:center right; }
+  }
+}
+.mu-mobile .hud:has(.muss2-portrait) .muss2-native-ui {
+  .muss2-portrait { transform:scale(calc(.78 * var(--v56-dock,1))); }
+  .native-shortcuts { transform:translateX(50%) scale(var(--v56-dock,1)); transform-origin:center bottom; }
+  @media(max-width:720px){ .native-shortcuts { bottom:calc(105px * var(--v56-scale,1)); } }
+}
+.muss2-native-ui .interface-size {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin-bottom:9px; padding:4px; background:#0b0909bb; border:1px solid #554732; color:#edcd85;
+  output { width:52px; text-align:center; font-variant-numeric:tabular-nums; }
+  button { min-width:38px; min-height:30px; padding:3px 8px; border-color:#726446; background:#211c16; }
+  button:hover:enabled { color:#fff; background:#634825; }
+}

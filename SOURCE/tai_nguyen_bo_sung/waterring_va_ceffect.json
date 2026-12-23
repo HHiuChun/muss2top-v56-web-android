@@ -1,0 +1,40 @@
+{
+  "waterring": {
+    "original_texture_found": false,
+    "archives_checked": 54,
+    "replacement_source": "D:\\ChatGPT\\MU\\analysis\\web_v04\\reference\\Data\\item\\waternecklace.ozj",
+    "source_sha256": "d51ff9ea8c13353fe1ce8731487aaa59bb9003ced6d38a69169dce3783b15537",
+    "binding": "waterring.JPG uses a byte-identical alias of the supplied waternecklace.OZJ, no pixel edits",
+    "bmd_unchanged": true,
+    "new_glb_sha256": "cb0652896ca841930dd7c403962f9caf9fb82028005ff66ac55961570b8e0135",
+    "embedded_images": 2
+  },
+  "ceffect_textures": [
+    {
+      "path": "Data/item/newmesh/absolute02_swordrender.ozj",
+      "sha256": "15039ef0aa52b789a1a193e0ed63278b61e4bd8b972d60db3356b79f5ae0b871",
+      "bytes": 35238
+    },
+    {
+      "path": "Data/item/newmesh/black_gold_crom05.ozj",
+      "sha256": "071c1be59fd6df6ecc9cf492b355c339eba0db3d688db16a476e04a3df409065",
+      "bytes": 23326
+    },
+    {
+      "path": "Data/item/newmesh/blueeyeclaw_render.ozj",
+      "sha256": "87b5af888f795a52432dcd8cb8cf2566d58e16e92f7085207553d3c0ca86b722",
+      "bytes": 25612
+    },
+    {
+      "path": "Data/item/newmesh/fire_15frame_mono.ozj",
+      "sha256": "456c9db648f42b1fc8d15270cee387f111e144d10e262df76d5edd960787d422",
+      "bytes": 41583
+    },
+    {
+      "path": "Data/item/newmesh/hs_blueeyelancea02r.ozj",
+      "sha256": "3fa8c0f1d64988d7bfcceda96872e9d177945c5098d195cdd9baa2e5e45738e2",
+      "bytes": 14861
+    }
+  ],
+  "official_client_modified": false
+}

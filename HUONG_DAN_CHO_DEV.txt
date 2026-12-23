@@ -1,0 +1,139 @@
+﻿HƯỚNG DẪN WEB 0.10 CHO WINDOWS SERVER2012R2
+
+A. THÀNH PHẦN VÀ PHẠM VI
+- runtime/node.exe: Node18.20.8 x64 chính thức, kiểm tra SHA-256 và chữ ký OpenJS.
+- runtime/gateway.cjs: HTTP/static resource và WebSocket/TCP relay đã bundle.
+- dist và client-reference: tài nguyên từ 0.5 và engine 0.10 có joystick, mở /choi.html để chọn chế độ.
+- CAI_DAT_IIS: URL Rewrite2.1 và ARR3.0 x64 Microsoft, kèm nguồn/hash.
+- SOURCE: mã web 0.10, MU.Mobile và adapter Node; chỉ rebuild trên máy phát triển Windows mới.
+- Gói GitHub chỉ phục vụ web và Android. Bộ GS, DS, SQL và kiểm tra máy chủ được giữ riêng.
+- KIEM_TRA: kết quả local và bằng chứng lịch sử được ghi rõ thư mục riêng.
+
+Node18 là nhánh EOL. Đây là profile dùng với hệ điều hành cũ theo yêu cầu,
+không phải chứng nhận an toàn sản xuất hay hỗ trợ chính thức còn hiệu lực.
+Giữ gateway loopback và IIS/HTTPS phía trước. Có thể đặt HTTPS/reverse proxy
+trên một máy được hỗ trợ riêng nếu hạ tầng đã có; không mở relay tự do.
+
+B. CHẠY LOCAL TRÊN VPS
+1) Giải nén toàn bộ vào thư mục mới D:\MUSS2_WEB_2012R2, không chép vào client/GS.
+   Bảo đảm còn khoảng3GB trống, Windows Server2012R2 x64 đã cập nhật phù hợp.
+2) Mở PowerShell4.0 của Windows, chuyển vào thư mục vừa giải nén:
+     .\KIEM_TRA_2012R2.ps1
+   Muốn kiểm tra tất cả hash gốc, thực hiện TRƯỚC khi đổi tên miền/config:
+     .\KIEM_TRA_2012R2.ps1 -Full
+   Nếu chính sách PowerShell chặn script, dùng cơ chế chạy script được dev/VPS
+   cho phép; CHAY_WEB.cmd đã gọi PowerShell cho script cục bộ này.
+3) Chạy CHAY_WEB.cmd hoặc:
+     .\CHAY_WEB.ps1 -Port 57080
+   Giữ tiến trình này chạy, mở cửa sổ PowerShell khác:
+     .\KIEM_TRA_2012R2.ps1 -CheckRunning
+   /health phải báo runtime Node18 compatibility, tài nguyên và số phiên.
+4) Không cần Chrome trên VPS để chạy dịch vụ. Kiểm tra game trên trình duyệt
+   hiện đại của máy người chơi sau khi cấu hình HTTPS. IE trên VPS không phù hợp.
+5) Nếu node.exe không mở: đọc nguyên lỗi, kiểm tra đúng OS64-bit, bản cập nhật
+   hệ thống và antivirus. Không dùng NODE_SKIP_PLATFORM_CHECK, không đổi tên
+   EXE giả phiên bản, không tắt bảo vệ máy chỉ để ép chạy. Gửi lỗi cho dev xử lý.
+6) Ctrl+C chỉ dừng web Node. Không đóng GameServer/DataServer/SQL.
+
+C. CẤU HÌNH TÊN MIỀN
+1) Chọn tên miền thật, ví dụ play.tenmiencuaban.vn, trỏ DNS về VPS web.
+2) Trong thư mục gói chạy:
+     .\CAU_HINH_TEN_MIEN.ps1 -PublicOrigin https://play.tenmiencuaban.vn
+   Script chỉ sửa muss2.web.config.json và tạo IIS/site/web.config.
+   IP/cổng GS, serial, policy và dữ liệu game không thay đổi. Không cài IIS,
+   không chỉnh firewall/chứng chỉ/SQL, không tạo tài khoản hay sửa số dư.
+3) Nếu dùng cổng khác:
+     .\CAU_HINH_TEN_MIEN.ps1 -PublicOrigin https://play.tenmiencuaban.vn -Port 57081
+     .\CHAY_WEB.ps1 -Port 57081
+   Chọn cùng cổng cho task và proxy, tránh nhầm sang một tiến trình khác.
+4) Dev kiểm tra CS160.30.161.189:44405, GS55901, sub20 đúng cấu hình đang dùng.
+   GS55902 là mục Test lịch sử, chỉ dùng nếu server hiện tại thực sự cung cấp.
+   Không biến danh sách đích cho phép thành relay IP/cổng tùy ý.
+
+D. IIS8.5, URL REWRITE2.1, ARR3.0 VÀ HTTPS
+Thực hiện bằng tài khoản quản trị VPS; chưa có bước nào ở đây được chạy tự động.
+1) Trong Server Manager bật Web Server(IIS), Management Console, WebSocket Protocol.
+   Hoặc dùng PowerShell Administrator khi dev đã chốt thay đổi role:
+     Install-WindowsFeature Web-Server,Web-WebSockets,Web-Mgmt-Console
+   Nếu Windows yêu cầu nguồn role/cập nhật, dùng nguồn cài đặt chuẩn của VPS.
+2) Cài lần lượt hai MSI trong CAI_DAT_IIS: rewrite_amd64_en-US.msi trước,
+   requestRouter_amd64.msi sau. Kiểm tra chữ ký Microsoft và tải nguồn trong
+   CAI_DAT_IIS/downloads.json. Không cài bản x86 hoặc file từ nguồn không rõ.
+3) IIS Manager, chọn tên server > Application Request Routing Cache >
+   Server Proxy Settings: bật Enable Proxy. Preserve Host Header=true,
+   timeout ít nhất5 phút. Thiết lập proxy này có thể ảnh hưởng site khác;
+   dev kiểm tra các site đang chạy trước khi áp dụng. Không bật cache cho relay.
+4) Tạo site riêng, ví dụ MUSS2Web2012. Physical path PHẢI là:
+     D:\MUSS2_WEB_2012R2\IIS\site
+   Thư mục site chỉ chứa web.config proxy. KHÔNG trỏ IIS vào gốc gói, SOURCE,
+   client-reference, runtime, backend hoặc thư mục GameServer/SQL.
+5) App pool riêng, Integrated, No Managed Code; bật WebSocket cho site.
+   Site binding HTTP80 và HTTPS443 phải dùng đúng host đã chọn. Cài chứng chỉ
+   hợp lệ trong certificate store của Windows rồi gắn HTTPS binding/SNI.
+   Dùng chứng chỉ/TLS1.2 được trình duyệt chấp nhận; không bỏ kiểm tra chứng chỉ,
+   không hạ TLS cho client. Gói này không kèm chứng chỉ/private key/mật khẩu.
+6) Cho phép TCP80/443 theo firewall đang vận hành. Node57080 chỉ nghe loopback;
+   không mở cổng này ra Internet. VPS cần đi ra CS44405/GS55901 như cấu hình.
+7) Chạy gateway rồi kiểm tra từ máy ngoài qua tên miền. HTTP phải về HTTPS,
+   trình duyệt tạo WSS với status101. Cùng site/proxy phải chuyển được cả HTTP
+   asset và WebSocket, giữ nguyên query host/port, không cache handshake/traffic.
+8) Nếu IIS500.19: kiểm tra đã cài URL Rewrite/WebSocket và section được phép
+   ở site; không xóa cấu hình bảo mật để che lỗi. Nếu502.3/không vào form ID:
+   kiểm tra /health loopback, tiến trình Node, proxy, cổng, DNS/chứng chỉ và log IIS.
+   Nếu WSS403: kiểm tra Origin/tên miền/publicOrigin; không bỏ origin allowlist.
+9) Caddy/Docker của bộ0.5 thường dùng runtime/OS mới hơn nên không được dùng
+   làm bộ chạy mặc định trong profile2012R2 này. Chọn IIS hoặc proxy riêng phù hợp.
+
+E. TỰ KHỞI ĐỘNG KHI VPS REBOOT
+1) Sau khi chạy tay và nghiệm thu HTTPS, xem script:
+     .\DANG_KY_KHOI_DONG_CUNG_VPS.ps1
+   Script tạo task mới, từ chối ghi đè task có sẵn; chưa tự Start task.
+   Tài khoản chạy là NETWORK SERVICE, không dùng tài khoản quản trị game/SQL.
+2) Dev cấp quyền đọc/thực thi cần thiết cho NETWORK SERVICE trên runtime,
+   dist, client-reference và config của gói; không cấp quyền ghi/xóa vào GS/SQL.
+3) Dừng tiến trình web chạy tay để tránh trùng57080, rồi:
+     Start-ScheduledTask -TaskName 'MUSS2-Web-2012R2'
+   Kiểm tra task LastTaskResult, /health và WSS. Với cổng khác, truyền -Port
+   tương ứng khi đăng ký task. Task không tạo phiên game hay gửi lại giao dịch.
+4) Dừng riêng web:
+     Stop-ScheduledTask -TaskName 'MUSS2-Web-2012R2'
+   Muốn đổi release, dừng task cũ trước rồi đăng ký task tên mới với thư mục mới.
+   Không dừng SQL/GS/DS hoặc xóa tài khoản người chơi.
+
+F. NGHIỆM THU BẮT BUỘC TRÊN VPS ĐÍCH
+- KIEM_TRA_2012R2.ps1 chạy được bằng PowerShell4 trên OS6.3 thật, node version đúng.
+- HTTPS hợp lệ, WSS101, CS/sub và form đăng nhập đúng; người dùng đã giao dev
+  tự đăng nhập tài khoản thử. Gói không có credential hay tài khoản quản trị.
+- Lorencia, map86/88/89, model/cánh custom, CEffect, waterring và inventory/drop/held.
+- Nâng Sao: bốn loại ngọc, yêu cầu trùng, mất kết nối, thoát/chuyển sub; đối chiếu
+  GS/DS/SQL, bảo đảm không mất/nhân tài sản, không gửi lại giao dịch mù.
+- Reset/VIP/bank/party/shop, giá và tồn kho đúng VPS. Server quyết định số dư;
+  không giả snapshot/sửa SQL để làm màn hình báo thành công.
+- Giữ một VIP | ★, mọi patch cũ, việc loại bỏ Trấn Phái, credits/Ctrl+F8.
+- Waterring dùng alias nguyên byte của waternecklace gốc vì thiếu ảnh riêng;
+  hình học/UV giữ nguyên. Mã CEffect59 giữ default gốc, xương/bitmap thiếu bỏ qua.
+- Chạy NGHIEM_THU_TRONG_GAME.txt của 0.10; kiểm tra timeout, tải đồng thời, reboot
+  và health/log/tài nguyên trước khi mở cộng đồng. Chưa có các kết quả live này.
+
+G. BUILD LẠI VÀ QUAY LUI
+- VPS2012R2 chỉ chạy bộ đã build. Dùng máy phát triển Windows mới để build:
+     SOURCE\PREPARER_SOURCE.ps1 -BunPath C:\duong_dan\bun.exe
+  Giữ đúng bun.lock; frontend build bằng Vite như source gốc. Không xóa credits.
+- Node gateway có package/bun.lock riêng tại tools/muss2/node_runtime.
+  Dùng build_node.ps1 -BunPath ... -OutputFile <file mới>, chạy test bằng Node18,
+  nghiệm thu rồi mới thay runtime/gateway.cjs và cập nhật runtime_sha256.json.
+  Không sửa codec/endpoint policy để ép kết nối; không giả HWID/bỏ kiểm tra server.
+- Giữ các ZIP cũ ngoài thư mục chạy. Quay lui bằng cách dừng task web và chuyển
+  proxy về release đã nghiệm thu trên host tương thích. Bun0.5 cũ cần OS mới,
+  không chạy trực tiếp trên2012R2. Không hạ SQL hoặc cài lại GS/DS để đổi web.
+- Chưa chứng nhận full V56, VPS-only patch, Windows2012R2/IIS thật, tài khoản/SQL
+  thật, tải cộng đồng hay Linux/mobile. KIEM_TRA ghi rõ phạm vi local đã làm.
+
+H. NGUỒN CHÍNH THỨC
+Bun yêu cầu Windows10 1809+: https://bun.sh/docs/installation
+Node18.20.8: https://nodejs.org/dist/v18.20.8/SHASUMS256.txt
+Node18 EOL: https://nodejs.org/en/about/previous-releases
+OS check gốc Node18: https://github.com/nodejs/node/blob/v18.20.8/src/node_main.cc
+IIS WebSocket2012R2: https://learn.microsoft.com/en-us/iis/configuration/system.webserver/websocket
+ARR3: https://www.iis.net/downloads/microsoft/application-request-routing
+URL Rewrite2.1: https://www.iis.net/downloads/microsoft/url-rewrite

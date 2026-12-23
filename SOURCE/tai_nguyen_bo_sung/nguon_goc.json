@@ -1,0 +1,62 @@
+[
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\cape_of_death.bmd",
+    "relative": "item/custom/cape_of_death.bmd",
+    "sha256": "352bede42f85221d25e597461d56d7cc0df308edcb6b85a5cd9e4184d46add82"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\chaosin.ozt",
+    "relative": "item/custom/chaosin.ozt",
+    "sha256": "e9d0a936e51f2e3028b3e52c1b9ef9b493c22171a7229edba75c264557e2563a"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\chaosout.ozj",
+    "relative": "item/custom/chaosout.ozj",
+    "sha256": "edeff5d9be8e3c203b628b0ec746ccdd79cedaee9228ab50775db2a1b5ed3ae9"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\darkwingsxa.ozt",
+    "relative": "item/custom/darkwingsxa.ozt",
+    "sha256": "2f1640c3c8be403b13ae246366860c05762f404808b1aca9d73cfc6f87d8cdb9"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\darkwings_R.ozj",
+    "relative": "item/custom/darkwings_r.ozj",
+    "sha256": "9749556bbc580bc80f66de266060b5c0a859816ee713d6e6b89ee9237b62b582"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\FireWing_R.ozj",
+    "relative": "item/custom/firewing_r.ozj",
+    "sha256": "dbb0d032349caf151c33f4f2d4a139a58af58910d302ea42d4a9a5bfb89f7972"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\KF_deathsang.ozj",
+    "relative": "item/custom/kf_deathsang.ozj",
+    "sha256": "92c59748e6e3273be8a7bd715dab9b0e942c7a7a9434254e2efa121ba2eaf3c4"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\KF_Death_clka.ozt",
+    "relative": "item/custom/kf_death_clka.ozt",
+    "sha256": "7b47b7c20e248e0faa0d8c5874bc9e7967096e7da115ae264b5317df78fc4385"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\KF_Death_clkb.ozt",
+    "relative": "item/custom/kf_death_clkb.ozt",
+    "sha256": "866c1312c1bd772089eee982b5486478ce547ca32e97067de4e39c4e54bc6b6c"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\Wing200.bmd",
+    "relative": "item/custom/wing200.bmd",
+    "sha256": "2350cb8e82e628e6fcf4cff2cac0df7c3cfc626fc2b0be41e0df77384b12a96f"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\Wing201.bmd",
+    "relative": "item/custom/wing201.bmd",
+    "sha256": "d8c0fb12fc26103f33c1fcdcf4e2da16f74c16d80b2b90e0dc2b1463b7f19256"
+  },
+  {
+    "source": "D:\\NguyenDangDung\\JOB MU\\GET_MAIN\\ClientFile\\Data\\Item\\Custom\\Wing202.bmd",
+    "relative": "item/custom/wing202.bmd",
+    "sha256": "fa3810c72d65bd88803173a70dbe49589658d9666788aa2dff3617e019daf8ac"
+  }
+]

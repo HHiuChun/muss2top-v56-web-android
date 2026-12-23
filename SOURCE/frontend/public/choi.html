@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSS2.TOP | Season 2 Cổ Xưa</title>
+<link rel="preload" href="/muss2/loading.png" as="image">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #060504 url('/muss2/loading.png') center / cover no-repeat; min-height: 100vh; min-height: 100dvh; display: grid; align-items: end; font: 15px/1.3 'Segoe UI', Arial, sans-serif; text-align: center; color: #eddfbd }
+main { padding: 0 8px max(env(safe-area-inset-bottom), 2vh); text-shadow: 0 2px 4px #000 }
+nav { display: flex; justify-content: center; gap: clamp(4px,1.5vw,14px); margin-bottom: 3vh }
+a { color: #e1d1b6; text-underline-offset: 3px }
+nav a { display: block; min-width: min(26vw, 185px); padding: clamp(7px,1.45vh,15px) 12px; border: 1px solid #96794a; outline: 1px solid #0b0703; box-shadow: inset 0 0 1px 2px #080606, 0 2px 8px #000c; background: linear-gradient(#3c3837,#181615 52%,#252221); text-decoration: none; font: 600 clamp(13px,2.2vh,18px) 'Segoe UI',sans-serif; color: #ede6d4 }
+nav a:first-child { border-color: #ddbc79; color: #ffecb8; background: linear-gradient(#705333,#2c1c0e 52%,#492d11) }
+a:focus-visible, nav a:hover { outline: 2px solid #f4db93; filter: brightness(1.2) }
+footer { font-size: clamp(11px,1.85vh,14px) }
+@media (orientation:portrait) { body { background-size: 134% auto; background-position: center 35% } main { padding-bottom: 11vh } }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Chọn chế độ">
+<a id="online" href="/">Vào máy chủ PC</a>
+<a id="offline" href="/offline?version=MUSS2&amp;list=off">Thử Lorencia</a>
+<a id="skills" href="/offline?version=MUSS2&amp;list=off&amp;fxpreview=1&amp;class=darkwizard">Thử skill 3D</a>
+</nav><aside id="problem" role="alert" style="color:#ffd895;background:#100d0e"></aside>
+<footer>MUSS2.TOP &nbsp; · &nbsp; <a id="worlds" href="/online?version=MUSS2&amp;list=/muss2-serverlist.txt&amp;worlds=1">Cài đặt và ghi công</a> &nbsp; · &nbsp; Ctrl + F8</footer>
+</main>
+<script>
+if(location.hostname==='muss2.invalid'){
+ document.getElementById('online').href='/online?version=MUSS2&cs=160.30.161.189:44405&ws=wss://muss2.invalid&server=MUSS2.TOP&list=/muss2-serverlist.txt&mobile=1&nosw=1';
+ document.getElementById('offline').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
+ document.getElementById('skills').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
+ document.getElementById('worlds').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
+}
+const probe=document.createElement('canvas').getContext('webgl2');
+if(!probe){document.getElementById('problem').textContent='Chưa có WebGL 2. Hãy cập nhật Android System WebView hoặc dùng trình duyệt hỗ trợ WebGL 2.'}
+else{probe.getExtension('WEBGL_lose_context')?.loseContext()}
+</script>
+</body>
+</html>

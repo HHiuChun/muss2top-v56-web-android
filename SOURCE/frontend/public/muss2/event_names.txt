@@ -1,0 +1,16 @@
+//	#ID	 #Event Name
+	0	 "Blood Castle"
+	1	 "Devil Square"   
+	2	 "Chaos Castle"
+	3	 "Huyết Chiến Tử Địa"
+	4	 "Huyết Chiến Liên Minh"
+	5	 "Tử Thần Vệ Quân"
+	6	 "Rồng Đỏ"
+	7	 "Binh Đoàn Hoàng Kim"
+    8	 "Binh Đoàn Phù Thủy"
+	9	 "Sự Kiện Tầm Bảo"
+	10	 "Hỏa Ma Vương"
+	11	 "Đại Chiến Quỷ Vương"
+	12	 "Đại Chiến Huyết Ma Vương"
+	13	 "Chưa có tên (13)"
+end 

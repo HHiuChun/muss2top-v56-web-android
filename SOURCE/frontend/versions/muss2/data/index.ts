@@ -1,0 +1,27 @@
+import type {VersionData} from '@/version/contract';
+import { FULL_TILES } from '../../shared/maps/recipes';
+import {season6Data} from '../../season6/data';
+import {nativeAssets,nativeAssetPaths} from './assets';
+import samplers from './effect_samplers.json';
+
+// LoadData.cpp:119-126. The converter marks OZT layers BLEND except for
+// these nine fully opaque TGA images in the supplied model inventory.
+const opaqueTga = new Set(['volcano_of_stone','angelscroll01','sub_jerent_body','sub_jerent_colth',
+  'deasuler_hear2','big_magiction_cloth','big_magiction_accessories','tuls_bug','dkfurop']);
+const effectSamplers:Readonly<Record<string,string>> = samplers;
+export const nativeData:VersionData={...season6Data,
+  classicVisuals: true,
+  classicArt: {
+    // ZzzBMD.cpp:2308-2366. RenderPartObjectEffect:10128 reduces the shadow in Atlans.
+    shadow:{lift:5/100,opacity:world=>world===7?.2:1},
+    // ZzzObject.cpp:11065-11088. The first chrome sheet is drawn twice at +13.
+    chromeGains:[.2,.6,2],
+    maxSamples:16,maxAnisotropy:32,
+    linearModel:(name,alpha)=>!alpha && !opaqueTga.has(name.toLowerCase().replace(/\.(?:webp|ozt|tga)$/,'')),
+    effectSampler:file=>effectSamplers[file.toLowerCase().replaceAll('\\','/')],
+  },
+  // QeffectsGL.ini [Generic], Hue 0, Saturation 15, Lightness 3.
+  classicHsl: [0, .15, .03],
+  terrainTiles: { 0: FULL_TILES },
+  sceneArt: { loading: '/muss2/loading.png', hall: '/muss2/hall.png', characterMap: 74 },
+  assets:'./game-assets-muss2/',worlds:[...season6Data.worlds,56,87,89,90],borrows:{assets:season6Data.assets,ownAssets:new Set(nativeAssets),casePaths:nativeAssetPaths}};

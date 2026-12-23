@@ -1,0 +1,54 @@
+﻿MUSS2.TOP V56 • WEB VÀ ANDROID 0.10 • BẢN THỬ CHO DEV
+
+Cách mở trên Windows x64
+1. Giải nén toàn bộ ZIP vào thư mục mới, tách khỏi game và các gói cũ.
+2. Mở CHAY_WEB.cmd rồi giữ cửa sổ đó chạy.
+3. Vào http://127.0.0.1:57080/choi.html trên chính máy đó bằng Chrome hoặc Edge hiện đại.
+   Nếu chạy với cổng khác, thay 57080 bằng cổng đã chọn. Địa chỉ 127.0.0.1 chỉ dùng tại máy chạy web.
+4. Trên máy Android, dùng APK giao riêng. Không cần bật web để dùng APK.
+   Xem SOURCE/MU.Mobile/README.md để biết cách dựng APK và điều kiện thiết bị.
+
+Thử giao diện 0.10
+1. Mở Thử skill 3D để vào Lorencia với nhân vật mẫu. Dùng hai mũi tên trên thanh kỹ năng để chuyển trang. Dấu × tắt thanh thử.
+2. Mở Chức năng. Dùng − hoặc + ở hàng Giao diện. Mặc định trả tùy chọn kích thước về 100%. Tỉ lệ được lưu trên thiết bị, dùng chung với mục Interface size trong cài đặt.
+3. Bấm mũi tên thu gọn chân dung. Các cửa sổ và HUD giảm thêm 15% so với cỡ đã chọn. Mở rộng để bỏ mức giảm này. Khi thu nhỏ khung trình duyệt, kích thước giao diện cũng thích nghi. Kích thước thực tế còn phụ thuộc giới hạn màn hình.
+4. Mở Ngân hàng ngọc, Tài khoản, VIP, Reset, Lịch sự kiện, Shop Danh Vọng và CashShop. Chữ, hình, nút và vùng bấm phải cùng đổi cỡ. Cuộn dọc để xem hết nội dung. Các cửa hàng ngoại tuyến chỉ xem khung, không thực hiện giao dịch.
+
+Bản thử 0.9
+
+• Chọn Thử skill 3D ở /choi.html hoặc trong APK. Dùng hai nút mũi tên để xem 5 trang, mỗi trang 6 nút. Chờ nhân vật và tài nguyên tải xong. Thử lại một lần nếu hiệu ứng ngắn xuất hiện khi đang tải. Dấu × đóng thanh thử. Đạn có điểm ngắm ngoại tuyến và các phép hỗ trợ có thể tự nhắm vào nhân vật mẫu.
+• Dùng Chức năng để xem các cửa sổ. Có thể cuộn dọc hoặc vuốt phần nội dung dài. Tài khoản và các nhóm dịch vụ có cột chọn bên trái. Dấu ? trong ngân hàng nghĩa là chưa nhận số dư từ máy chủ. Không nhập thông tin tài khoản thật ở chế độ thử.
+• Mở XEM_GIAO_DIEN.html trong thư mục đã giải nén để xem ảnh chụp. Tài khoản, giao dịch và trận đánh thật vẫn cần nghiệm thu với đội phát triển.
+
+Thử hình ảnh nhanh
+- Chọn Thử skill 3D, chờ nhân vật xuất hiện rồi bấm Hellfire và Lightning. Bấm từng kỹ năng cách nhau vài giây để quan sát rõ.
+- Chọn Vào máy chủ PC để xem World56 và mở Sub PK. Nút VIP | ★ ở dưới chân dung khi vào game.
+- Kiểm tra offline không cần tài khoản. Chỉ dùng tài khoản kiểm thử do chủ hệ thống cấp khi nghiệm thu online.
+
+Cách kiểm tra
+- Web → Vào máy chủ PC → Sub PK (mã 20) → ID và mật khẩu → OK.
+  Khi chưa tải được tên kênh, mã 20 hiện là Server 21. Có thể vào thẳng đường dẫn /.
+  Đường dẫn /choi.html có cả chế độ thử và mục Cài đặt và ghi công.
+  APK 0.10 giao riêng dùng chung bản dựng giao diện với web. Mã phiên bản Android là 0.10.0.
+  Nếu đang mở bản cũ, đóng tab cũ rồi mở lại trong cửa sổ riêng tư.
+  Xem GIAO_DIEN_VA_DANG_NHAP.txt để biết phạm vi và cách kiểm tra.
+  Kết nối 160.30.161.189 qua CS 44405 và GS 55901. Giữ cấu hình mặc định.
+  Bản Android dùng TCP trực tiếp. Web dùng gateway cố định trên máy chạy web.
+- Thử Lorencia mở bản đồ với TestPlayer. Dùng joystick bên trái và nút kỹ năng bên phải
+  khi có kỹ năng. Chế độ thử không đăng nhập và không lưu tiến độ. Nên xoay màn hình ngang.
+  Lần đầu có thể mất một phút hoặc lâu hơn tùy GPU. Nhấn Back để về menu trên Android.
+- Trên thiết bị cảm ứng giao diện tự chuyển. PC dùng chuột và bàn phím như trước.
+  Giữ nguyên credits Ctrl+F8 và LICENSE. Giao diện nền còn một số nhãn tiếng Anh.
+- Gói kế thừa mã V56 web 0.5, bổ sung điều khiển chạm, màn hình chọn chế độ và Android WebView.
+  Chưa xác nhận đủ toàn bộ hành vi Windows, đăng nhập thật, HWID, giao dịch hoặc tải cộng đồng.
+  Không dùng APK test để phát hành chính thức. Giữ nguyên xác thực phiên và kiểm tra HWID.
+
+Triển khai
+Đọc HUONG_DAN_CHO_DEV.txt, DOI_CHIEU_CHUC_NANG.txt và NGHIEM_THU_TRONG_GAME.txt.
+Đây là bộ Windows Server 2012 R2 x64 dùng Node 18.20.8 đã hết hỗ trợ, kiểm tra cục bộ trên
+Windows 11. Chưa thử trên VPS 2012 R2 thật hoặc mở HTTPS công cộng. Chỉ đưa thư mục IIS/site
+ra ngoài qua IIS/ARR và HTTPS, không công khai cả gói dev, config, source hay backend.
+ZIP backend chỉ làm tham chiếu. Không cài đè client, GS, DS hay SQL. Không kèm khóa ký Android.
+
+Android 0.10.0
+Cài MUSS2TOP_V56_ANDROID_0_10_TEST.apk trên máy Android tương thích và mở game theo chiều ngang. Màn tải ban đầu có thể kéo dài hơn một phút. Nếu WebView hiện thêm hộp thoại Confirm Navigation sau khi bạn chọn Về menu, chọn Leave this page để hoàn tất. Không thoát giữa chừng khi đang chờ xác nhận giao dịch.

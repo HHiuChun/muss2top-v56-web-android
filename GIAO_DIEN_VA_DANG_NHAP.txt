@@ -1,0 +1,76 @@
+﻿MUSS2.TOP V56 • WEB 0.10 • GIAO DIỆN PC VÀ ĐĂNG NHẬP
+
+Những thay đổi của bản 0.10
+
+Kích thước và cửa sổ
+Khung tham chiếu màn hình ngang là 960 × 540. Tỉ lệ tự động theo cạnh hạn chế, từ 70% tới 100%, áp dụng cùng mức người chơi chọn. Bảng cao bị giới hạn để vừa màn hình trước khi giảm tỉ lệ. Khi phóng to, một số khu vực như cụm nút cảm ứng, thanh kỹ năng và cửa sổ chạm mép có giới hạn riêng để giữ nút đóng trong tầm bấm. Kích thước vùng bấm của cần di chuyển có mức tối thiểu. Khung nhập tài khoản và cảnh 3D độc lập với thay đổi cỡ HUD trong game.
+Hình nền CashShop sử dụng ingameshop/ingame_shopback.ozj đã có trong dữ liệu. Bố cục 640 × 429 của GameShop/NewUIInGameShop.h đặt danh mục bên trái, 3 × 3 gói ở giữa, số dư và kho bên phải. Shop Danh Vọng dùng khung NPC 190 × 429 và danh sách dọc để đọc giá kép. Số dư, giá, sản phẩm và xác nhận do máy chủ quyết định. Ảnh các ô hàng ghi Mẫu chỉ dùng cho kiểm thử, không kèm danh mục giả trong game.
+
+Vật liệu và bóng
+Đối chiếu ZzzObject.cpp dòng 11065 đến 11088 và ZzzBMD.cpp dòng 2308 đến 2366. Chế độ vật liệu cổ điển dùng hệ số lớp phản sáng đầu tiên 0,2 ở +11, 0,6 ở +12 và hai lần ở +13. Bốn ảnh chrome và shiny sử dụng chế độ lấy mẫu của PC. Máy mới mặc định dùng hiệu ứng vật phẩm Legacy. Cài đè giữ tùy chọn đã lưu. Bóng chiếu theo trục X, độ nâng 5 cm, giảm độ đậm ở Atlans và tăng độ xiên ở công thành. Vẫn dùng chiều cao nền, lọc đối tượng và xử lý chồng bóng của bộ dựng web. Thiết lập bóng tắt hoặc ánh sáng nâng cao có thể cho kết quả khác.
+
+Hiệu ứng và nghiệm thu
+Nhân vật mẫu dùng hoạt ảnh đánh khi xem trước kỹ năng. Inferno đổi độ sáng theo 15 nhịp. Ice Storm tạo một hạt năng lượng hoặc lửa theo từng nhịp rơi của mỗi mảnh băng. Không cấp kỹ năng, thay đổi trang bị hay gửi lệnh đánh trong chế độ này.
+Chưa chứng nhận mọi vật liệu, mọi bóng, kỹ năng, NPC, shop và hiệu ứng trên từng bản đồ trùng với ứng dụng Windows. Cần so sánh đồng thời cùng nhân vật, trang bị, động tác, bản đồ, cấu hình và thời điểm. Chưa thử điện thoại vật lý, tài khoản thật, giao dịch SQL, tải đông người hoặc máy chủ 2012 R2 thực. Giữ nguyên kiểm tra của máy chủ.
+
+
+Ảnh kiểm tra 0.10
+Mở XEM_GIAO_DIEN.html trong thư mục vừa giải nén để so sánh các cặp ảnh. Các ảnh chụp từ web và máy ảo Android 16 cho thấy hai mức 100% và 70%. Ở 1280 × 720, chiều rộng ngân hàng giảm từ 304 xuống khoảng 213 pixel. Ở 844 × 390, chiều rộng tương ứng khoảng 220 và 154 pixel. Dùng nút Mặc định để trở về 100% rồi mở rộng chân dung nếu đang thu gọn.
+Ảnh Android được chụp trong quá trình thử bản 0.10. Ảnh Lorencia, VIP và Nâng Sao chụp trước khi chỉnh hàng cuối của menu và ẩn cần điều khiển trong cửa hàng. Các ảnh thử tỉ lệ, ngân hàng, CashShop, kỹ năng và đăng nhập được chụp lại sau hai thay đổi này.
+Màn nhập ID và mật khẩu đã mở với Sub PK thật trên web và APK. Phản hồi khi bấm OK được thử bằng máy chủ mô phỏng. Danh sách người đóng góp trực tuyến trả về lỗi 403 trong lần kiểm tra này. Ghi công có sẵn vẫn mở bằng Ctrl+F8.
+
+Đối chiếu hình ảnh 0.9
+
+Vật liệu
+Đã rà 4.541 mô hình GLB trong bộ riêng cho MUSS2. Chế độ Classic chọn bộ lọc theo loại ảnh nguồn và danh sách ngoại lệ. Mã đọc của PC trong LoadData.cpp dùng lọc tuyến tính với JPEG và lấy điểm gần nhất với TGA. Các mô hình sau chuyển đổi có trường hợp không còn tên nguồn rõ ràng, nên vẫn phải suy ra theo độ trong suốt. Đã áp dụng 265 quy tắc lấy mẫu và lặp hoặc kẹp ảnh hiệu ứng có cấu hình rõ trong mã C++. Trường hợp mâu thuẫn giữ mặc định. Khi chưa lưu cấu hình, đặt mức khử răng cưa theo QeffectsGL.ini, tối đa 16 mẫu, lọc bất đẳng hướng tối đa 32. Mức thật tùy thiết bị. Nếu cài đè, kiểm tra lại các tùy chọn đồ họa đã lưu.
+
+Ánh sáng
+Bổ sung 47 tệp hình ảnh và ánh sáng bản đồ. KIEM_TRA/added_visuals.json lưu mã SHA-256. Crywolf (World35) đổi giữa ba bản ánh sáng theo gói trạng thái hòa bình, chiếm đóng hoặc chiến tranh. Kiểm thử thay đổi trạng thái dùng mô phỏng. Chưa kiểm chứng sự kiện thật. World31 có thêm tệp ánh sáng, chưa gắn chuyển tự động theo trạng thái công thành.
+
+Hiệu ứng
+Flame dùng ảnh lửa đơn, 6 hạt mỗi nhịp trong 40 nhịp theo ZzzEffect.cpp. Twister bám độ cao nền, trượt ảnh riêng từng lần tung chiêu trong 59 nhịp, có sét, khói, đá và vùng nền tối. Hellfire và Lightning kế thừa bản 0.8. Các nút khác gọi bộ hiển thị kỹ năng đang có. 30 nút là phạm vi thử ngoại tuyến. Một số phép còn phụ thuộc trang bị, hướng quay, hoạt ảnh của lớp nhân vật hoặc mục tiêu. Chưa xác nhận toàn bộ kỹ năng, nhịp hoạt ảnh hay màu sáng trùng từng khung hình của PC.
+
+Cửa sổ
+Dùng kích thước PC ở nơi có thông số và các lát ảnh viền từ giao diện hiện dùng. Bảng ngân hàng và Guild dùng TableBack. Các cửa sổ đổi, tinh luyện, chế tác và chuyển thuộc tính dùng khung hành trang. Các nhóm tài khoản, phúc lợi, tích tiêu, Gacha, nạp tiền, Hanzo và sự kiện có thanh chọn theo chức năng. Một số khung dùng lại cùng họa tiết, nội dung chữ và nút được bố trí cho trình duyệt và cảm ứng. Đã thử mở 16 cửa sổ dịch vụ tại 1280 × 720 và 844 × 390. Cửa sổ theo NPC, kho hàng và nội dung chỉ có khi đồng bộ cần kiểm tra trong game.
+
+Giới hạn
+Đây là bản thử cục bộ. Chưa so sánh trực tiếp từng khung với client PC chạy thật. Chưa xác nhận đủ các cửa sổ gốc, bóng, chất liệu, sương, hiệu ứng hạt, bản đồ tùy chỉnh và chuyển cảnh. Sảnh chọn nhân vật vẫn dùng bộ dựng trước. Không xác nhận tương đương 100% hoặc phù hợp phát hành cộng đồng. Không thay đổi client Windows, máy chủ hoặc SQL.
+
+
+Chạy CHAY_WEB.cmd và mở http://127.0.0.1:57080/choi.html trên máy chạy web. Chọn Vào máy chủ PC rồi chọn Sub PK. Nếu muốn đi thẳng tới màn hình tải của game, mở http://127.0.0.1:57080/ . Địa chỉ cục bộ chỉ hoạt động khi gateway đang chạy. Khi dùng IIS và HTTPS, thay phần đầu bằng tên miền của site. Cài vào thư mục mới, giữ nguyên bộ trước để quay lại. Sau khi thay bản, đóng các tab game cũ. Kiểm tra /build.json hiện mã muss2pc062e5. Có thể dùng cửa sổ riêng tư để loại trừ cache trình duyệt.
+
+Đăng nhập
+• Nút OK và Enter dùng chung thao tác đăng nhập. Đã sửa gói yêu cầu của MUSS2 theo SendRequestLogIn của client PC và hàm nhận của GameServer. Bản cũ nhầm mã phản hồi F1/01 làm mã gửi. Gói gửi đúng là F1/21, 69 byte trước lớp vận chuyển, hai trường ID và trường mật khẩu 20 byte. Giới hạn nhập trên form được giữ nguyên.
+• Khi chờ, cửa sổ hiện “Đang đăng nhập…”. Nếu máy chủ từ chối, cửa sổ báo lỗi bằng tiếng Việt. Khi không có phản hồi sau 15 giây, cửa sổ đóng kết nối đăng nhập đó và cho chọn lại máy chủ. Không tự gửi lại thông tin. Phản hồi đến từ kết nối cũ bị bỏ qua.
+• Tên Sub PK lấy từ danh sách ứng với cùng địa chỉ, cổng CS và WebSocket. Kênh số 20 vẫn được chọn bằng chính mã do CS trả về. Không sửa lớp vận chuyển, giới hạn điểm kết nối, cơ chế xác thực, HWID hay chính sách chống gian lận.
+
+Hình ảnh và thao tác
+• Năm ảnh gốc nằm trong Data/Interface/NoriaHUD của client V56. Đối chiếu mã SHA-256 với dist/muss2 và SOURCE/frontend/public/muss2 ở KIEM_TRA/pc-assets.json.
+• loading.png được dùng cho màn tải. hall.png là nền sảnh, giữ nhân vật và vòng chọn 3D, phóng to bằng chuột phải. Khung hình dùng cùng cách cắt giữa, giữ tỉ lệ gốc. Tỉ lệ ultrawide hoặc điện thoại dọc có thể cắt mép ảnh.
+• hud.png và star_skin.png dùng cho chân dung và bảng Nâng Sao. Có một nút VIP | ★ ở cả hai trạng thái. FPS đo tại trình duyệt. MS hiện -- nếu chưa có mẫu. party_skin.png dùng cho khung tổ đội và nút. Danh sách tổ đội nhỏ chia hai cột, mỗi cột tối đa năm thành viên. Nhấp dòng thành viên để xem tọa độ. Các thao tác loại hoặc rời nhóm phải được xác nhận.
+• Trang chọn chế độ, các phím tắt web, một số hộp thoại, cảnh 3D đăng nhập, ánh sáng, ngôn ngữ và điều khiển cảm ứng vẫn có thể khác PC. Đây là bản thử. Không coi việc so trùng file ảnh là xác nhận mọi màn hình, vật phẩm và hiệu ứng giống từng điểm ảnh.
+• Phần ghi công mở bằng Ctrl+F8. Cửa sổ gốc và màn chọn Worlds còn truy cập được ở Cài đặt và ghi công trên /choi.html. Không bỏ phần ghi công khi đóng gói.
+
+Nghiệm thu
+1. Kiểm tra ID và mật khẩu trống, thông báo đang chờ, nhấn liên tiếp chỉ phát một lần khi đang chờ. Dùng tài khoản thử của dev để xác nhận vào sảnh thật, chọn nhân vật và chuyển bản đồ. Tuyệt đối không lưu mật khẩu hoặc nội dung gói đăng nhập vào log.
+2. Dùng hai tài khoản thử riêng biệt trên PC và web, cùng kênh, kiểm tra hai nhân vật nhìn thấy nhau, chat, di chuyển, mời và rời tổ đội. So sánh HUD, bảng Nâng Sao, VIP và Reset. Chỉ thử giao dịch trên môi trường được phép. Làm tiếp NGHIEM_THU_TRONG_GAME.txt.
+3. Nếu lỗi, ghi lại mã build, thời điểm, thiết bị, trình duyệt, tên kênh, thông báo đã che ID và kết quả GS. Không giả lập HWID, bỏ kiểm tra hoặc tự động thử lại khi chưa biết kết quả.
+4. Dữ liệu kiểm tra ghi rõ các trường hợp máy chủ mô phỏng và máy chủ thật. Bản thử tại máy phát triển dừng ở màn nhập tài khoản trên kênh thật. Chưa xác nhận tài khoản, SQL, tải, VPS, HTTPS hoặc Windows Server 2012 R2 thực tế.
+
+Web và APK 0.10
+• Cùng mã game, màn tải, sảnh, chân dung, tổ đội và dữ liệu hiển thị. APK thêm lớp kết nối Android và nút cảm ứng. Có thể cài đè APK thử đã ký cùng khóa. Khóa thử chỉ dùng trên máy dựng.
+• Địa hình World1 và World7 đọc 54 tệp từ client chính thức, gồm dữ liệu nền, ánh sáng, vật thể và đường đi. Lorencia có thêm ô họa tiết số 10. Cấu hình hình ảnh mới ưu tiên chế độ cổ điển, giữ tùy chọn đã lưu.
+• Cánh 150, 151 và 152 có lần lượt 22, 22 và 20 điểm sáng bám xương. Không gắn thêm lên áo choàng 155 và 156. Các hiệu ứng vật phẩm đã tích hợp từ bản trước vẫn giữ nguyên.
+• Reset dùng bố cục và nút chọn theo HUD V56. VIP giữ bước xác nhận. Lịch dùng nền gốc, mỗi dòng tối đa sáu giờ và có cuộn khi quá dài. Bảng sát thương hiện tối đa năm người, có thu gọn và chuyển boss. Các bảng dịch vụ dùng chung khung đá, phần nội dung còn theo bố cục web.
+• Kết quả chấp nhận, từ chối và hết thời gian của nút OK dùng máy chủ mô phỏng. Tài khoản thật, giao dịch, thiết bị Android thật, nhiều người cùng kênh và VPS vẫn cần dev nghiệm thu.
+
+Android 0.10.0
+Cài MUSS2TOP_V56_ANDROID_0_10_TEST.apk trên máy Android tương thích và mở game theo chiều ngang. Màn tải ban đầu có thể kéo dài hơn một phút. Nếu WebView hiện thêm hộp thoại Confirm Navigation sau khi bạn chọn Về menu, chọn Leave this page để hoàn tất. Không thoát giữa chừng khi đang chờ xác nhận giao dịch.
+
+Bổ sung bản 0.8
+• Cảnh World56 có 276 bản ghi. Dựa trên tọa độ camera trong Main.exe và nhánh tương ứng trong ZzzScene.cpp, web dùng góc cố định, hai nửa bầu trời PC, mô hình thành, Chúa Tể cưỡi ngựa, quạ, mây và lửa rơi theo chu kỳ 8 giây. Đối chiếu tệp ở KIEM_TRA/scene_files.json. Chín bản ghi loại 82 trỏ tới Object83 không có trong dữ liệu hiện dùng, nên bỏ qua. Sảnh chọn nhân vật vẫn dùng nền và nhân vật 3D của bản trước.
+• Điều chỉnh đường chân trời và phép biến đổi màu HSL theo QeffectsGL.ini. Chế độ cổ điển là mặc định khi chưa lưu lựa chọn. Giữ tùy chọn đồ họa người chơi đã lưu, kể cả chế độ nâng cao. Giá trị chuẩn hóa và cách làm mờ màu ở vùng xám là xấp xỉ. Vẫn còn khác biệt ở vật liệu, sương, bóng, khói, cường độ sáng và nội suy hoạt ảnh.
+• Cửa sổ VIP theo khung 250 × 150, xếp hạng theo khung 300 × 220 với cột trái 80 đơn vị. Giữ xác nhận mua VIP. Dịch vụ và shop dùng họa tiết khung và nền từ giao diện game. Các bước thao tác, cỡ chữ, số cột, lựa chọn cảm ứng và một số cửa sổ vẫn khác Windows.
+• Hiệu ứng đã chỉnh lần này gồm Hellfire, hai dải sét Lightning và ánh sáng đi kèm. Thử skill 3D mở nhân vật mẫu ở Lorencia, không cấp kỹ năng hoặc vật phẩm, không gửi lệnh đánh, không ghi tiến độ. Ngoài hai hiệu ứng trên, có thể xem Twister, Evil Spirit, Flame và Inferno qua hệ thống hiển thị sẵn có. Bấm × để ẩn thanh thử. Không dùng chế độ này để đánh giá sát thương hoặc kết quả giao tranh trên server.
+• Chưa đối chiếu đồng bộ từng khung hình với PC chạy thật. Không coi ảnh mẫu và số bài kiểm thử là bằng chứng tương đương 100% hoặc sẵn sàng phát hành. Không thay đổi client PC, máy chủ hay cơ sở dữ liệu.
+

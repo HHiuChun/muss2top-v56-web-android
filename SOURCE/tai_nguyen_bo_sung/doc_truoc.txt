@@ -1,0 +1,4 @@
+﻿Bốn BMD custom và tám texture này lấy từ source client lịch sử đúng cấu hình CustomWing.
+Chỉ bổ sung cho quá trình chuyển đổi web, không chép vào client Windows chính thức.
+nguon_goc.json ghi nguồn và SHA-256. Runtime web dùng GLB đã nhúng texture trong dist/game-assets-muss2.
+Không có renderer CEffect trong phần source hiện được cung cấp.

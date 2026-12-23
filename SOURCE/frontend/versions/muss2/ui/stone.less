@@ -1,0 +1,97 @@
+.v56-stone {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+}
+.muss2-native-ui {
+  .native-shortcuts { align-items: center; }
+  .native-shortcuts button.reset-emblem {
+    width: 72px; min-width: 0; height: 35px; padding: 0; color: transparent; text-shadow: none; background: transparent;
+    &::before { background: url('/muss2/hud.png') 53.125% 94.222% / 400% 825.806% no-repeat; }
+    &:hover:not(:disabled)::before { filter: brightness(1.2); background-position-y: 94.222%; }
+    &:active:not(:disabled)::before, &[aria-pressed=true]::before { background-position: 87.5% 94.222%; }
+  }
+  .v56-frame:not([data-panel=party]) {
+    isolation: isolate; border: 0; color: #ececec; text-shadow: 0 1px 1px black;
+    .panel-drag { margin: 7px 8px 0; font: 700 15px/28px 'V56 UI',sans-serif; height: 28px; color: white; padding: 0; }
+    .panel-drag, button:not(.reset-choice) {
+      background: #101010 url('/muss2/calendar.png') 63.21% 42.975% / 478.5% 1828.57% no-repeat; border: 0;
+    }
+    button:not(.reset-choice) {
+      &:hover:enabled { background-position-y: 48.967%; }
+      &:active:enabled { background-position-y: 54.958%; }
+      &.selected, &[aria-pressed=true] { color: #ffdb77; outline: 1px solid #dcc388; }
+    }
+    .panel-close { top: 9px; right: 11px; width: 24px; height: 24px; padding: 0; font: 700 18px/23px sans-serif; }
+    .native-message { position: absolute; bottom: 6px; left: 10px; right: 10px; max-height: 40px; font-size: 12px; }
+    .native-content { margin: 5px 12px; padding: 10px; background: #0c0b10ad; max-height: 395px; scrollbar-width: thin; box-sizing: border-box; }
+    &[data-kind=reset] {
+      .panel-drag { height: 19px; font-size: 11px; line-height: 19px; }
+      .panel-close { top: 9px; right: 9px; font: 700 12px/15px sans-serif; width: 16px; height: 15px; }
+      .native-message { top: 100%; bottom: auto; font-size: 10px; padding: 4px; text-align: center; }
+    }
+    &[data-kind=calendar] .native-message { font-size: 12px; line-height: 16px; padding: 3px; bottom: 7px; max-height: 16px; }
+  }
+  .reset-frame {
+    font: 600 10px/15px 'V56 UI',sans-serif;
+    .reset-left, .reset-info { position: absolute; top: 32px; height: 134px; background: #08080bb5; box-shadow: inset 0 0 0 1px #615e5c; }
+    .reset-left {
+      left: 13px; width: 92px;
+      strong { position: absolute; left: 7px; top: 5px; color: #f2d9a3; }
+      strong + strong { top: 53px; }
+    }
+    .reset-info {
+      left: 112px; width: 187px; padding: 6px 7px; box-sizing: border-box;
+      div { display: flex; justify-content: space-between; }
+      b { color: #e8c67a; }
+    }
+    button.reset-choice {
+      position: absolute; left: 16px; width: 86px; height: 15px; background: transparent; border: 0;
+      padding: 0 3px; text-align: left; box-shadow: none; white-space: nowrap;
+      i { display: inline-block; vertical-align: -1px; width: 10px; height: 10px; margin-right: 4px; background: url('/muss2/hud.png') no-repeat; background-size: 2133.333%; }
+      &[aria-pressed=true] { background: #ffffff25; color: #f7d889; }
+      &:hover { background: #ffffff15; }
+    }
+    .reset-actions { position: absolute; top: 172px; left: 51px; display: flex; gap: 10px; margin: 0;
+      button { width: 100px; height: 20px; padding: 0; }
+    }
+  }
+  .v56-calendar {
+    text-align: center; margin: 4px 30px; font: 600 14px/20px 'V56 UI',sans-serif;
+    header, article { display: grid; grid-template-columns: 224px 516px; }
+    header { background: #110f0e; color: #f0d8a7; }
+    main { position: absolute; left: 30px; top: 59px; bottom: 25px; right: 16px; overflow-y: auto; scrollbar-width: thin; }
+    article { background: #09090bc2; align-items: center; }
+    article:nth-child(even) { background: #1e1c1dc9; }
+    strong, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    section { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    time { width: 50px; color: #eee4bd; }
+    small { max-width: 120px; color: #9bcdea; }
+  }
+  .v56-boss {
+    position: fixed; z-index: 14; right: 8px; top: 50%; transform: translateY(-50%); width: 132px; height: 117px;
+    pointer-events: auto; isolation: isolate; background: #171717; color: white; font: 600 10px/12px Arial,sans-serif;
+    text-align: center; text-shadow: 0 1px 1px black; font-variant-numeric: tabular-nums;
+    > strong { display: block; font-size: 11px; line-height: 16px; margin-right: 10px; color: #f3cf7d; }
+    > div, span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    button { border: 0; padding: 0; width: 16px; background: #171514; color: #e3c074; }
+    > button { position: absolute; right: 2px; top: 2px; width: 13px; }
+    &[data-mini=true], &[data-mini=true] button { width: 28px; height: 28px; font-size: 20px; }
+    nav { position: absolute; bottom: 100%; width: 100%; background: #191818; padding: 3px 0; }
+    nav button { height: 20px; margin: 0 1px; }
+    .boss-hp { position: relative; background: #261315; margin: 1px 4px; height: 11px; isolation: isolate; }
+    i { position: absolute; inset: 0; background: #ac292a; z-index: -1; }
+    .boss-score { display: flex; justify-content: space-between; padding: 0 5px; }
+    b { color: #fbd578; }
+    footer { position: absolute; inset: auto 1px 2px; color: #a3e3a1; }
+  }
+}
+
+// Keep the chat log from taking clicks on the portrait in short desktop windows.
+.muss2-portrait, .native-shortcuts { z-index: 15; }
+.muss2-native-ui [data-panel=party][data-centered=true] {
+  inset: 50% auto auto 50%; margin: 0; translate: -50% -50%;
+}
+
+// Leave an opened chat, focused input or a dragged window in the normal window stack.
+.hud:has(.muss2-portrait) .chat-window:has(.chat-log:not(.framed)):not(:focus-within) {
+  z-index: 11 !important;
+}

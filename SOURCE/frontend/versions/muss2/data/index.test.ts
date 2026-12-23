@@ -1,0 +1,18 @@
+import {expect,it} from 'vitest';
+import {nativeData} from './index';
+import {assetUrl} from '@/controllers/assets/resolveUrlToDataFolder';
+it('owns the custom terrain and tile files instead of borrowing absent Season 6 maps',()=>{
+ for(const world of [87,89,90]){
+  expect(assetUrl(nativeData,`World${world}/EncTerrain${world}.att`)).toBe(`./game-assets-muss2/World${world}/encterrain${world}.att`);
+  expect(assetUrl(nativeData,`World${world}/TileGrass01.OZJ`)).toBe(`./game-assets-muss2/World${world}/tilegrass01.ozj`);
+ }
+});
+
+it('uses the PC Lorencia ground and Arena flags, retaining all used texture slots',()=>{
+ for(const file of ['EncTerrain1.att','EncTerrain1.map','EncTerrain1.obj','TerrainLight.OZJ','TerrainHeight.OZB','TileGround02.OZJ','TileGround03.OZJ','TileGrass02.OZT','TileRock04.OZJ']){
+  expect(assetUrl(nativeData,'World1/'+file)).toBe('./game-assets-muss2/World1/'+file.toLowerCase());
+ }
+ expect(assetUrl(nativeData,'World7/EncTerrain7.att')).toBe('./game-assets-muss2/World7/encterrain7.att');
+ expect(nativeData.terrainTiles?.[0]?.[10]).toBe('TileRock04');
+ expect(nativeData.classicVisuals).toBe(true);
+});

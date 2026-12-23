@@ -1,0 +1,41 @@
+import { it, expect } from 'vitest';
+import { bossNumber, calendarRows, choiceTile, resetY, boardScale } from './layout';
+
+it('preserves native clock groups and draws six valid times on each row', () => {
+ const row = { index:0, revision:1,total:2, name:'Blood Castle', rule:'Mỗi ngày', hours:'00:00 03:00 06:00 09:00 12:00 15:00 18:00 24:00' };
+ const rows = calendarRows([row,{ ...row, name:'Công Thành Chiến T7',index:1 }]);
+ expect(rows).toHaveLength(1);
+ expect(rows[0].lines.map(l=>l.length)).toEqual([6,1]);
+ expect(rows[0].rule).toBe('');
+ expect(calendarRows([{ ...row, hours:'' }])[0].lines).toEqual([[]]);
+ expect(row.rule).toBe('Mỗi ngày');
+});
+it('uses the native reset row positions and boss number rules',()=>{
+ expect([0,1,2,3,4,5].map(resetY)).toEqual([51,68,101,116,131,146]);
+ expect([754,1250,1000000,1830000000].map(bossNumber)).toEqual(['754','1,25k','1m','1,83B']);
+ expect(boardScale(1600,900,450)).toBe(1);
+ expect(boardScale(844,390,450)*450).toBeLessThan(337);
+});
+
+it('uses the selected sprites in preference to the hover tiles',()=>{
+  expect([choiceTile(0,false,false),choiceTile(1,false,true),choiceTile(1,true,true)]).toEqual([0,1,2]);
+  expect([choiceTile(2,false,false),choiceTile(3,false,true),choiceTile(5,true,false)]).toEqual([3,4,5]);
+});
+
+import { pcPane } from './layout';
+it('fits BimNewUIVIP and BimNewUIRanking within the viewport',()=>{
+  expect(pcPane('vip',1280,720)).toEqual({width:250,height:150,scale:1.6});
+  const {width,height,scale}=pcPane('ranking',844,390);
+  expect([width,height]).toEqual([300,220]);
+  expect(scale*height).toBeLessThanOrEqual(365);
+  expect(pcPane('vip',320,240).scale*250).toBeLessThanOrEqual(310);
+});
+
+import { screenFactor } from './layout';
+it('reduces a short or narrow playfield uniformly, keeping the screen edges usable',()=>{
+ expect(screenFactor(1280,720)).toBe(1);
+ expect(screenFactor(960,540)).toBe(1);
+ expect(screenFactor(768,432)).toBeCloseTo(.8);
+ expect(screenFactor(844,390)).toBeCloseTo(390/540);
+ expect(screenFactor(320,200)).toBeGreaterThan(.6);
+});
