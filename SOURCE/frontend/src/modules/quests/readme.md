@@ -105,3 +105,12 @@ a reader `installNpcDialogue` hands it (`setDialogueOpenReader`): this file impo
 so `questLog.ts` cannot import it back.
 ### questLog.ts
 A quest key is `(group << 16) | number` (`dwQuestIndex`), also the key of `QuestProgress.bmd`.
+
+
+## Web 0.12
+
+The pushed-list profile takes offers from the destination of F6 03. Detached steps read uiType from QuestProgress.bmd, appear on the T tab, send selection zero and do not close NPC sessions. NPC selection uses a one-based choice. New accepted indices replace the older row of their group.
+
+## Web 0.13
+
+The native profile asks for updated counts after relevant item, skill, level and window changes. One timer per quest coalesces updates. New lists remove stale rows and late state responses cannot reinsert dropped quests.

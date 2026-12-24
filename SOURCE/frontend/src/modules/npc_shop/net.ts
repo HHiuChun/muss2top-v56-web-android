@@ -70,6 +70,15 @@ export function installNet(): void {
         Merchant.dropNpcTalk();
         events.openDoppelganger();
         break;
+      case NpcWindowResponseNpcWindowEnum.ElphisRefinery:
+      case NpcWindowResponseNpcWindowEnum.RefineStoneMaking:
+      case NpcWindowResponseNpcWindowEnum.RemoveJohOption:
+      case NpcWindowResponseNpcWindowEnum.CherryBlossomBranchesAssembly:
+        Merchant.dropNpcTalk();
+        Economy.openRefinery(p.Window === NpcWindowResponseNpcWindowEnum.ElphisRefinery ? 'elpis'
+          : p.Window === NpcWindowResponseNpcWindowEnum.RefineStoneMaking ? 'osbourne'
+          : p.Window === NpcWindowResponseNpcWindowEnum.RemoveJohOption ? 'jerridon' : 'blossom');
+        break;
       case NpcWindowResponseNpcWindowEnum.SeedMaster:
         // CSeedMasterMenuMsgBox / CSeedInvestigatorMenuMsgBox (WSclient.cpp:6503-6511).
         Merchant.dropNpcTalk();

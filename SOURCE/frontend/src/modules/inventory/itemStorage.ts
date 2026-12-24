@@ -33,6 +33,10 @@ export const CHAOS_CARD_WIRE_STORAGE = 9;
  */
 export const PET_TRAINER_WIRE_STORAGE = 5;
 
+// _define.h:189-193. These storage numbers differ from the Mix.bmd recipe table numbers.
+export const REFINERY_STORAGE = { elpis: 6, osbourne: 7, jerridon: 8, blossom: 10 };
+export const REFINERY_WIRE_STORAGES: readonly number[] = Object.values(REFINERY_STORAGE);
+
 /**
  * `STORAGE_TYPE::EXTRACT_SEED_MIX` .. `DETACH_SOCKET_MIX` (_define.h:181-184) / OpenMU `SeedCrafting` ..
  * `SeedUnmountCrafting`: the Seed Master's and the Seed Researcher's trays, the chaos machine's grid here.

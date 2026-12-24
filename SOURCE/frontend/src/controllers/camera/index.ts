@@ -82,6 +82,12 @@ let openingLevel = DEFAULT_CAMERA_LEVEL;
 /** `cameraKeepsView`: the view is zoomed, turned or tilted off the map's opening frame. */
 export const cameraView = observable({ moved: false });
 
+// Undefined retains the default Ctrl+wheel and Ctrl+middle drag bindings.
+let directCamera: boolean | undefined;
+export function setDirectCamera(enabled?: boolean): void {
+  directCamera = enabled;
+}
+
 /** Back to the map's opening frame: its level, the default heading, no tilt. */
 export function resetCamera(): void {
   level = openingLevel;
@@ -242,7 +248,7 @@ export function installCameraControl(
   window.addEventListener(
     'wheel',
     ev => {
-      if (!ev.ctrlKey || ev.target !== canvas) return;
+      if (!(directCamera ?? ev.ctrlKey) || ev.target !== canvas) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       if (ev.deltaY < 0) level--;
@@ -262,7 +268,7 @@ export function installCameraControl(
 
   if (canvas) {
     canvas.addEventListener('pointerdown', ev => {
-      if (ev.button !== 1 || !ev.ctrlKey) return;
+      if (ev.button !== 1 || (directCamera && ev.shiftKey) || !(directCamera ?? ev.ctrlKey)) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       dragPointer = ev.pointerId;
@@ -274,7 +280,7 @@ export function installCameraControl(
     });
 
     canvas.addEventListener('pointermove', ev => {
-      if (ev.pointerId !== dragPointer) return;
+      if (ev.pointerId !== dragPointer || directCamera === false) return;
 
       applyLook(
         ev.clientX - dragLastX,

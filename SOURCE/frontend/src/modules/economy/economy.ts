@@ -2,8 +2,10 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { t, type TextKey } from '../../i18n';
 import { makeObservable, observable, action, computed, runInAction } from 'mobx';
 import { prefetchItemIcons } from '../../controllers/assets/itemIconPack';
+import { storagePages } from '../inventory/storagePages';
 import { Bag } from '../inventory';
 import { Hero } from '../hero';
+import { tradeProfile } from './tradeProfile';
 import { Session } from '../session';
 import { addNotification } from '../chat';
 import { Social } from '../social/social';
@@ -13,12 +15,13 @@ import { Notices } from '../chat/notices';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { MsgBox, MsgWinCode } from '@/controllers/interface/msgWin';
 import { mixRecipes } from '@/controllers/assets';
-import { findFreeSlot } from '../inventory/inventoryFit';
 import { itemSize } from '../inventory';
+import { validLuckyIngredient } from '../chaos_mix/lucky';
 import { checkMix, isMixSource, recipeNameLines, type MixCheck } from '../chaos_mix/mixRecipes';
 import { socketsOf } from '@/controllers/item_rules';
 import {
   CHAOS_CARD_WIRE_STORAGE,
+  REFINERY_STORAGE,
   PET_TRAINER_WIRE_STORAGE,
   SEED_WIRE_STORAGES,
   MIX_SLOTS,
@@ -88,20 +91,33 @@ export const MAX_SHOP_TITLE = 26;
  * (`CChaosMixMenuMsgBox`), the Chaos Card Master opens the card one, the seed NPCs' menus the last four.
  */
 export const MIX_TYPE = {
+  senior: 3,
   regular: 0,
   chaosWeapon: 1,
   option380: 2,
   /** `MIXTYPE_TRAINER`, the Pet Trainer's Dark Horse / Dark Raven. */
   trainer: 4,
+  osbourne: 5,
+  jerridon: 6,
+  elpis: 7,
   chaosCard: 8,
+  blossom: 9,
   extractSeed: 10,
   seedSphere: 11,
   attachSocket: 12,
   detachSocket: 13,
+  luckyTrade: 14,
+  luckyRefine: 15,
 } as const;
 
 /** `GetMixStorageType` (MixMgr.cpp:1153-1186): the storage byte a tray moves items under; 3 otherwise. */
 const MIX_STORAGE: Readonly<Record<number, number>> = {
+  [MIX_TYPE.luckyTrade]: 15,
+  [MIX_TYPE.luckyRefine]: 16,
+  [MIX_TYPE.elpis]: REFINERY_STORAGE.elpis,
+  [MIX_TYPE.osbourne]: REFINERY_STORAGE.osbourne,
+  [MIX_TYPE.jerridon]: REFINERY_STORAGE.jerridon,
+  [MIX_TYPE.blossom]: REFINERY_STORAGE.blossom,
   [MIX_TYPE.chaosCard]: CHAOS_CARD_WIRE_STORAGE,
   [MIX_TYPE.trainer]: PET_TRAINER_WIRE_STORAGE,
   [MIX_TYPE.extractSeed]: SEED_WIRE_STORAGES[0],
@@ -182,7 +198,7 @@ export const Economy = new (class _Economy {
   /** `MIX_FINISHED`: what the last attempt did; the window stays locked until it is opened again. */
   mixResult: 'success' | 'failed' | 'refused' | null = null;
   /** `CSeedMasterMenuMsgBox` / `CSeedInvestigatorMenuMsgBox`: the seed NPC's menu, before its tray. */
-  seedMenu: 'master' | 'researcher' | null = null;
+  seedMenu: 'master' | 'researcher' | 'elpis' | 'osbourne' | null = null;
   /** The socket picked in the seed researcher's list (`m_SocketListBox`), -1 for none. */
   mixSocket = -1;
   /** `CreateOkMessageBox` after a refused mix: the level line it shows, or null. */
@@ -211,6 +227,7 @@ export const Economy = new (class _Economy {
   /** `CTradeMsgBoxLayout`: someone asked us to trade. */
   tradeRequest: { name: string } | null = null;
   private pendingTradeMoney = 0;
+  awaitingTradeMoney = false;
 
   // ---- personal shop (CNewUIMyShopInventory) -------------------------------
 
@@ -254,6 +271,7 @@ export const Economy = new (class _Economy {
       chaosTaxRate: observable,
       mixSockets: computed,
       tradeOpen: observable,
+      awaitingTradeMoney: observable,
       myTradeItems: observable,
       yourTradeItems: observable,
       yourTradeChanged: observable,
@@ -349,6 +367,7 @@ export const Economy = new (class _Economy {
   /** `NpcWindowResponse(VaultStorage)`: the warehouse opens next to the bag. */
   openVault(): void {
     runInAction(() => {
+      storagePages.setVault(storagePages.vaultExtended);
       this.vaultOpen = true;
       this.vaultUnlocked = false;
       MuWindows.setOpen('inventory', true);
@@ -357,9 +376,9 @@ export const Economy = new (class _Economy {
 
   setVaultItems(entries: { slot: number; item: Item }[]): void {
     runInAction(() => {
-      const items = emptyGrid(VAULT_SLOTS);
+      const items = emptyGrid(storagePages.vaultEnd);
       for (const entry of entries) {
-        if (entry.slot >= 0 && entry.slot < VAULT_SLOTS) items[entry.slot] = entry.item;
+        if (entry.slot >= 0 && entry.slot < items.length) items[entry.slot] = entry.item;
       }
       this.vaultItems = items;
     });
@@ -530,7 +549,41 @@ export const Economy = new (class _Economy {
     });
   }
 
-  /** `ReceiveTalk` 0x17 / 0x18 (WSclient.cpp:6503-6511): the Seed Master's or the Seed Researcher's menu. */
+  /** ReceiveTalk 0x11, 0x12, 0x13 and 0x16 (WSclient.cpp:6143-6168). */
+  openRefinery(npc: keyof typeof REFINERY_STORAGE): void {
+    if (this.mixOpen || this.mixPending) return;
+    if (npc === 'elpis' || npc === 'osbourne') {
+      runInAction(() => (this.seedMenu = npc));
+    } else {
+      this.openTray(MIX_TYPE[npc]);
+    }
+  }
+
+  openCastleTray(kind: 'senior'|'luckyTrade'|'luckyRefine') {
+    if(this.mixOpen||this.mixPending||Bag.pendingItemMove||Bag.pickedItem)return false;
+    this.openTray(MIX_TYPE[kind]);
+    return true;
+  }
+
+  get specialMix() {
+    return this.mixInventoryType===MIX_TYPE.senior ? 18 : this.mixInventoryType===MIX_TYPE.luckyTrade ? 51 :
+      this.mixInventoryType===MIX_TYPE.luckyRefine ? 52 : 0;
+  }
+
+  acceptsSpecial(item:Item) {
+    const {group,num}=item;
+    if(this.specialMix===18)return (group===12&&(num===30||num===31)&&(item.lvl??0)<=2)||(group===14&&num===31);
+    return validLuckyIngredient(this.specialMix,group,num);
+  }
+
+  get specialReady(){
+    const items=this.mixItems.filter((i):i is Item=>!!i);
+    if(!items.length||!items.every(i=>this.acceptsSpecial(i)))return false;
+    if(this.specialMix!==18)return items.length===1;
+    const packs=(n:number)=>items.reduce((sum,v)=>sum+(v.group===12&&v.num===n?(v.lvl??0)+1:0),0);
+    return packs(30)===3&&packs(31)===3&&items.filter(v=>v.group===14).length===30&&Hero.money>=1000000000;
+  }
+
   openSeedMenu(npc: 'master' | 'researcher'): void {
     runInAction(() => (this.seedMenu = npc));
   }
@@ -585,7 +638,8 @@ export const Economy = new (class _Economy {
    */
   mixAccepts(item: Item): boolean {
     if (this.mixResult || this.mixPending) return false;
-    return isMixSource(mixRecipes()?.[this.mixInventoryType] ?? [], item, this.mixCheck);
+    if(this.specialMix)return (this.specialMix===18||!this.mixItems.some(Boolean))&&this.acceptsSpecial(item);
+    return isMixSource(mixRecipes()?.[this.mixInventoryType] ?? [], item, this.mixCheck, this.mixInventoryType === MIX_TYPE.jerridon);
   }
 
   /**
@@ -660,6 +714,17 @@ export const Economy = new (class _Economy {
       return;
     }
 
+    const special=this.specialMix;
+    if(special){
+      if(!this.specialReady||Bag.pendingItemMove||Bag.pickedItem)return;
+      const current=this.mixItems.slice(), socket=Session.gsSocket;
+      const label=special===18?'Chế tạo vật phẩm thành chủ (1.000.000.000 Zen)':special===51?'Đổi vé may mắn':'Tinh luyện trang bị may mắn';
+      MsgBox.popUpMsgWin(MsgWinCode.ConfirmMix,label,()=>{
+        if(socket===Session.gsSocket&&this.mixOpen&&special===this.specialMix&&this.specialReady&&!this.mixResult&&
+           !Bag.pendingItemMove&&!Bag.pickedItem&&current.every((v,i)=>v===this.mixItems[i]))this.sendMix(special,0);
+      });
+      return;
+    }
     const check = this.mixCheck;
     if (check.requiredZen > Hero.money) {
       Social.errorMessage(t('chaos.notEnoughZen'));
@@ -729,7 +794,7 @@ export const Economy = new (class _Economy {
       const { w, h } = itemSize(item);
       return [{ slot, width: w, height: h }];
     });
-    return findFreeSlot(occupied, InventoryConstants.InventoryRows, width, height) >= 0;
+    return storagePages.bagSpace(occupied, width, height) >= 0;
   }
 
   /** `ItemCraftingResult` (0x86). */
@@ -800,6 +865,7 @@ export const Economy = new (class _Economy {
   private closeTradeState(): void {
     this.returnPickedFrom(StorageKind.Trade);
     this.tradeOpen = false;
+    tradeProfile?.wait.reset();
     this.myTradeItems = emptyGrid(TRADE_SLOTS);
     this.yourTradeItems = emptyGrid(TRADE_SLOTS);
     this.yourTradeChanged = new Set();
@@ -810,6 +876,7 @@ export const Economy = new (class _Economy {
     this.tradePartner = null;
     this.tradeRequest = null;
     this.pendingTradeMoney = 0;
+    this.awaitingTradeMoney = false;
     if (this.prompt?.kind === 'trade-money') this.prompt = null;
   }
 
@@ -883,6 +950,8 @@ export const Economy = new (class _Economy {
   setTradeMoney(amount: number): void {
     if (!this.tradeOpen) return;
 
+    if (tradeProfile && (this.awaitingTradeMoney || !Number.isSafeInteger(amount) || amount < 0 ||
+        amount >= tradeProfile.moneyLimit)) return;
     if (amount > Hero.money + this.myTradeMoney) {
       addNotification(t('notify.notThatMuchZen'), 'error');
       return;
@@ -891,6 +960,7 @@ export const Economy = new (class _Economy {
     if (this.myTradeConfirm) this.setMyConfirm(false);
 
     this.pendingTradeMoney = amount;
+    if (tradeProfile) runInAction(() => { this.awaitingTradeMoney = true; });
 
     const packet = SetTradeMoneyPacket.createPacket();
     packet.Amount = amount;
@@ -900,6 +970,9 @@ export const Economy = new (class _Economy {
   /** `TradeMoneySetResponse` (0x3A 0x01). */
   tradeMoneyAccepted(): void {
     runInAction(() => {
+      if (tradeProfile && !this.awaitingTradeMoney) return;
+      this.awaitingTradeMoney = false;
+      tradeProfile?.wait.change();
       this.myTradeMoney = this.pendingTradeMoney;
     });
   }
@@ -908,6 +981,7 @@ export const Economy = new (class _Economy {
   partnerTradeMoney(amount: number): void {
     const afterAccept = this.myTradeConfirm;
     runInAction(() => {
+      tradeProfile?.wait.change();
       this.yourTradeMoney = amount;
       this.myTradeConfirm = false;
       this.yourTradeConfirm = false;
@@ -917,6 +991,8 @@ export const Economy = new (class _Economy {
 
   /** `AlertTrade`: our own accept checkbox. */
   setMyConfirm(checked: boolean): void {
+    if (checked && (this.awaitingTradeMoney || (tradeProfile &&
+        (tradeProfile.wait.remaining() > 0 || Bag.pickedItem || Bag.pendingItemMove)))) return;
     if (!this.tradeOpen) return;
 
     runInAction(() => {
@@ -927,6 +1003,7 @@ export const Economy = new (class _Economy {
     });
 
     const packet = TradeButtonStateChangePacket.createPacket();
+    tradeProfile?.prepareButton(packet.buffer);
     packet.NewState = checked
       ? TradeButtonStateEnum.Checked
       : TradeButtonStateEnum.Unchecked;
@@ -940,6 +1017,9 @@ export const Economy = new (class _Economy {
 
   /** `ProcessToReceiveYourConfirm` (0x3C). */
   partnerConfirm(state: number): void {
+    if (tradeProfile && state === 0 && Bag.pendingItemMove?.fromStorage === StorageKind.Trade &&
+        Bag.pendingItemMove.toStorage !== StorageKind.Trade) state = 2;
+    if (state === 2) tradeProfile?.wait.change();
     runInAction(() => {
       switch (state) {
         case 0:
@@ -963,7 +1043,9 @@ export const Economy = new (class _Economy {
     if (!this.tradeOpen) return;
     if (Bag.pickedItem) return;
 
-    Session.sendToGS(TradeCancelPacket.createPacket().buffer);
+    const packet = TradeCancelPacket.createPacket().buffer;
+    tradeProfile?.prepareButton(packet);
+    Session.sendToGS(packet);
   }
 
   /** `TradeFinished` (0x3D): the window always closes, the reason varies. */

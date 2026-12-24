@@ -294,7 +294,8 @@ export function useMapDrag(
   mapSize: number,
   scale: number,
   rotation: number,
-  setPan: React.Dispatch<React.SetStateAction<MapPan>>
+  setPan: React.Dispatch<React.SetStateAction<MapPan>>,
+  onTap?: () => void
 ): {
   dragging: boolean;
   handlers: Pick<
@@ -303,12 +304,14 @@ export function useMapDrag(
   >;
 } {
   const [dragging, setDragging] = useState(false);
-  const held = useRef<{ id: number; x: number; y: number } | null>(null);
+  const held = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
 
   const end = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (held.current?.id !== e.pointerId) return;
+    const h = held.current;
+    if (!h || h.id !== e.pointerId) return;
     held.current = null;
     setDragging(false);
+    if (e.type === 'pointerup' && !h.moved && Math.hypot(e.clientX - h.x, e.clientY - h.y) <= 5) onTap?.();
   };
 
   return {
@@ -317,12 +320,14 @@ export function useMapDrag(
       onPointerDown: e => {
         if (e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        held.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        held.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
         setDragging(true);
       },
       onPointerMove: e => {
         const h = held.current;
         if (!h || h.id !== e.pointerId) return;
+        if (onTap && !h.moved && Math.hypot(e.clientX - h.x, e.clientY - h.y) <= 5) return;
+        h.moved = true;
         const d = dragToPan(e.clientX - h.x, e.clientY - h.y, mapSize, scale, rotation);
         h.x = e.clientX;
         h.y = e.clientY;

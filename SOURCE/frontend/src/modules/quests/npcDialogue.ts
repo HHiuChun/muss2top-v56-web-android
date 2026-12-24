@@ -225,7 +225,7 @@ export function answerNpcDialogue(index: number): void {
     runInAction(() => {
       state.busy = true;
     });
-    selectQuest(questKeyNumber(answer.result), questKeyGroup(answer.result));
+    selectQuest(questKeyNumber(answer.result), questKeyGroup(answer.result), index + 1);
     return;
   }
 

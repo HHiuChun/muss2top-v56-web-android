@@ -1,0 +1,59 @@
+.muss2-native-ui .muss2-panel.pc-desktop {
+  font: 600 9px/12px 'V56 UI', sans-serif;
+  color: #e4e2d8;
+  text-shadow: 0 1px 1px #000;
+  .panel-drag {
+    width:100%; display:grid; align-items:center; font-size:9.5px;
+    span:last-child { padding-inline: 15px; }
+  }
+  button:not(.panel-close) {
+    box-sizing:border-box; width:100%; height:auto; min-height:20px;
+    padding: 3px 4px; white-space:normal; line-height:11px; overflow-wrap:anywhere;
+    &:hover:enabled, &[aria-pressed=true] { color:#ffda63; }
+    &[aria-pressed=true] { box-shadow:inset 0 0 0 1px #b68a43; }
+  }
+  nav {
+    box-sizing:border-box; padding:1px 8px 8px; display:flex; flex-direction:column;
+    position:absolute; top:24px; bottom:0; gap:2px;
+    .pc-services { margin-top:auto; color:#efc382; }
+  }
+  .pc-reading, .pc-settings {
+    position:absolute; inset:26px 9px 10px auto; overflow:auto; overscroll-behavior:contain;
+    scrollbar-width:thin; scrollbar-color:#75603c #0d0c0a; padding-right:3px; overflow-wrap:anywhere;
+  }
+  .pc-reading {
+    line-height:13px; font-weight:500;
+    p { margin:0 0 3px; }
+    .pc-note { color:#ccb381; font-size:8.5px; border-bottom:1px solid #5a503d; padding-bottom:4px; margin-bottom:6px; }
+    .pc-emphasis { font-weight:700; color:#ffdc70; margin-top:5px; }
+  }
+  .pc-settings {
+    display:flex; flex-direction:column; gap:5px;
+    > * { flex:none; }
+    > button:not(.panel-close) { min-height:24px; }
+    p { margin:2px 0; }
+    strong { color:#fedf92; text-align:center; }
+    .pc-fps { display:flex; gap:4px; button { min-width:0; } }
+    .interface-size {
+      display:grid; grid-template-columns: 1fr 1.5fr 1fr; gap:3px; margin-bottom:0;
+      span,button:last-child { grid-column:1/-1; text-align:center; }
+      output { width:auto; }
+      button { min-width:0; }
+    }
+  }
+}
+.pc-input-notice {
+  position:absolute; z-index:850; left:50%; top:17%; transform:translateX(-50%);
+  font:600 14px/1.4 'V56 UI',sans-serif; color:#ffdd8a; text-align:center;
+  pointer-events:none; padding:4px 12px; background:#0b0907ba; text-shadow:1px 1px 2px #000;
+}
+
+.pc-mask-stats .character-info [data-stat-value=true],
+.pc-mask-names .name-tag[data-other-player=true] .line[data-name=true] {
+  color:transparent !important;
+  text-shadow:none !important;
+  > * { visibility:hidden; }
+  &::before { content:'***'; position:absolute; inset:0; text-align:center; color:#dfce9e; }
+}
+.pc-mask-names .name-tag[data-other-player=true] .line[data-name=true] { position:relative; }
+.pc-hide-notices .hud .notices, .pc-hide-hints .hud .slide-help-lane { visibility:hidden; }

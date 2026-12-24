@@ -35,7 +35,7 @@ const SLOT_HEIGHT = BOX_HEIGHT * SLOT_SCALE;
  * you stand wants. A tap on the ground clears the request again
  * (`playerControllerSystem`) - the touch stand-in for letting the button go.
  */
-function castSkill(number: number): void {
+export function castSkill(number: number, focus = Ecs.world?.attackTarget): void {
   const world = Ecs.world;
   const hero = world?.playerEntity;
   if (!world || !hero || hero.dying) return;
@@ -76,7 +76,7 @@ function castSkill(number: number): void {
     return;
   }
 
-  const picked = world.attackTarget;
+  const picked = focus;
   const target = picked && isAttackableEntity(world, picked) ? picked : null;
   const pos = target?.transform?.pos;
 

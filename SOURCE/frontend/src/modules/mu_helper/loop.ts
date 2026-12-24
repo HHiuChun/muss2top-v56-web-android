@@ -1,3 +1,4 @@
+import { helperAnchor } from './anchor';
 import { Merchant } from '../npc_shop';
 import { Bag } from '../inventory';
 import { Pets } from '../pets';
@@ -384,14 +385,15 @@ function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean
 
 /** `CMuHelper::Regroup` - walk back after too long away from the anchor. */
 function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
-  if (!config.returnToOriginalPosition || secondsAway <= config.maxSecondsAway) {
+  const saved = helperAnchor?.(world.mapIndex);
+  if ((!saved && !config.returnToOriginalPosition) || secondsAway <= config.maxSecondsAway) {
     return true;
   }
 
-  if (tileDistance(heroTile(hero), originalPos) > 1) {
+  if (tileDistance(heroTile(hero), saved ?? originalPos) > 1) {
     if (moveReissueCooldown <= 0) {
       moveReissueCooldown = MOVE_REISSUE_SECONDS;
-      walkTo(hero, originalPos);
+      walkTo(hero, saved ?? originalPos);
     }
     return false;
   }
@@ -562,7 +564,7 @@ export function updateMuHelperLoop(world: World, dt: number): void {
   if (++loopCounter >= TICKS_PER_SECOND) {
     loopCounter = 0;
     secondsElapsed++;
-    if (tileDistance(heroTile(hero), originalPos) > 1) secondsAway++;
+    if (tileDistance(heroTile(hero), helperAnchor?.(world.mapIndex) ?? originalPos) > 1) secondsAway++;
     else secondsAway = 0;
   }
 }

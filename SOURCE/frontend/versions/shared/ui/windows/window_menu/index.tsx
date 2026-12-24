@@ -31,7 +31,6 @@ const HEIGHT = 105 + (ROWS - 4) * 20;
 const ROW = 20;
 /** `newui_commamd03` sits at `REFERENCE_HEIGHT - 50 - 45`, not under the middle slices. */
 const BOTTOM_Y = UI_STAGE_HEIGHT - 50 - 45 - Y;
-const MIDDLE_COUNT = Math.trunc((HEIGHT - 90) / 15) + 1;
 
 const LABELS: readonly TextKey[] = [
   'windowMenu.system',
@@ -67,8 +66,15 @@ export function chooseWindowMenu(index: number): void {
   });
 }
 
-export const WindowMenu = observer(() => {
-  const { width, height, scale } = useUiViewport();
+export interface WindowMenuLayout {
+  readonly rows: readonly { label: string; select: () => void }[];
+  readonly height: number;
+  readonly bottom: number;
+  readonly fromBottom: number;
+}
+
+export const WindowMenu = observer(({ layout }: { layout?: WindowMenuLayout }) => {
+  const { width, height, scale: stageScale } = useUiViewport();
   const [selected, setSelected] = useState(-1);
   const open = MuWindows.isOpen(WINDOW_MENU);
   // U toggles it with a click (NewUIHotKey.cpp:243-247).
@@ -84,8 +90,16 @@ export const WindowMenu = observer(() => {
   });
   if (!open) return null;
 
+  const scale = layout ? MuWindows.hudScale : stageScale;
+  const menuHeight = layout?.height ?? HEIGHT;
+  const labels = layout ? layout.rows.map(row => row.label) : LABELS.map(key => t(key));
+  const select = (index: number) => {
+    if (!layout) return chooseWindowMenu(index);
+    close();
+    layout.rows[index].select();
+  };
   const left = (width - UI_STAGE_WIDTH * scale) / 2 + X * scale;
-  const top = (height - UI_STAGE_HEIGHT * scale) / 2 + Y * scale;
+  const top = layout ? height - layout.fromBottom * scale : (height - UI_STAGE_HEIGHT * scale) / 2 + Y * scale;
 
   return (
     <>
@@ -94,16 +108,16 @@ export const WindowMenu = observer(() => {
       <div className="window-menu-shield" style={{ bottom: bottomBarScreenHeight() }} onContextMenu={e => e.preventDefault()} />
       <div
         className="window-menu"
-        style={{ left, top, width: WIDTH, height: HEIGHT, transform: `scale(${scale})` }}
+        style={{ left, top, width: WIDTH, height: menuHeight, transform: `scale(${scale})` }}
         onPointerLeave={() => setSelected(-1)}
       >
-        <MuSpriteFrame file="newui_msgbox_back.OZJ" width={WIDTH} height={HEIGHT} className="window-menu-art" />
+        <MuSpriteFrame file="newui_msgbox_back.OZJ" width={WIDTH} height={menuHeight} className="window-menu-art" />
         <MuSpriteFrame file="newui_commamd01.OZT" width={WIDTH} height={45} className="window-menu-art" />
-        {Array.from({ length: MIDDLE_COUNT }, (_, i) => (
+        {Array.from({ length: Math.trunc((menuHeight - 90) / 15) + 1 }, (_, i) => (
           <MuSpriteFrame key={i} file="newui_commamd02.OZT" width={WIDTH} height={15} className="window-menu-art" style={{ top: 45 + i * 15 }} />
         ))}
-        <MuSpriteFrame file="newui_commamd03.OZT" width={WIDTH} height={45} className="window-menu-art" style={{ top: BOTTOM_Y }} />
-        {LABELS.slice(1).map((_, i) => (
+        <MuSpriteFrame file="newui_commamd03.OZT" width={WIDTH} height={45} className="window-menu-art" style={{ top: layout?.bottom ?? BOTTOM_Y }} />
+        {labels.slice(1).map((_, i) => (
           <MuSpriteFrame key={i} file="newui_commamd_Line.OZJ" width={82} height={2} className="window-menu-art" style={{ left: 15, top: 33 + i * ROW }} />
         ))}
         {selected >= 0 && (
@@ -112,15 +126,15 @@ export const WindowMenu = observer(() => {
             <MuSpriteFrame file="newui_arrow(R).OZT" width={6} height={9} className="window-menu-art" style={{ left: 90, top: ROW + selected * ROW }} />
           </>
         )}
-        {LABELS.map((key, i) => (
+        {labels.map((key, i) => (
           <div
             key={key}
             className={`window-menu-row${selected === i ? ' selected' : ''}`}
             style={{ top: ROW + i * ROW }}
             onPointerEnter={() => setSelected(i)}
-            onClick={() => chooseWindowMenu(i)}
+            onClick={() => select(i)}
           >
-            <span className="window-menu-label">{t(key)}</span>
+            <span className="window-menu-label">{key}</span>
           </div>
         ))}
       </div>

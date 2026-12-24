@@ -89,3 +89,8 @@ A world pregame backdrop may set loginView with an eye, forward vector and verti
 Optional classicArt and watchTerrainLight let a version choose its native sampler defaults and feed terrain lighting changes without introducing its game state into the shared engine.
 
 Optional shadow and chromeGains carry native projection and item overlay parameters.
+
+
+## Web 0.12
+
+Profiles can opt into server-pushed quest lists, one-based NPC selection and event-specific ticket rules in VersionProtocol.

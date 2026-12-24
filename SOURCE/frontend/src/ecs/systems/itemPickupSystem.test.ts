@@ -8,7 +8,7 @@ vi.hoisted(() => {
   g.location ??= { href: 'http://localhost/', search: '', hostname: 'localhost', protocol: 'http:' };
 });
 
-const { ItemPickupSystem, autoGetItem } = await import('./itemPickupSystem');
+const { ItemPickupSystem, autoGetItem, nearbyDrop } = await import('./itemPickupSystem');
 const { Drops } = await import('../../modules/drops');
 
 const engine = new NullEngine();
@@ -62,6 +62,15 @@ describe('autoGetItem', () => {
       netObjsQuery: { entities: drops },
       pickupTarget: null,
     }) as unknown as World;
+
+  it('offers the same drop on the HUD without picking it up on render', () => {
+    const item = drop(11, 10);
+    const world = worldWith(drop(10, 10, {worldIndex:3}), drop(13, 10), item);
+    expect(nearbyDrop(world)).toBe(item);
+    expect(world.pickupTarget).toBeNull();
+    expect(autoGetItem(world)).toBe(true);
+    expect(world.pickupTarget).toBe(item);
+  });
 
   it('takes the first item within 3 tiles, not the nearest', () => {
     const near = drop(11, 10);

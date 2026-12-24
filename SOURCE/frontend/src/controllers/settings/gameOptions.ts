@@ -857,6 +857,20 @@ export function applyInitialVisuals() {
   setFidelityChoice(GameOptions.fidelity, GameOptions.fidelityOverrides);
 }
 
+// A temporary display preset must not leak into the saved settings of other devices.
+let savedOptions: Partial<GameOptions> = {};
+export function setSessionOptions(patch: Partial<GameOptions>): void {
+  runInAction(() => {
+    Object.assign(GameOptions, savedOptions);
+    savedOptions = {};
+    for (const key of Object.keys(patch) as (keyof GameOptions)[]) {
+      Object.assign(savedOptions, { [key]: GameOptions[key] });
+    }
+    Object.assign(GameOptions, patch);
+  });
+  for (const listener of listeners) listener(GameOptions);
+}
+
 export function setGameOption<K extends keyof GameOptions>(
   key: K,
   value: GameOptions[K]
@@ -867,7 +881,8 @@ export function setGameOption<K extends keyof GameOptions>(
     GameOptions[key] = value;
   });
 
-  LocalStorage.save(OPTIONS_KEY, JSON.stringify(GameOptions));
+  delete savedOptions[key];
+  LocalStorage.save(OPTIONS_KEY, JSON.stringify({ ...GameOptions, ...savedOptions }));
 
   if (key === 'fidelity' || key === 'fidelityOverrides') {
     setFidelityChoice(GameOptions.fidelity, GameOptions.fidelityOverrides);

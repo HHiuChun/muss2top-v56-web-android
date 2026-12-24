@@ -55,3 +55,16 @@ bytes before the existing encoding routine runs, giving a 69-byte frame before t
 Install the profile graphics defaults, castle registration and spell overlays on the version UI lifecycle. Offline effects preview sends no gameplay commands.
 
 NativeShops.preview is limited to offline sessions. The storefront stays unaccepted and transactions cannot run in this state.
+
+The native roster, entry and 4E/1A notifications set warehouse and inventory capacity. F3/F3 supplies VIP expiry and the eight displayed character rates. F3/F9 updates existing party members by name without replacing their health or leader.
+
+A positive price from the current 136-byte entry or 4E/1A reply enables a confirmed C1/35 bag purchase. Quote identity and the existing single pending action guard prevent stale or repeated submissions. Only the server reply changes capacity.
+
+
+## Web 0.12
+
+adventure.ts validates the packed F6 quest family, aligned A3 and A4, and disambiguates 0x93 by count and size. Event ticket searches stop before personal shop slots. The score, quest and reward adapters check the connection first.
+
+## Web 0.13
+
+siege.ts reads packed and padded x86 packets for siege, guilds, forts, artillery and Lucky Coin. It retains exact 64-bit treasury values, correlates pending operations and waits for a fresh server response. HP tiers follow the supplied Sub PK CastleSiege.xml.

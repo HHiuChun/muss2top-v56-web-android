@@ -2,6 +2,7 @@ import type { Entity, ISystemFactory, Item } from '../world';
 import { Bag } from '../../modules/inventory';
 import { HeroSkills } from '../../modules/skills';
 import { Hero } from '../../modules/hero';
+import { gameVersion } from '@/version';
 import { Session } from '../../modules/session';
 import { addNotification } from '../../modules/chat';
 import { Ecs } from '../current';
@@ -104,7 +105,7 @@ export function isNpcOrTrapType(type: number): boolean {
   if (type === 200) return false;
   if (type > 200 && type < 260) return true;
   if (type >= 480 && type <= 491) return false;
-  if (NPC_TYPE_OVERRIDES.has(type)) return true;
+  if (NPC_TYPE_OVERRIDES.has(type) || gameVersion.protocol.extraTalkTargets?.includes(type)) return true;
   if (type >= 100 && type <= 110) return true;
   return false;
 }
@@ -125,7 +126,9 @@ export function isAttackableEntity(
   if (e.objOutOfScope) return false;
   // A player-rig monster dies through `dying` / PLAYER_DIE1 instead.
   if (e.monsterAnimation?.action === MonsterActionType.Die || e.dying) return false;
-  if (isNpcOrTrapType(e.npcType)) return false;
+  if (isNpcOrTrapType(e.npcType) || e.siegeStone?.allied) return false;
+  // GateOpen selects clip 1. A raised gate is no longer a combat target.
+  if (e.siegeGateOpen) return false;
 
   const player = world.playerEntity;
   if (player?.attributeSystem.isAboveZero('inSafeZone')) return false;
@@ -174,6 +177,14 @@ export function isAttackablePlayer(
  * rule that makes them fair game - the duel, their PK state, or Ctrl held
  * (`controllers/combat/playerTarget`). What both click paths test.
  */
+// An explicit HUD toggle acts like holding Control only when selecting a player.
+// Scope it to the current world, retaining all eligibility, duel and safe-zone checks.
+const playerTargeting = new WeakSet<Parameters<ISystemFactory>[0]>();
+export function setPlayerTargeting(world: Parameters<ISystemFactory>[0], armed: boolean) {
+  if (armed) playerTargeting.add(world);
+  else playerTargeting.delete(world);
+}
+
 export function canAttackPlayer(
   world: Parameters<ISystemFactory>[0],
   e: Entity,
@@ -181,7 +192,7 @@ export function canAttackPlayer(
 ): boolean {
   return (
     isAttackablePlayer(world, e) &&
-    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl })
+    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl: ctrl || playerTargeting.has(world) })
   );
 }
 
@@ -369,6 +380,7 @@ export const AttackSystem: ISystemFactory = world => {
         if (held) sendHit();
         if (fill > 0 && model) anim.swingFill = { serial: model.actionSerial, scale: fill };
       }, clipSeconds);
+      if (world.singleHitTarget === target) world.attackTarget = null;
       combat.consumeInputGate();
 
       // MouseUpdateTimeMax (0.24 s), the hit key of this swing, and the

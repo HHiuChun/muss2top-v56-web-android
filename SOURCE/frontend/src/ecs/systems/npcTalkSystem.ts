@@ -4,7 +4,7 @@ import { Bag } from '../../modules/inventory';
 import { events } from '../../modules/events';
 import { quests } from '../../modules/quests';
 import { monsterRegistry } from '../../controllers/monsters';
-import type { Entity, ISystemFactory } from '../world';
+import type { Entity, ISystemFactory, World } from '../world';
 import { isNpcOrTrapType } from './attackSystem';
 import { isSliding } from './positionSlideSystem';
 
@@ -71,6 +71,46 @@ function findApproachTile(
   return best;
 }
 
+function isStillThere(world: World, target: Entity): boolean {
+  return (
+    isTalkableNpc(target) &&
+    !target.objOutOfScope &&
+    target.worldIndex === world.mapIndex &&
+    !!target.transform &&
+    world.has(target)
+  );
+}
+
+function selectNpc(world: World, target: Entity) {
+  world.talkTarget = target;
+  // `MOVEMENT_TALK` replaces the current action: a chase left running would
+  // walk away and close the NPC's window again.
+  world.attackTarget = null;
+  world.pickupTarget = null;
+}
+
+/** Only actors in this character's current scope, ordered by distance in tiles. */
+export function nearbyNpcs(world: World): Entity[] {
+  const hero = world.playerEntity?.transform?.pos;
+  if (!hero || world.playerEntity?.dying) return [];
+  const distance = (target: (typeof world.netObjsQuery.entities)[number]) => {
+    const pos = target.transform.pos;
+    return Math.max(Math.abs(pos.x - hero.x), Math.abs(pos.z - hero.z));
+  };
+  return world.netObjsQuery.entities
+    .filter(e => !e.dying && isStillThere(world, e))
+    .sort((a, b) => distance(a) - distance(b) || a.netId - b.netId);
+}
+
+/** A menu row can outlive a scope update. Revalidate before replacing the current action. */
+export function approachNpc(world: World, target: Entity): boolean {
+  const hero = world.playerEntity;
+  if (!hero || hero.dying || isSliding(hero) || Bag.pendingItemMove || Bag.pickedItem || Merchant.npcShop) return false;
+  if (target.dying || target.netId === undefined || world.getByNetId(target.netId) !== target || !isStillThere(world, target)) return false;
+  selectNpc(world, target);
+  return true;
+}
+
 export const NpcTalkSystem: ISystemFactory = world => {
   world.scene.onPointerObservable.add(event => {
     if (event.type !== PointerEventTypes.POINTERDOWN) return;
@@ -87,11 +127,7 @@ export const NpcTalkSystem: ISystemFactory = world => {
       return;
     }
 
-    world.talkTarget = target;
-    // `MOVEMENT_TALK` replaces the current action: a chase left running would
-    // walk away and close the NPC's window again.
-    world.attackTarget = null;
-    world.pickupTarget = null;
+    selectNpc(world, target);
   });
 
   let approachDelay = 0;
@@ -100,16 +136,6 @@ export const NpcTalkSystem: ISystemFactory = world => {
   let approachTarget: Entity | null = null;
   /** Approach tiles the pathfinder returned no path for (this target). */
   const unreachable = new Set<number>();
-
-  function isStillThere(target: Entity): boolean {
-    return (
-      isTalkableNpc(target) &&
-      !target.objOutOfScope &&
-      target.worldIndex === world.mapIndex &&
-      !!target.transform &&
-      world.has(target)
-    );
-  }
 
   return {
     update: dt => {
@@ -122,7 +148,7 @@ export const NpcTalkSystem: ISystemFactory = world => {
       }
 
       const playerEntity = world.playerEntity;
-      if (!playerEntity || playerEntity.dying || !isStillThere(target)) {
+      if (!playerEntity || playerEntity.dying || !isStillThere(world, target)) {
         world.talkTarget = null;
         approachTarget = null;
         return;

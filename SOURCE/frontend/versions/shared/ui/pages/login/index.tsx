@@ -1,5 +1,6 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useEffect, useRef, useState } from 'react';
+import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
 import './style.less';
@@ -59,9 +60,12 @@ const onCancelClicked = () => Session.cancelLogin();
 type LoginMessages = {
   pendingText?: string;
   errorText?: (message: string) => string;
+  validateInput?: (username: string, password: string) => string | undefined;
 };
 
-export const LoginPage = observer(({ pendingText, errorText }: LoginMessages) => {
+export const LoginPage = observer(({ pendingText, errorText, validateInput }: LoginMessages) => {
+  const idInput = useRef<HTMLInputElement>(null);
+  const passInput = useRef<HTMLInputElement>(null);
   const [registering, setRegistering] = useState(false);
   /** "Account created" - shown where the login error would be, in green. */
   const [notice, setNotice] = useState('');
@@ -83,6 +87,20 @@ export const LoginPage = observer(({ pendingText, errorText }: LoginMessages) =>
     if (Session.loginProcessing) return;
 
     setNotice('');
+
+    // Read both fields together at OK, like LoginWin.cpp:238-241. Autofill may skip onChange.
+    if (validateInput) {
+      if (!idInput.current || !passInput.current) return;
+      const username = idInput.current.value;
+      const password = passInput.current.value;
+      const error = validateInput(username, password);
+      runInAction(() => {
+        Session.username = username;
+        Session.password = password;
+        Session.loginError = error;
+      });
+      if (error) return;
+    }
 
     if (!Session.canSubmitLogin) {
       Session.loginError = t('login.enterCredentials');
@@ -199,12 +217,18 @@ export const LoginPage = observer(({ pendingText, errorText }: LoginMessages) =>
             <input
               className="login-input"
               type="text"
+              ref={idInput}
+              name="username"
+              autoComplete="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               autoFocus={!Session.username}
               value={Session.username}
               onChange={e => {
                 Session.username = e.target.value;
               }}
-              maxLength={MAX_USERNAME_LENGTH}
+              maxLength={validateInput ? MAX_USERNAME_LENGTH + 1 : MAX_USERNAME_LENGTH}
               style={{ paddingLeft: TEXT_INSET_X, paddingTop: TEXT_INSET_Y }}
             />
           </MuSpriteFrame>
@@ -219,13 +243,19 @@ export const LoginPage = observer(({ pendingText, errorText }: LoginMessages) =>
             <input
               className="login-input"
               type="password"
+              ref={passInput}
+              name="password"
+              autoComplete="current-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               autoFocus={!!Session.username}
               placeholder={Session.savedToken ? t('login.savedLogin') : undefined}
               value={Session.password}
               onChange={e => {
                 Session.password = e.target.value;
               }}
-              maxLength={MAX_PASSWORD_LENGTH}
+              maxLength={validateInput ? MAX_PASSWORD_LENGTH + 1 : MAX_PASSWORD_LENGTH}
               style={{ paddingLeft: TEXT_INSET_X, paddingTop: TEXT_INSET_Y }}
             />
           </MuSpriteFrame>

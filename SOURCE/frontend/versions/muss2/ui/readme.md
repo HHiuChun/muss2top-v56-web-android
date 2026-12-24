@@ -22,6 +22,10 @@ On touch screens, touch_walk.tsx scales the Takumi pad (android_main.cpp:2267) a
 The login view displays pending and refusal messages. If the same login socket is
 unanswered for 15 seconds the view closes it and offers channel selection. It never replays
 the password. The shared session ignores login replies from a superseded socket.
+Read the live ID and password together on OK or Enter. Reject unrepresentable text or an
+extra character before sending. Input case is preserved. Reply 00 and reply 02 are distinct.
+JoinServerProtocol.cpp also returns 02 on some account data failures, so it does not prove
+a bad password. Never record submitted fields or the contents of login packets.
 
 On the single-server web route, start.tsx waits for the login map and character warm-up before entering server selection. /choi.html also links to the full settings and credits page. HUD, Star, party, splash and hall PNGs come unmodified from the V56 NoriaHUD folder. Party uses a 320px frame with selectable rows, selected member location and confirmed removal. Web-only actions are retained.
 
@@ -32,3 +36,44 @@ pc_windows draws the native minimap rail for VIP and ranking. The other service 
 PC service windows use the native rail, table background and inventory slices, with a scrollable body on short screens. The five-page spell gallery is restricted to offline play and uses a transient aim point for projectile previews.
 
 The size control writes the existing game option. Compact HUD adds a reversible 0.85 factor after fitting. Store views use the original 640x429 InGameShop background and the 190x429 NPC pane. Offline spell previews play a local one-shot action without network or combat mutations.
+
+The advanced character panel uses the eight visible PC rates in native order. Empty rates show dashes and no sample data is substituted.
+
+With inventory open, K toggles the extension. The extension purchase panel requires the current server price and a separate confirmation. No mobile release is produced by these web checks.
+
+
+## Web 0.12
+
+bar.tsx uses the three Look-1 / Look-2 pieces and the V56 atlas. The global UI setting and the compact portrait scale the frame, hit targets and panels together. PK starts off and uses the existing player eligibility checks. The original shop, menu and calendar remain accessible through the shortcuts. The last page of the offline preview shows the five quest prize paths.
+
+MUSS2 replaces the shared helper overlay because the two Helper shortcuts are built into the right edge of the PC bar. Home and End continue to work.
+
+## Web 0.13
+
+siege.tsx uses the inventory frame, SenatusMap and siege minimap art. SpellPreview pages 6, 7 and 8 show the read-only windows, artillery and quest effects. The gallery is confined to offline previews.
+
+## In-game shortcuts
+
+The V56 portrait opens Benefits. Its separate VIP and Star control stays in place.
+A tap on the corner map opens the existing move list. Drag and zoom remain map actions.
+The left list shows the three shared entry gates and current nearby NPCs. A gate that
+is not open links to the server schedule by event ID. Registration and travel require
+confirmation. An NPC click rechecks the current actor before handing off to normal
+walk and talk. The upper toolbar opens a twelve-action grid above the original bar.
+The two collapse preferences are local to the browser, independent of the HUD scale.
+
+## In-world controls
+
+The lower-left joystick uses the existing eight-way movement path. A tap on Attack
+commits one regular swing. Holding it for one second continues against that monster.
+Tap again or walk to release. The target button cycles monsters within ten tiles.
+The hand appears for a visible drop in the same range and order as Space.
+Three per-character slots use the existing mobile skill storage. Tap an empty slot
+or hold a filled one to assign learned skills. Digit bindings are independent.
+Auto and its gear use MU Helper, including its server status and safe-zone rules.
+
+For the isolated training scene open /offline?version=MUSS2&class=darkwizard&practice=1&list=off.
+A new offline session starts in a clearing with three static targets, a sample coin
+and six spells. Cast visuals follow accepted casts. No account, monster damage,
+inventory rewards or database transactions are simulated. Ordinary offline play
+still starts in town.

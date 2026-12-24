@@ -10,13 +10,37 @@ export const pregame = { ...basePregame,
   StartPage: NativeStart, LoginPage: NativeLogin };
 import { installNativeFeatures,nativeFeatures } from '../features/net';
 import { MuWindows } from '@/controllers/interface/windowManager';
+import { configureDefaultKeys } from '@/controllers/interface/keyBindings';
+import { isMobileDevice } from '@/controllers/interface/mobile';
+import { enableEquipmentIndicators } from '@/modules/hero/stateWarnings';
+import { DesktopMenu } from './desktop';
 import { screenFactor } from './layout';
 export function install(){
+  if (!isMobileDevice()) {
+    enableEquipmentIndicators();
+    configureDefaultKeys({ hideUi: 'Backslash', muHelperConfig: 'KeyZ' });
+  }
   MuWindows.configureProportionalLayout(screenFactor,()=>nativeFeatures.compact?.85:1);
   installNativeFeatures();
 }
 import { defineWindow } from '@/controllers/interface/windows';
+import { PcBar } from './bar';
 import { NativeHud } from './panels';
+import { WebTouchMenu } from './combat_pad';
+import { TravelMinimap } from './quick_controls';
 import { NativePartyWindow } from './extras';
-export const windows = [defineWindow({ id: 'muss2_native_hud', slot: 'hud', order: 75, component: NativeHud }),
+export const windows = [
+  ...(!isMobileDevice() ? [
+    defineWindow({ id: 'debug_menu', module: 'gm', slot: 'hud', order: 470, component: () => null }),
+  ] : []),
+  // The web proxy's GM dashboard is not part of this client's F8 ranking UI.
+  defineWindow({ id: 'gm_panel', module: 'gm', slot: 'hud', order: 480, component: () => null }),
+  defineWindow({ id: 'mobile_controls', slot: 'hud', order: 490, component: WebTouchMenu }),
+  isMobileDevice()
+    ? defineWindow({ id: 'minimap', slot: 'hud', order: 450, component: TravelMinimap })
+    : defineWindow({ id: 'window_menu', slot: 'hud', order: 362, component: DesktopMenu }),
+  // PC already has both Helper controls on the bar, including in offline mode.
+  defineWindow({ id: 'mu_helper_buttons', module: 'mu_helper', slot: 'hud', order: 456, component: () => null }),
+  defineWindow({ id: 'bottom_bar', slot: 'hud', order: 70, component: PcBar }),
+  defineWindow({ id: 'muss2_native_hud', slot: 'hud', order: 75, component: NativeHud }),
   defineWindow({ id: 'party', module: 'party', slot: 'hud', order: 260, component: NativePartyWindow })];

@@ -10,7 +10,7 @@ vi.hoisted(() => {
 await import('@versions/shared/skills/skillVisuals');
 const { EventBus } = await import('@/core/eventBus');
 const { Session } = await import('../session');
-const { installQuestLog, questClientAction, CHARACTER_WINDOW_QUEST, INVENTORY_QUEST } = await import('./questLog');
+const { installQuestLog, refreshObjectives, questClientAction, CHARACTER_WINDOW_QUEST, INVENTORY_QUEST } = await import('./questLog');
 const { QuestProgressPacket, QuestStateListPacket } = await import('@versions/shared/packets/ServerToClientPackets');
 const { QuestClientActionRequestPacket } = await import('@versions/shared/packets/ClientToServerPackets');
 
@@ -65,4 +65,20 @@ describe('the quest a window opening completes (QuestClientActionRequest)', () =
     questClientAction(INVENTORY_QUEST);
     expect(actions()).toEqual([[15, 1]]);
   });
+});
+
+it('coalesces changes for active objectives and cancels stale work after a new quest list',()=>{
+  vi.useFakeTimers();
+  try{
+    const spy=vi.spyOn(Session,'sendToGS').mockImplementation(()=>{});
+    running(0x10009);
+    const p=QuestProgressPacket.createPacket();p.QuestNumber=9;p.QuestGroup=1;
+    p.ConditionCount=1;p.buffer.setUint32(11,8,true);p.buffer.setUint32(17,10,true);
+    EventBus.emit('QuestProgress',p.buffer);
+    spy.mockClear();refreshObjectives(4);vi.advanceTimersByTime(1100);expect(spy).not.toHaveBeenCalled();
+    refreshObjectives(8);refreshObjectives(8);vi.advanceTimersByTime(1100);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0].getUint8(3)).toBe(27);
+    refreshObjectives(8);running();vi.advanceTimersByTime(1100);expect(spy).toHaveBeenCalledTimes(1);
+  }finally{vi.useRealTimers();}
 });

@@ -19,7 +19,7 @@ import { MinimapCorner } from './corner';
 
 const HOT_KEY = 'minimap';
 
-export const Minimap = observer(() => {
+export const Minimap = observer(({ onCornerTap }: { onCornerTap?: () => void }) => {
   useEventBus('keyPressed', key => {
     if (isKey(HOT_KEY, key)) {
       if (!Ecs.world?.playerEntity) return;
@@ -37,7 +37,7 @@ export const Minimap = observer(() => {
 
   return (
     <>
-      {GameOptions.minimapCorner && <MinimapCorner />}
+      {GameOptions.minimapCorner && <MinimapCorner onTap={onCornerTap} />}
       <MinimapSheet />
     </>
   );

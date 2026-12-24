@@ -96,3 +96,5 @@ controller, and the HUD elements in `../hud`.
   server does not allow them.
 - `trade/index.test.tsx`: the partner grid stays live under the pointer (tooltips), only its clicks are swallowed.
 - `project_credits/index.test.tsx`: the credit groups, the names with their counts, the closed and open window.
+
+Inventory and vault use a single frame with page controls when extensions are unlocked. The controls inherit the window scale and preserve the carried item across page changes.

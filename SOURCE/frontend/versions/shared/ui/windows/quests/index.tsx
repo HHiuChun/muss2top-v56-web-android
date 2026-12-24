@@ -64,6 +64,9 @@ import {
   questProgressAnswers,
   questProgressBusy,
   questProgressKey,
+  suggestedQuest,
+  openSuggestedQuest,
+  detachedQuest,
   questProgressMode,
   questProgressNpcLines,
   questProgressOf,
@@ -444,6 +447,7 @@ const QuestProgressWindow = observer(() => {
   if (!questProgressOpen()) return null;
 
   const key = questProgressKey();
+  const detached = detachedQuest(key);
   const mode = questProgressMode();
   const npcLines = questProgressNpcLines().flatMap(l => wrapDialogText(l, 99, S6_LINE_CHARS));
   const maxPage = Math.max(0, Math.ceil(npcLines.length / QP_LINES_PER_PAGE) - 1);
@@ -453,6 +457,13 @@ const QuestProgressWindow = observer(() => {
     .flatMap(l => wrapDialogText(l, 2, S6_LINE_CHARS))
     .slice(0, 2);
   const answers = questProgressAnswers();
+  let offset = 0;
+  const blocks = answers.map(text => {
+    const top = offset;
+    const lines = wrapDialogText(text, 2, 30);
+    offset += QP_TEXT_GAP * lines.length;
+    return { top, lines };
+  });
   const busy = questProgressBusy();
   const progress = questProgressOf(key);
   const npcName = questListNpcNumber()
@@ -470,15 +481,15 @@ const QuestProgressWindow = observer(() => {
         {t('quest.tab.quest')}
       </div>
       <Line y={QP_SUBJECT_Y} text={questSubject(key)} bold color={COLOR.subject} />
-      <Line y={QP_NPC_NAME_Y} left={QP_TEXT_X} text={npcName} bold color={COLOR.s6NpcName} />
+      {!detached && <Line y={QP_NPC_NAME_Y} left={QP_TEXT_X} text={npcName} bold color={COLOR.s6NpcName} />}
       <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={uiClick(closeQuestProgress)} />
 
       {pageLines.map((line, i) => (
-        <Line key={i} y={QP_NPC_TEXT_Y + i * QP_TEXT_GAP} left={QP_TEXT_X} text={line} color={COLOR.text} />
+        <Line key={i} y={(detached ? 59 : QP_NPC_TEXT_Y) + i * QP_TEXT_GAP} left={detached ? 20 : QP_TEXT_X} text={line} color={COLOR.text} />
       ))}
 
       {shownPage > 0 && (
-        <div className="quest-button" data-no-drag="true" style={{ left: PAGE_BUTTON_L_X, top: PAGE_BUTTON_Y }}>
+        <div className="quest-button" data-no-drag="true" style={{ left: detached ? 131 : PAGE_BUTTON_L_X, top: detached ? 165 : PAGE_BUTTON_Y }}>
           <MuButton
             file={PAGE_BUTTON_L}
             width={PAGE_BUTTON.width}
@@ -489,7 +500,7 @@ const QuestProgressWindow = observer(() => {
         </div>
       )}
       {(shownPage < maxPage || mode === 'npcWords') && (
-        <div className="quest-button" data-no-drag="true" style={{ left: PAGE_BUTTON_R_X, top: PAGE_BUTTON_Y }}>
+        <div className="quest-button" data-no-drag="true" style={{ left: PAGE_BUTTON_R_X, top: detached ? 165 : PAGE_BUTTON_Y }}>
           <MuButton
             file={PAGE_BUTTON_R}
             width={PAGE_BUTTON.width}
@@ -502,13 +513,13 @@ const QuestProgressWindow = observer(() => {
 
       <Separator y={QP_LINE_Y} />
 
-      {mode !== 'requestReward' && (
+      {!detached && mode !== 'requestReward' && (
         <Line y={QP_PLAYER_NAME_Y} left={QP_TEXT_X} text={Hero.name} bold color={COLOR.heroName} />
       )}
 
       {mode === 'playerWords' && (
         <>
-          {playerLines.map((line, i) => (
+          {!detached && playerLines.map((line, i) => (
             <Line key={i} y={QP_PLAYER_TEXT_Y + i * QP_TEXT_GAP} left={QP_TEXT_X} text={line} color={COLOR.text} />
           ))}
           {answers.map((answer, i) => (
@@ -517,16 +528,18 @@ const QuestProgressWindow = observer(() => {
               className={`quest-answer block${busy ? ' disabled' : ''}`}
               data-no-drag="true"
               style={{
-                top: QP_ANSWERS_Y + i * QP_TEXT_GAP,
-                left: 11,
-                width: QP_ANSWER_WIDTH,
+                top: detached ? 203 + blocks[i].top : QP_ANSWERS_Y + i * QP_TEXT_GAP,
+                left: detached ? 18 : 11,
+                width: detached ? 154 : QP_ANSWER_WIDTH,
+                lineHeight: detached ? QP_TEXT_GAP + 'px' : undefined,
+                whiteSpace: detached ? 'pre' : undefined,
                 color: COLOR.text,
                 textAlign: 'left',
                 fontWeight: 'normal',
               }}
               onClick={() => answerQuestStep(i)}
             >
-              {answer}
+              {detached ? blocks[i].lines.join('\n') : answer}
             </div>
           ))}
         </>
@@ -534,8 +547,8 @@ const QuestProgressWindow = observer(() => {
 
       {mode === 'requestReward' && (
         <>
-          <RequirementList lines={progress?.lines ?? []} top={QP_LIST_Y} height={QP_LIST_HEIGHT} />
-          <div className="quest-button" data-no-drag="true" style={{ left: COMPLETE_BUTTON.x, top: COMPLETE_BUTTON.y }}>
+          <RequirementList lines={progress?.lines ?? []} top={QP_LIST_Y} height={detached ? 160 : QP_LIST_HEIGHT} />
+          <div className="quest-button" data-no-drag="true" style={{ left: COMPLETE_BUTTON.x, top: detached ? 362 : COMPLETE_BUTTON.y }}>
             <MuButton
               file={EMPTY_BUTTON_SPRITE}
               width={EMPTY_BUTTON.width}
@@ -730,6 +743,7 @@ const TabStrip = observer(() => {
 /** The Quest tab: running quests, the selected one's summary, Open / Give up. */
 const QuestTab = observer(() => {
   const active = activeQuests();
+  const offer = suggestedQuest();
   const selected = myQuestSelectedKey();
   const summary = selected ? questSummaryLines(selected).flatMap(l => wrapDialogText(l, 99, S6_LINE_CHARS)) : [];
   const progress = selected ? questProgressOf(selected) : undefined;
@@ -738,7 +752,7 @@ const QuestTab = observer(() => {
     <>
       <div className="table-fill" style={{ left: 10, top: MQ_LIST_Y, width: 171, height: MQ_LIST_HEIGHT }} />
       <MuTableFrame left={10} top={MQ_LIST_Y} width={171} height={MQ_LIST_HEIGHT} />
-      {active.length === 0 ? (
+      {!offer && active.length === 0 ? (
         <Line y={MQ_MESSAGE_Y} left={23} text={myQuestEmptyMessage()} bold color={COLOR.yellow} />
       ) : (
         <div
@@ -746,6 +760,12 @@ const QuestTab = observer(() => {
           data-no-drag="true"
           style={{ left: 14, top: MQ_LIST_Y + 4, width: 163, height: MQ_LIST_HEIGHT - 8 }}
         >
+          {offer !== 0 && (
+            <div className="row" data-quest-offer={offer} style={{ color: COLOR.yellow }}
+              onClick={uiClick(openSuggestedQuest)}>
+              [!] {questSubject(offer)}
+            </div>
+          )}
           {active.map((key, i) => (
             <div
               key={key}

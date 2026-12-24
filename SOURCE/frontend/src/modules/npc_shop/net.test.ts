@@ -141,3 +141,23 @@ describe('the seed NPCs', () => {
     expect(sent).not.toContain(CloseNpcRequestPacket.Code);
   });
 });
+
+describe('the four item service responses', () => {
+  it.each([[17, 'elpis', 7, 6], [18, 'osbourne', 5, 7]] as const)('asks before opening %i', (id, menu, mix, wire) => {
+    npcWindow(id);
+    expect(Economy.seedMenu).toBe(menu);
+    Economy.chooseSeedMix(mix);
+    expect(Economy.mixWireStorage).toBe(wire);
+    expect(Economy.mixMenuOpen).toBe(false);
+    expect(sent).toHaveLength(0);
+    Economy.closeMix();
+  });
+  it.each([[19,6,8],[22,9,10]])('opens the matching recipe list for %i', (id, mix, wire) => {
+    npcWindow(id);
+    expect(Economy.mixInventoryType).toBe(mix);
+    expect(Economy.mixWireStorage).toBe(wire);
+    expect(Economy.mixOpen).toBe(true);
+    expect(sent).toHaveLength(0);
+    Economy.closeMix();
+  });
+});

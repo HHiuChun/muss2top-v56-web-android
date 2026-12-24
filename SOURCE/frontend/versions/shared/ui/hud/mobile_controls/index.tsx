@@ -14,7 +14,7 @@ import { SkillPad } from './skillPad';
  * It renders into `.hud`, which is `pointer-events: none`, so each button
  * opts itself back in - the pattern every other widget here follows.
  */
-export const MobileControls = observer(() => {
+export const MobileControls = observer(({ customSkills = false }: { customSkills?: boolean }) => {
   if (!useIsMobile()) return null;
   // Not over the loading screen: `playerEntity` is plain per-frame state and
   // would not re-render this when it arrives, so the observable state is what
@@ -25,7 +25,7 @@ export const MobileControls = observer(() => {
     <div className="mobile-controls">
       <MoveButton />
       <MenuCluster />
-      <SkillPad />
+      {!customSkills && <SkillPad />}
     </div>
   );
 });

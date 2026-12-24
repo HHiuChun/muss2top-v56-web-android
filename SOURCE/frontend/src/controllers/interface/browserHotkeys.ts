@@ -139,6 +139,11 @@ type KeyboardLock = {
 const keyboardLock = (): KeyboardLock | undefined =>
   (navigator as Navigator & { keyboard?: KeyboardLock }).keyboard;
 
+let fullscreenShortcut = true;
+export function setFullscreenShortcut(enabled: boolean): void {
+  fullscreenShortcut = enabled;
+}
+
 export function isFullscreen(): boolean {
   const doc = document as FullscreenDoc;
   return !!(doc.fullscreenElement ?? doc.webkitFullscreenElement);
@@ -239,7 +244,7 @@ export function installBrowserHotkeyGuard(inSession: () => boolean): void {
 
       // F11 is the one of these with something to put in the browser's place:
       // the page's own fullscreen, which is what the keyboard lock needs.
-      if (ev.code === 'F11' && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+      if (fullscreenShortcut && ev.code === 'F11' && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
         toggleFullscreen();
       }
     },

@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t } from '@/i18n';
 import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
+import { tradeProfile } from '@/modules/economy/tradeProfile';
 import { Economy } from '@/modules/economy/economy';
 import { StorageKind, isTradeBanned } from '@/modules/inventory/itemStorage';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
@@ -80,6 +82,29 @@ import {
 } from './layout';
 
 const WINDOW_ID = 'trade';
+const AcceptTrade=observer(()=>{
+  const wait=tradeProfile?.wait;
+  const until=wait?.until||0;
+  const [,tick]=useState(0);
+  useEffect(()=>{
+    if(!wait||!until)return;
+    const timer=window.setInterval(()=>{
+      tick(n=>n+1);
+      if(!wait.remaining())window.clearInterval(timer);
+    },150);
+    return ()=>window.clearInterval(timer);
+  },[until,wait]);
+  const seconds=Math.ceil((wait?.remaining()??0)/1000);
+  const waiting=!!wait&&!Economy.myTradeConfirm&&
+    (!!seconds||!!Bag.pendingItemMove||Economy.awaitingTradeMoney);
+  return <>
+    <MuButton file={ACCEPT_SPRITE} width={ACCEPT_WIDTH} height={ACCEPT_HEIGHT} frames={ACCEPT_FRAMES}
+      checked={Economy.myTradeConfirm} disabled={waiting} onClick={() => Economy.toggleMyConfirm()}>
+      <span className="button-tooltip">{t(ACCEPT_TOOLTIP)}</span>
+    </MuButton>
+    {waiting&&<span className="trade-seconds" role="status">{seconds?seconds+'s':'...'}</span>}
+  </>;
+});
 
 /**
  * `CNewUITrade`: the partner's half on top (read-only) and the hero's below.
@@ -177,6 +202,18 @@ export const TradeWindow = observer(() => {
       />
 
       {}
+      {tradeProfile ? <div className="trade-pc-warning" ref={node=>{
+        if(!node)return;
+        for(let size=10;size>=6;size-=.25){
+          node.style.fontSize=size+'px';
+          if(node.scrollHeight<=node.clientHeight&&node.scrollWidth<=node.clientWidth)break;
+        }
+      }}>
+        <strong>{t(WARN_TITLE)} </strong>
+        {t('trade.warnCheck').startsWith('Hãy kiểm tra')
+          ? 'Kiểm tra kỹ từng món. Đồ giống nhau có thể khác chỉ số. Hủy sẽ hoàn lại đồ và Zen.'
+          : WARN_LINES.map(line=>t(line.textKey)).join(' ')}
+      </div> : <>
       <div className="trade-warn-title" style={{ left: WARN_X, top: WARN_Y }}>
         {t(WARN_TITLE)}
       </div>
@@ -190,6 +227,7 @@ export const TradeWindow = observer(() => {
         </div>
       ))}
 
+      </>}
       <MuSpriteFrame
         file={LINE_SPRITE}
         width={LINE_WIDTH}
@@ -278,6 +316,7 @@ export const TradeWindow = observer(() => {
           width={BUTTON_WIDTH}
           height={BUTTON_HEIGHT}
           frames={BUTTON_FRAMES}
+          disabled={!!tradeProfile && Economy.awaitingTradeMoney}
           onClick={() => Economy.openPrompt({ kind: 'trade-money' })}
         >
           <span className="button-tooltip">{t(ZEN_TOOLTIP)}</span>
@@ -289,16 +328,7 @@ export const TradeWindow = observer(() => {
         data-no-drag="true"
         style={{ left: MY_ACCEPT_X, top: MY_ACCEPT_Y }}
       >
-        <MuButton
-          file={ACCEPT_SPRITE}
-          width={ACCEPT_WIDTH}
-          height={ACCEPT_HEIGHT}
-          frames={ACCEPT_FRAMES}
-          checked={Economy.myTradeConfirm}
-          onClick={() => Economy.toggleMyConfirm()}
-        >
-          <span className="button-tooltip">{t(ACCEPT_TOOLTIP)}</span>
-        </MuButton>
+        <AcceptTrade/>
       </div>
     </MuItemWindow>
   );

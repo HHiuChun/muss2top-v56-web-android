@@ -31,3 +31,10 @@ describe('the bottom bar belt', () => {
     expect(beltSlots()).toBe(0);
   });
 });
+
+it('keeps the classic Q/W/E belt and current skill without a second frame or a fourth slot', () => {
+  const bar = renderToStaticMarkup(<BottomBar frame={<span>Classic</span>}/>);
+  expect(bar.split('consumable-item')).toHaveLength(4);
+  expect(bar).toContain('skill-slot current');
+  expect(bar).not.toContain('frame-piece');
+});

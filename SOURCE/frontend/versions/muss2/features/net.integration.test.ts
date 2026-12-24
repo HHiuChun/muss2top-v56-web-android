@@ -70,6 +70,12 @@ it('routes actual framed native level, point, XP and ten-member party data throu
   const party = new DataView(new ArrayBuffer(326)); new Uint8Array(party.buffer).set([0xc2, 1, 70, 0x42, 0, 10]);
   for (let i = 0; i < 10; i++) { const at = 6 + i * 32; new Uint8Array(party.buffer).set(new TextEncoder().encode(`Player${i}`), at); party.setUint8(at + 10, i); party.setInt32(at + 16, 400, true); party.setFloat32(at + 24, 1000000, true); party.setFloat32(at + 28, 2000000, true); }
   current.receive(new Uint8Array(party.buffer)); expect(Social.partyMembers).toHaveLength(10); expect(Social.partyMembers[9].currentHealth).toBe(1000000);
+  const positions = new Uint8Array(34); positions.set([194,0,34,243,249,2]);
+  positions.set(new TextEncoder().encode('Player9'), 6); positions.set([88,131,135], 17);
+  positions.set(new TextEncoder().encode('NotMember'), 20); positions.set([2,10,12], 31);
+  current.receive(positions);
+  expect(Social.partyMembers).toHaveLength(10);
+  expect(Social.partyMembers[9]).toMatchObject({ mapId: 88, x: 131, y: 135, currentHealth: 1000000, index: 9 });
   const next = socket(); runInAction(() => Session.gsSocket = next as unknown as WebSocket); xp.setUint16(8, 999, true); current.receive(new Uint8Array(xp.buffer)); expect(Hero.exp).toBe(76543210 + 65543);
 });
 
@@ -81,4 +87,68 @@ it('dispatches native PCPoint stock/prices and does not consume ordinary NPC sto
  const stock=new Uint8Array(19);stock.set([0xc2,0,19,0x31,0,1,0,13,0,0,0,0,224]);active.receive(stock);expect(nativeShops.rows).toHaveLength(1);expect(normal).not.toHaveBeenCalled();
  const price=new DataView(new ArrayBuffer(44));new Uint8Array(price.buffer).set([0xc2,0,44,0xf3,0xe9]);price.setInt32(8,1,true);price.setInt32(12,7181,true);price.setInt32(24,4,true);price.setInt32(28,5,true);active.receive(new Uint8Array(price.buffer));expect(nativeShops.priceFor(0)?.value).toBe(5);
  expect(nativeShops.close()).toBe(true);active.receive(stock);expect(normal).toHaveBeenCalledTimes(1);send.mockRestore();EventBus.off('StoreItemList',normal);
+});
+
+it('isolates expanded storage and stats by character and active game socket', async () => {
+  const { storagePages } = await import('@/modules/inventory/storagePages');
+  const { nativeCharacter } = await import('./net');
+  const { Economy } = await import('@/modules/economy/economy');
+  const active = socket();
+  runInAction(() => { Hero.name = 'BagTest'; Session.isOffline = false; AppState.uiState = UIState.World; Session.gsSocket = active as unknown as WebSocket; });
+  const list = new Uint8Array(42); list.set([193,42,243,0,0,0,1,1]);
+  active.receive(list); expect(storagePages.vaultEnd).toBe(240);
+  const enter = new Uint8Array(136); enter.set([193,136,243,3,135,131]); enter[68] = 3;
+  active.receive(enter); expect(storagePages.bagEnd).toBe(172);
+  const expanded = new Uint8Array([193,12,78,26,4,0,0,0,0,0,0,0]);
+  active.receive(expanded); expect(storagePages.bagEnd).toBe(204);
+  const stats = new Uint8Array(104); stats.set([193,104,243,243,1]); stats[56] = 38;
+  active.receive(stats); expect(nativeCharacter.advanced?.values[0]).toBe(38);
+  Economy.setVaultItems([{slot:239, item:{group:14,num:3} as import('@/ecs/world').Item}]);
+  expect(Economy.vaultItems[239]?.num).toBe(3);
+  runInAction(() => { Hero.name = 'Another'; });
+  expect(storagePages.bagEnd).toBe(76); expect(storagePages.vaultEnd).toBe(240);
+  expect(nativeCharacter.advanced).toBeNull();
+  const next = socket(); runInAction(() => Session.gsSocket = next as unknown as WebSocket);
+  active.receive(list); active.receive(expanded); active.receive(stats);
+  expect(storagePages.bagEnd).toBe(76); expect(storagePages.vaultEnd).toBe(120);
+  expect(nativeCharacter.advanced).toBeNull();
+});
+
+it('only applies the local 32-bit quest reward on the active connection', () => {
+  const old=socket(), active=socket();
+  runInAction(()=>{
+    Session.isOffline=false; Hero.name='NativeQuest'; Hero.playerId=5; Hero.points=202;
+    AppState.uiState=UIState.World; Session.gsSocket=active as unknown as WebSocket;
+  });
+  const reward=Uint8Array.of(193,12,163,0x80,5,200,10,0,1,2,3,0);
+  old.receive(reward);
+  expect(Hero.points).toBe(202);
+  reward[4]=6; active.receive(reward);
+  expect(Hero.points).toBe(202);
+  reward[4]=5; active.receive(reward.slice(0,6));
+  expect(Hero.points).toBe(202);
+  active.receive(reward.slice(6));
+  expect(Hero.points).toBe(197121);
+});
+
+it('sends each event ticket at the PC wire offset just once per opening', async()=>{
+  const bc=await import('@/modules/events/bloodCastle');
+  const ds=await import('@/modules/events/devilSquare');
+  const calls:number[][]=[];
+  const send=vi.spyOn(Session,'sendToGS').mockImplementation(packet=>{
+    calls.push(Array.from(new Uint8Array(packet.buffer,packet.byteOffset,packet.byteLength)));
+  });
+  try {
+    runInAction(()=>{
+      Hero.level=33; Hero.charClass=4;
+      Hero.items[19]={group:13,num:18,lvl:1,durability:1};
+      Hero.items[32]={group:14,num:19,lvl:1,durability:1};
+    });
+    bc.openBloodCastle();bc.enterBloodCastle(0);bc.enterBloodCastle(0);
+    ds.openDevilSquare();ds.enterDevilSquare(0);ds.enterDevilSquare(0);
+    expect(calls).toEqual([[193,5,154,1,19],[193,5,144,0,44]]);
+  }finally{
+    send.mockRestore();
+    runInAction(()=>{Hero.items[19]=null;Hero.items[32]=null;});
+  }
 });

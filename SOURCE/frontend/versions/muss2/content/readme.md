@@ -34,3 +34,12 @@ login and castle reproduce the S3 camera, the 2-part sky, mounted Dark Lord, clo
 The Classic profile adds Flame's single-sheet emitter and a 59-tick Twister with independent UV phase. Crywolf changes feed a disposable terrain light subscription.
 
 Inferno steps its ring intensity at 25 Hz. Ice Storm uses one chip or tongue per fall tick on each of ten paths. Both use the existing release action. The improved tiers still use the shared recipes.
+
+
+## Web 0.12
+
+quest_fx.ts maps WSclient.cpp 9907-10047 to the reward-specific paired flare paths, ground circle, salute and third-class model layers. The browser scales additive coverage for overlapping shells. The offline preview only draws the effects and plays the sound.
+
+## Web 0.13
+
+siege_fx.ts follows the native 25 tick catapult velocity, lift and gravity update. A shortened demonstration arc is used only with offline preview. The two stone meshes, crater and shockwave come from the supplied PC assets.

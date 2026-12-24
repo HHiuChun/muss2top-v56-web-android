@@ -8,7 +8,7 @@ import { Session } from '../session';
 import { Social } from '../social/social';
 import { Economy } from '../economy/economy';
 import { itemSize } from '../inventory';
-import { findFreeSlot } from '../inventory/inventoryFit';
+import { storagePages } from '../inventory/storagePages';
 import { serverSetting } from '../servers/serverManifest';
 import {
   CloseNpcRequestPacket,
@@ -95,7 +95,7 @@ export function hasRoomFor(items: readonly (Item | null)[], count: number): bool
     return { slot, width: w, height: h };
   });
   for (let i = 0; i < count; i++) {
-    const slot = findFreeSlot(occupied, InventoryConstants.InventoryRows, 1, 1);
+    const slot = storagePages.bagSpace(occupied, 1, 1);
     if (slot < 0) return false;
     occupied.push({ slot, width: 1, height: 1 });
   }

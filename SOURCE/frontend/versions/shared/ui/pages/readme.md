@@ -52,4 +52,6 @@ The full-screen pages: the pre-game screens and the world page that holds every 
 - `preloader/directLoad.test.tsx`: only the bar while it works; the full download only with lighter assets.
 - `preloader/loadingRunner.test.tsx`: the runner bar moves its fill and runner by transform, not width or left.
 
-LoginPage accepts optional pendingText and errorText from version-specific login screens.
+LoginPage accepts optional pendingText, errorText and validateInput from version-specific login screens.
+When validation is configured, resample both inputs at submit and allow one overflow
+character so paste cannot silently submit only a prefix. Validation blocks that overflow.

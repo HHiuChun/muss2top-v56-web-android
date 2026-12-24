@@ -13,7 +13,7 @@ export const ROWS = VAULT_ROWS;
 export const GRID_X = 15;
 export const GRID_Y = 36;
 
-export const TITLE_Y = 11;
+export const TITLE_Y = 7;
 /** GlobalText[234] + GlobalText[240] / [241]. */
 export const TITLE: TextKey = 'vault.title';
 export const TITLE_UNLOCKED: TextKey = 'vault.unlocked';

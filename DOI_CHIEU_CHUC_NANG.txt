@@ -1,58 +1,18 @@
-﻿ĐỐI CHIẾU V56 VÀ WEB / ANDROID 0.10
+﻿MUSS2.TOP 0.20.0 | BẢN THỬ CHƯA NGHIỆM THU 100%
 
-MỨC A: Có mã giao diện và codec native, kiểm thử local; vẫn cần nghiệm thu live.
-- V56 VIP | ★ một khung dưới chân dung; Star mở trước sync, giao dịch chờ sync.
-- Nâng Sao nhân vật, nộp 4 ngọc, session/serial; Reset thường/VIP và Start/Stop;
-  VIP tuần/tháng; boss Top5, lịch sự kiện.
-- Ngân hàng 10 loại ngọc, gửi vật phẩm túi/rút bó hoặc 10 viên rời.
-- Party 10 người, mời/loại/rời, password, recall, chia đội; HP float và chỉ số.
-- Ranking phân trang/nghề; phúc lợi, quà online, tích nạp/ngày/tuần, giftcode,
-  referral và hai loại quà sự kiện đang có nút trong client native.
-- Gacha: mua lượt và quay là hai giao dịch riêng; catalog chính thức giữ các
-  nhóm bị tắt mua. Danh sách quà từ server, không tự sinh phần thưởng.
-- Hanzo: xác nhận capability, token gắn với ô/phiên; tiến cấp sạch KeepSlot=-1;
-  thêm Luck/Excellent; không chấp nhận preview cũ không có token.
-- Chế tác trang bị code11 dùng ba ô khác nhau; tách biệt Nâng Sao nhân vật.
-- Đổi vật phẩm, Hài Hòa, chuyển thuộc tính; cống hiến/Guild/shop Guild.
-- Đổi mật khẩu/tên/nghề, mã giới thiệu, khóa đồ, Loa, AutoHP server, Buff NPC/VIP.
-- Event-time/boss timer, đăng ký và xếp hạng BsV/Thần Ma; số liệu phía server.
-- Layout native: login69, map-auth72, tạo nhân vật44, level52, point52, XP16,
-  party6+32*n, chỉ số 32bit, hồi sinh và sát thương. Mã khóa/thuật toán bảo vệ
-  sẵn có không bị thay đổi để ép đăng nhập.
 
-BỔ SUNG 0.4: Có triển khai và kiểm thử local, vẫn cần live UAT.
-- Map86/88/89: terrain flags/height/mapping, đủ 14 tile slots, object placements.
-- 4.541 GLB đã kiểm tra container/embedded texture; dữ liệu native model/tint,
-  cánh custom/cape, charset ordinal và NPC Trụ CTC. Bốn BMD/tám texture phục hồi
-  từ source lịch sử chỉ cho web, có nguồn/hash. Không sửa client chính thức.
-- PCPoint: mở, stock, giá dual WCoinC+PCPoint, hạn ngày, mua theo ACK native.
-- CashShop: số dư C/P/GP, mở/đóng, version IBS chính xác, mua/tặng, kho/quà,
-  nhận đồ và thời hạn, không lạc phiên/socket và không tự gửi lại giao dịch.
-- Bộ xuất catalog chỉ đọc GS, khóa/loại package tham chiếu sản phẩm vắng mặt.
+| Mục | Đã thử trên trình duyệt | Giới hạn khi dùng máy chủ thật |
+| --- | --- | --- |
+| Thương nhân Moss | Mở khung 190 × 429, xem vật phẩm và hiệu ứng. Không có lệnh trừ tiền. | Mã PC ghi 50.000 WCoinC, bản cấu hình Sub PK tại máy ghi 2.000.000.000. Chưa biết giá đang áp dụng trên VPS. Mã GS thu tiền trước khi quay và không trả báo giá. Giữ chế độ xem thử. |
+| Tích nạp | Hiển thị các mốc 50.000, 150.000, 350.000 và 850.000 WCoinC, quà theo lớp nhân vật. Chỉ mở nhận khi đủ điều kiện từ dữ liệu GS, không tự cộng quà hoặc gửi lại khi chưa được xác nhận. | Trong mã GS cục bộ, phần xử lý yêu cầu ở CustomPacketData.cpp và đồng bộ lúc vào game ở ObjectManager.cpp bị chú thích. Chưa xác minh VPS đang dùng nhánh nào. Nếu không có dữ liệu, nút nhận sẽ khóa. |
+| Giao dịch trực tiếp | Hiển thị Zen, xác nhận hai bên, đếm lùi 6 giây và tính lại khi đề nghị đổi. Mô phỏng cho thấy bấm sớm không gửi, sau thời gian chờ gửi một lần. | Chưa kiểm tra trao đổi giữa hai tài khoản, hủy, mất kết nối và đối soát kho đồ, Zen sau đăng nhập lại trên VPS. |
+| Công Thành | Đã thử chọn cổng theo lời mời NPC, giờ và bản đồ Mini, 3 cổng thành và 4 trụ. Khi ba mục bị phá, số biểu tượng giảm từ 7 xuống 4. Có kiểm tra mô phỏng luồng chuyển bản đồ Công Thành lớn. | Chỉ thấy Sub PK 20. Bản đồ định tuyến cục bộ có đường từ Sub Trade 21 sang Sub CTC 39. Công Thành Mini tắt trong cấu hình cục bộ. Chưa biết lịch, cấu hình hoặc trạng thái sự kiện trên VPS. |
 
-BỔ SUNG 0.5
-- Đủ 9 binding CEffect theo 7 chương trình từ nguồn CustomCloak.cpp, gồmdefault59.
-- Đối chiếu 196 frame C++ và 1.036 lệnh mesh/2.492 lệnh sprite tại các biên thời gian.
-- Waterring đủ 2 material có ảnh, dùng alias ngọc nước có nguồn/hash; ảnh gốc
- không tìm thấy. Geometry/UV/normals/skin giữ nguyên, không thay thông số item.
-- Giữ bản vá loại bỏ Trấn Phái: không phục hồi model/item đã xóa.
+## Giao diện, dữ liệu và những điểm chưa khớp
 
-PHẠM VI CHƯA NGHIỆM THU LIVE
--Chưa dùng tài khoản thật, giao dịch GS/DS/SQL, tải đồng thời, HTTPS cộng đồng,
- Linux/mobile hoặc các patch riêng trên VPS chưa cung cấp.
--Cơ chế Vòng Bo/Công Thành/Boss Guild vẫn do server quyết định; renderer map
- không tự tạo cơ chế sự kiện. Không giả HWID hoặc bỏ kiểm tra server.
--Port source không có nghĩa mọi shader/cloth/ánh sáng/particle trên mọi cấu hình
- đều đã được đối chiếu từng pixel với bản native. Dev thử theo UAT.
--Bộ backend tham chiếu giữ nguyên byte. Native client/GS/DS/SQL không thay đổi.
-
-BỔ SUNG 0.6
-- Web và APK dùng chung bản dựng MUSS2. Việc kiểm tra 122 tệp mã và giao diện trùng nhau
-  xác nhận cả hai dùng cùng engine. Phần kết nối và môi trường đồ họa khác nhau.
-- Android dùng WebView với tài nguyên trong APK, joystick và WebMessagePort nối sang TCP.
-  Cách tính vùng chết lấy ý tưởng từ Takumi. Không sử dụng nguyên giao thức của Takumi.
-- Đã thử tới ID/Password và cảnh thử Lorencia riêng. Chưa có bằng chứng hai người chơi
-  gặp nhau trong game thật. Cần kiểm tra trên điện thoại thật và theo từng chức năng.
-- Các kết quả 0.5 nêu trên là bằng chứng lịch sử của mã kế thừa. Xem gói 0.6 để tra cứu kết quả trước đây.
-
-Thay đổi từ 0.6 đến 0.10 được ghi riêng trong GIAO_DIEN_VA_DANG_NHAP.txt.
+- Quét 107 tệp nguồn NewUI và 120 mã trong bảng giao diện, gồm 4 mốc phân nhóm. Danh sách đối chiếu NewUI ghi nơi tìm thấy mã liên quan. Hai dòng chưa có nơi đối chiếu rõ ràng là bảng mã QR trung gian và cửa sổ vé cào. Đường bấm trực tiếp vào bảng trung gian bị chú thích trong mã PC. Cửa sổ vé cào khác cửa sổ đăng ký Rena với Lena. Việc có mã liên quan không xác nhận đầy đủ chức năng.
+- Đối chiếu 880 tệp giao diện cho thấy 835 tệp khớp nguyên byte cùng đường dẫn, 5 khớp ở thư mục khác, 22 khớp sau phần đầu tệp OZ. Bảy ảnh rời khác bản OZ trong chính client. Mã đọc ảnh PC chọn OZT hoặc OZJ, web có bản OZ tương ứng. Bốn DLL Windows không được đưa lên web. Bảy tệp chưa thấy cùng đường dẫn gồm ba tệp InGameShop, ba phông chữ và newui_clean_btn.tga. Tất cả 8 tệp OZT của Công Thành Mini khớp bản V56.
+- Bảng NPC và nhiệm vụ gồm 505 dòng, 184 khóa và 2.287 mục văn bản. Chưa đối chiếu được vị trí xuất hiện của các mã 223, 224, 234, 406, 478, 543, 544, 547 và 580 trong bộ dữ liệu đã quét. Chưa thể suy ra các NPC này thiếu trên VPS.
+- Danh sách 124 tham chiếu trong ProtocolCore và 327 phép kiểm tra cấu trúc dữ liệu x86 từ 48 tệp tiêu đề chỉ đối chiếu mã nguồn được cung cấp. Các kết quả này không xác định được những nhánh nào đang bật trên VPS.
+- Cảnh báo độ bền dùng 10 ảnh gốc, ngưỡng màu 50%, 30%, 20% và 0%, hai nửa nhẫn độc lập. Cụm biểu tượng dời xuống khi vướng bản đồ góc. Thử tại 800 × 450 và 1280 × 720. Có bộ đếm tên và tên nỏ. Còn phải đối chiếu máu thú đồng hành, quái triệu hồi và mọi trạng thái cửa sổ khác.
+- Chưa có bộ ảnh cùng nhân vật, góc máy, khung hình, ánh sáng và kích thước cửa sổ ở cả PC gốc và trình duyệt để đo sai khác từng điểm ảnh. C++/OpenGL và TypeScript/Babylon có cấu trúc thực thi khác nhau. Chưa xác nhận toàn bộ vật liệu, bóng, hiệu ứng, nhiệm vụ, Auto VIP, NPC và sự kiện.

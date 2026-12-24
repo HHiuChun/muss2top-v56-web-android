@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
 import { Economy, vaultOpenCost } from '@/modules/economy/economy';
+import { storagePages } from '@/modules/inventory/storagePages';
 import { StorageKind, isVaultBanned } from '@/modules/inventory/itemStorage';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
@@ -75,6 +76,7 @@ export const Vault = observer(() => {
   const picked = Bag.pickedItem;
   const banned = !!picked && isVaultBanned(picked.item);
   const locked = Economy.vaultLocked;
+  const page = storagePages.vaultPage;
 
   const fee = vaultOpenCost(
     Hero.level,
@@ -93,7 +95,7 @@ export const Vault = observer(() => {
   };
 
   // The original parks each item window left of the last one.
-  const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
+  const column = Number(MuWindows.isOpen('inventory')) + Number(MuWindows.isOpen('character_info'));
 
   return (
     <MuItemWindow
@@ -143,6 +145,8 @@ export const Vault = observer(() => {
 
       {}
       <ItemGrid
+        key={page}
+        offset={storagePages.grid(StorageKind.Vault).first}
         items={Economy.vaultItems}
         columns={COLUMNS}
         rows={ROWS}
@@ -249,6 +253,12 @@ export const Vault = observer(() => {
           <span className="button-tooltip">{t(LOCK_TOOLTIP)}</span>
         </MuButton>
       </div>
+      {storagePages.vaultExtended && (
+        <button type="button" data-no-drag="true" data-vault-page={page}
+          className="vault-turn" style={{ left: LOCK_BUTTON_X + 38, top: BUTTON_Y }}
+          title={t(TITLE) + ' ' + (page ? '1' : '2')} disabled={!!Bag.pendingItemMove}
+          onClick={() => storagePages.toggleVault()}>{page ? '‹ 2/2' : '1/2 ›'}</button>
+      )}
     </MuItemWindow>
   );
 });

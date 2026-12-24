@@ -47,6 +47,7 @@ export const MuItemWindow = observer(
     const chrome = useWindowChrome(id, {
       width: WINDOW_WIDTH,
       height: WINDOW_HEIGHT,
+      bottomBarUnits: BOTTOM_BAR_HEIGHT,
       onClose,
     });
     const stackRef = chrome.ref as (el: HTMLElement | null) => void;

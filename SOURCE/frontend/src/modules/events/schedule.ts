@@ -6,6 +6,8 @@ import { MiniGameOpeningStateRequestPacket } from '@versions/shared/packets/Clie
 import { Session } from '../session';
 import { AppState, UIState } from '../../controllers/interface/uiState';
 import { Ecs } from '../../ecs/current';
+import { Hero } from '../hero';
+import { getBaseClass } from '../hero/characterStats';
 import { gameVersion } from '../../version';
 import type { EventLayer } from './layer';
 import { OPENING_STATE_GAME } from './recipes';
@@ -205,7 +207,12 @@ function publish(nowMs: number): void {
 function send(key: EventScheduleKey, nowMs: number): void {
   const packet = MiniGameOpeningStateRequestPacket.createPacket();
   packet.EventType = GAME_OF[key];
-  packet.EventLevel = POLL_EVENT_LEVEL;
+  const rules = gameVersion.protocol.eventEntry;
+  if (rules && (key === 'bloodCastle' || key === 'devilSquare')) {
+    const row = rules.ranges(key, getBaseClass(Hero.charClass));
+    const level = Math.max(0, row.findIndex(([lo, hi]) => Hero.level >= lo && Hero.level <= hi));
+    packet.EventLevel = key === 'bloodCastle' ? level : level + 1;
+  } else packet.EventLevel = POLL_EVENT_LEVEL;
   Session.sendToGS(packet.buffer);
 
   const poll = polls[key];

@@ -1,0 +1,36 @@
+.pc-wear-hud {
+  position: absolute;
+  top: 0;
+  transform-origin: top right;
+  pointer-events: none;
+  font: bold 11px/13px Arial, sans-serif;
+  .pc-ammo {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    color: #ffa000;
+    background: rgba(0,0,0,.7);
+    white-space: nowrap;
+  }
+  .pc-wear-part {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    pointer-events: auto;
+    &::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .5; }
+    > span {
+      position: absolute;
+      top: 0;
+      right: calc(100% + 2px);
+      width: max-content;
+      max-width: 170px;
+      overflow-wrap: anywhere;
+      padding: 1px 3px;
+      background: rgba(0,0,0,.8);
+      pointer-events: none;
+      display: none;
+    }
+    &:hover { z-index: 1; }
+    &:hover > span { display: block; }
+  }
+}

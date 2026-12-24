@@ -16,6 +16,7 @@ describe('Session.sendToGS', () => {
     Session.sendToGS(new DataView(buffer, 4, 4));
     Session.gsSocket = undefined;
 
+    expect(Array.from(new Uint8Array(buffer))).toEqual([9, 9, 9, 9, 0xc1, 4, 0xe8, 0, 9, 9]);
     expect(sent).toHaveLength(1);
     expect(sent[0].byteLength).toBe(4);
     expect([sent[0][0], sent[0][1]]).toEqual([0xc1, 4]);

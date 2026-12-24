@@ -3,6 +3,8 @@ import { ENUM_WORLD } from '../../core/types';
 import { BaseClass, getBaseClass } from '../hero/characterStats';
 import type { Item } from '../../ecs/world';
 import { EventBus } from '../../core/eventBus';
+import { gameVersion } from '@/version';
+import { storagePages } from '../inventory/storagePages';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { addNotification, entryRefusalReason } from '../chat';
@@ -121,17 +123,18 @@ export function openDevilSquare(): void {
   const pd = Hero;
   const master = isMasterClass(pd.charClass);
   const row = LOWER_LIMIT_CLASSES.has(getBaseClass(pd.charClass)) ? 1 : 0;
+  const custom = gameVersion.protocol.eventEntry?.ranges('devilSquare', getBaseClass(pd.charClass));
   const { buttons, active } = entryButtons(
-    DEVIL_SQUARE_LEVELS,
-    row,
-    master ? skills.masterLevel : pd.level,
-    master,
+    custom ? [custom] : DEVIL_SQUARE_LEVELS,
+    custom ? 0 : row,
+    !custom && master ? skills.masterLevel : pd.level,
+    !custom && master,
     EVENT_TEXT.squareButton,
     EVENT_TEXT.squareButtonMaster,
     MASTER_SQUARE_NUMBER
   );
   runInAction(() => {
-    state.buttons = buttons;
+    state.buttons = custom ? buttons.slice(0, custom.length) : buttons;
     state.active = active;
     state.open = true;
   });
@@ -145,10 +148,17 @@ export function closeDevilSquare(): void {
 
 /** `SendDevilSquareEnterRequest(m_iNumActiveBtn, 0xFF)`: grade is 0-based. */
 export function enterDevilSquare(grade: number): void {
-  if (grade !== state.active) return;
+  if (grade < 0 || grade !== state.active) return;
+  const rule = gameVersion.protocol.eventEntry;
+  const slot = rule?.slot('devilSquare', grade, Hero.items, storagePages.bagEnd) ?? NO_TICKET_SLOT;
+  if (slot < 0) { addNotification(rule?.missing.devilSquare ?? EVENT_TEXT.cloakLevelWrong, 'error'); return; }
+  if (rule) {
+    if (!state.open) return;
+    runInAction(() => { state.open = false; });
+  }
   const packet = DevilSquareEnterRequestPacket.createPacket();
   packet.SquareLevel = grade;
-  packet.TicketItemInventoryIndex = NO_TICKET_SLOT;
+  packet.TicketItemInventoryIndex = slot;
   Session.sendToGS(packet.buffer);
 }
 

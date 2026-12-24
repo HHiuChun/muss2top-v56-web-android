@@ -90,3 +90,14 @@ items themselves are the hero's (`Hero.items`, `Hero.money`).
 - `jewelUpgrade.test.ts`: a ring or pendant takes Bless, Soul and Life only with `jewelryUpgrade` on a world that allows it.
 - `autoMana.test.ts`: low mana drinks the W key's mana potion once a second, and nothing happens
   where the server or the player has not turned it on, for a dead hero or with no potion.
+
+Server-confirmed storagePages delimit bag and vault grids. Quick transfers try the visible grid first. Sort and bulk actions stay on the chosen source page. Hotkeys search only unlocked bag slots.
+
+
+## Web 0.12
+
+The refinery trays use the shared chaos-machine grid locally. itemStorage.ts defines the four extra wire storage codes.
+
+## Web 0.13
+
+The incoming 15 and 16 wire trays use the chaos grid for Lucky Item trade and refinement.

@@ -1,3 +1,4 @@
+import { isMobileDevice } from '@/controllers/interface/mobile';
 import { ServerToClientPackets as base } from '../../season6/packets';
 export { ClientToServerPackets, ConnectServerPackets, ChangeMapServerInfoPacket } from '../../season6/packets';
 
@@ -14,6 +15,15 @@ class NativePacket {
 class ShortPacket extends NativePacket {
   static readonly HeaderType = 'C1Header'; static readonly HeaderCode = 0xc1;
   static readonly LengthSize = 1; static readonly DataOffset = 2;
+}
+export class Muss2BagUpdatePacket extends ShortPacket {
+  static readonly Name = 'Muss2BagUpdate'; static readonly Code = 0x4e; static readonly SubCode = 0x1a; static readonly Length = 12;
+}
+export class Muss2AdvancedPacket extends ShortPacket {
+  static readonly Name = 'Muss2Advanced'; static readonly Code = 0xf3; static readonly SubCode = 0xf3; static readonly Length = 104;
+}
+export class Muss2PartyMapPacket extends NativePacket {
+  static readonly Name = 'Muss2PartyMap'; static readonly Code = 0xf3; static readonly SubCode = 0xf9; static readonly Length = undefined;
 }
 export class Muss2StarPacket extends NativePacket {
   static readonly Name = 'Muss2Star'; static readonly Code = 0xf3; static readonly SubCode = 0xe2; static readonly Length = 44;
@@ -44,6 +54,9 @@ export class Muss2ManaPacket extends ShortPacket {
 }
 export class Muss2DamagePacket extends ShortPacket {
   static readonly Name = 'Muss2Damage'; static readonly Code = 0x11; static readonly Length = 28;
+}
+export class Muss2MoveResultPacket extends ShortPacket {
+  static readonly Name = 'Muss2MoveResult'; static readonly Code = 0xb1; static readonly SubCode = 1; static readonly Length = 5;
 }
 export class Muss2EntryPacket extends ShortPacket {
   static readonly Name = 'Muss2Entry'; static readonly Code = 0xf3; static readonly SubCode = 3; static readonly Length = 136;
@@ -113,11 +126,129 @@ export class Muss2CashVersionPacket extends ShortPacket { static readonly Name='
 export class Muss2CashItemPacket extends ShortPacket { static readonly Name='Muss2Shop';static readonly Code=0xd2;static readonly SubCode=13;static readonly Length=33; }
 export class Muss2CashGiftPacket extends ShortPacket { static readonly Name='Muss2Shop';static readonly Code=0xd2;static readonly SubCode=14;static readonly Length=244; }
 export class Muss2CashPeriodPacket extends ShortPacket { static readonly Name='Muss2Shop';static readonly Code=0xd2;static readonly SubCode=18;static readonly Length=12; }
-export const ServerToClientPackets = [...base.filter(p=>p.Name!=='StoreItemList'), Muss2ShopStockPacket,Muss2ShopPricesPacket,Muss2PcPointsPacket,Muss2PcBuyPacket,Muss2PcOpenPacket,
+export class Muss2QuestRewardPacket extends ShortPacket {
+  static readonly Name = 'Muss2Quest'; static readonly Code = 0xa3; static readonly Length = 12;
+}
+export class Muss2QuestKillsPacket extends ShortPacket {
+  static readonly Name = 'Muss2Quest'; static readonly Code = 0xa4; static readonly Length = 48;
+}
+export class Muss2WorldQuestPacket extends ShortPacket {
+  static readonly Name = 'Muss2Quest'; static readonly Code = 0xf6; static readonly Length = undefined;
+}
+export class Muss2MatchScorePacket extends ShortPacket {
+  static readonly Name = 'Muss2MatchScore'; static readonly Code = 0x93; static readonly Length = undefined;
+}
+export class Service48 extends ShortPacket {
+  static readonly Name='Muss2Talk'; static readonly Code=48; static readonly Length=undefined;
+}
+export class Service178 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=178; static readonly Length=undefined;
+}
+export class Service179 extends NativePacket {
+  static readonly Name='Muss2Siege'; static readonly Code=179; static readonly Length=undefined;
+}
+export class Service180 extends NativePacket {
+  static readonly Name='Muss2Siege'; static readonly Code=180; static readonly Length=undefined;
+}
+export class Service181 extends NativePacket {
+  static readonly Name='Muss2Siege'; static readonly Code=181; static readonly Length=undefined;
+}
+export class Service182 extends NativePacket {
+  static readonly Name='Muss2Siege'; static readonly Code=182; static readonly Length=undefined;
+}
+export class Service183 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=183; static readonly Length=undefined;
+}
+export class Service187 extends NativePacket {
+  static readonly Name='Muss2Siege'; static readonly Code=187; static readonly Length=undefined;
+}
+export class Service185_3 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=185; static readonly Length=20;
+  static readonly SubCode=3;
+}
+export class Service185_5 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=185; static readonly Length=undefined;
+  static readonly SubCode=5;
+}
+export class Service191_11 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=191; static readonly Length=undefined;
+  static readonly SubCode=11;
+}
+export class Service191_12 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=191; static readonly Length=undefined;
+  static readonly SubCode=12;
+}
+export class Service191_13 extends ShortPacket {
+  static readonly Name='Muss2Siege'; static readonly Code=191; static readonly Length=undefined;
+  static readonly SubCode=13;
+}
+export class Muss2Viewport extends NativePacket {
+  static readonly Name='Muss2Viewport'; static readonly Code=19; static readonly Length=undefined;
+}
+const nativeCodes: ReadonlySet<number> = new Set([19,0xa3, 0xa4, 0xf6, 0x93, 48,178,179,180,181,182,183,187]);
+class DesktopBF00 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x0; static readonly Length=undefined;
+}
+class DesktopBF01 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x1; static readonly Length=undefined;
+}
+class DesktopBF02 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x2; static readonly Length=undefined;
+}
+class DesktopBF03 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x3; static readonly Length=undefined;
+}
+class DesktopBF04 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x4; static readonly Length=undefined;
+}
+class DesktopBF06 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x6; static readonly Length=undefined;
+}
+class DesktopBF07 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x7; static readonly Length=undefined;
+}
+class DesktopBF08 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x8; static readonly Length=undefined;
+}
+class DesktopBF09 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xbf; static readonly SubCode=0x9; static readonly Length=undefined;
+}
+class DesktopF702 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf7; static readonly SubCode=0x2; static readonly Length=undefined;
+}
+class DesktopF704 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf7; static readonly SubCode=0x4; static readonly Length=undefined;
+}
+class DesktopF706 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf7; static readonly SubCode=0x6; static readonly Length=undefined;
+}
+class DesktopF807 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf8; static readonly SubCode=0x7; static readonly Length=undefined;
+}
+class DesktopFFF6 extends NativePacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xff; static readonly SubCode=0xf6; static readonly Length=undefined;
+}
+class DesktopFB60 extends NativePacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xfb; static readonly SubCode=0x60; static readonly Length=undefined;
+}
+class DesktopF332 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf3; static readonly SubCode=0x32; static readonly Length=5;
+}
+class DesktopF333 extends ShortPacket {
+  static readonly Name='Muss2Desktop'; static readonly Code=0xf3; static readonly SubCode=0x33; static readonly Length=20;
+}
+const desktopPackets=isMobileDevice()?[]:[DesktopF332,DesktopF333,DesktopBF00,DesktopBF01,DesktopBF02,DesktopBF03,DesktopBF04,DesktopBF06,DesktopBF07,DesktopBF08,DesktopBF09,DesktopF702,DesktopF704,DesktopF706,DesktopF807,DesktopFFF6,DesktopFB60];
+export const ServerToClientPackets = [...desktopPackets,...base.filter(p=>
+  !desktopPackets.some(d=>d.Code===Number(p.Code)&&'SubCode' in p&&d.SubCode===Number(p.SubCode)) && p.Name!=='StoreItemList' && !nativeCodes.has(p.Code) &&
+  !(p.Code===185 && 'SubCode' in p && [3,5].includes(Number(p.SubCode))) &&
+  !(p.Code===191 && 'SubCode' in p && [11,12,13].includes(Number(p.SubCode)))),
+  Muss2Viewport, Service48, Service178, Service179, Service180, Service181, Service182, Service183, Service187, Service185_3, Service185_5, Service191_11, Service191_12, Service191_13,
+  Muss2QuestRewardPacket, Muss2QuestKillsPacket, Muss2WorldQuestPacket, Muss2MatchScorePacket, Muss2ShopStockPacket,Muss2ShopPricesPacket,Muss2PcPointsPacket,Muss2PcBuyPacket,Muss2PcOpenPacket,
   Muss2CashInitPacket,Muss2CashPointsPacket,Muss2CashOpenPacket,Muss2CashBuyPacket,Muss2CashGiftAckPacket,Muss2CashPagePacket,Muss2CashUsePacket,Muss2CashVersionPacket,Muss2CashItemPacket,Muss2CashGiftPacket,Muss2CashPeriodPacket,
+  Muss2BagUpdatePacket, Muss2AdvancedPacket, Muss2PartyMapPacket,
   Muss2StarPacket, Muss2BossPacket, Muss2CalendarPacket, Muss2ResetPacket,
   Muss2CustomPacket, Muss2CharacterPacket, Muss2CalculatePacket, Muss2LifePacket, Muss2ManaPacket, Muss2DamagePacket,
-  Muss2EntryPacket, Muss2EntryLegacyPacket, Muss2RespawnPacket, Muss2BankPacket, Muss2RankingPacket, Muss2RankingCountPacket, Muss2DonateHistoryPacket,
+  Muss2MoveResultPacket, Muss2EntryPacket, Muss2EntryLegacyPacket, Muss2RespawnPacket, Muss2BankPacket, Muss2RankingPacket, Muss2RankingCountPacket, Muss2DonateHistoryPacket,
   Muss2EventTimePacket, Muss2BsvTimePacket, Muss2TmTimePacket, Muss2BsvRanksPacket, Muss2TmRanksPacket, Muss2TmOpenPacket,
   Muss2GuildMePacket, Muss2GuildRankPacket, Muss2GuildMembersPacket, Muss2GuildMaterialsPacket, Muss2GuildShopPacket, Muss2GuildResultPacket, Muss2AlchemyPacket,
   Muss2LevelPacket, Muss2PointPacket, Muss2PoisonPacket, Muss2ExperiencePacket, Muss2PartyPacket, Muss2CreatedPacket];

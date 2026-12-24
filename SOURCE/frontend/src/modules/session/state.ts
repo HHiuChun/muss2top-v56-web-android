@@ -151,6 +151,10 @@ export const Session = new (class {
    */
   onSocketLost(socket: WebSocket): void {
     if (socket === this.gsSocket) {
+      if (this.transferringMap) {
+        this.failMapTransfer(gameVersion.protocol.mapTransfer?.timeout ?? t('notify.connectionLost'));
+        return;
+      }
       this.gsSocket = undefined;
       this.encryptor = undefined;
       this.cancelLoginRetry();
@@ -315,7 +319,9 @@ export const Session = new (class {
   }
 
   sendToGS(buffer: DataView) {
-    let packet = new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+    if (this.transferringMap && (buffer.byteLength < 4 || buffer.getUint8(2) !== 0xb1 || buffer.getUint8(3) !== 1)) return;
+    // Encoding mutates its input. Callers retain the original request to match receipts.
+    let packet: Uint8Array = new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength).slice();
 
     const header = packet[0];
     xor32.Encrypt(packet);
@@ -415,6 +421,7 @@ export const Session = new (class {
   }
 
   disconnectFromGameServer() {
+    this.clearMapTransfer();
     this.cancelLoginRetry();
     if (this.gsAttempt?.timer) clearTimeout(this.gsAttempt.timer);
     this.gsAttempt = null;
@@ -429,6 +436,45 @@ export const Session = new (class {
    * from C1 B1 00 (`ReceiveChangeMapServerInfo`); consumed by the next
    * `GameServerEntered`.
    */
+  transferringMap = false;
+  private transferTarget?: WebSocket;
+  private transferTimer?: ReturnType<typeof setTimeout>;
+  private transferAccepted = false;
+
+  private clearMapTransfer() {
+    if (this.transferTimer !== undefined) clearTimeout(this.transferTimer);
+    this.transferTimer = undefined;
+    this.pendingServerChange = null;
+    this.transferTarget = undefined;
+    this.transferAccepted = false;
+    this.transferringMap = false;
+  }
+
+  failMapTransfer(message: string) {
+    this.disconnectFromGameServer();
+    this.connectionLost = true;
+    this.loginProcessing = false;
+    this.playOnline();
+    addNotification(message, 'error');
+  }
+
+  mapTransferResult(result: number) {
+    if (!this.transferringMap || this.pendingServerChange || this.transferAccepted ||
+        this.transferTarget !== this.gsSocket) return;
+    if (result !== 1) {
+      this.failMapTransfer((gameVersion.protocol.mapTransfer?.refused ?? t('notify.connectionLost')) + ' (' + result + ')');
+      return;
+    }
+    this.transferAccepted = true;
+  }
+
+  acceptMapEntry(): boolean {
+    if (!this.transferringMap) return true;
+    if (!this.transferAccepted || this.transferTarget !== this.gsSocket) return false;
+    this.clearMapTransfer();
+    return true;
+  }
+
   private pendingServerChange: {
     authCode1: number;
     authCode2: number;
@@ -446,9 +492,18 @@ export const Session = new (class {
     port: number,
     auth: NonNullable<typeof this.pendingServerChange>
   ): void {
-    this.pendingServerChange = { ...auth };
     this.disconnectFromGameServer();
+    this.pendingServerChange = { ...auth };
+    const policy = gameVersion.protocol.mapTransfer;
+    this.transferringMap = !!policy;
     this.connectToGameServer(host, port);
+    this.transferTarget = this.gsSocket;
+    if (policy && this.gsSocket) {
+      const destination = this.gsSocket;
+      this.transferTimer = setTimeout(() => {
+        if (this.transferringMap && destination === this.gsSocket) this.failMapTransfer(policy.timeout);
+      }, 20000);
+    }
   }
 
   /**
@@ -458,13 +513,13 @@ export const Session = new (class {
    */
   sendServerChangeAuthentication(characterName: string): boolean {
     const pending = this.pendingServerChange;
-    if (!pending) return false;
+    if (!pending || this.transferTarget !== this.gsSocket) return false;
     this.pendingServerChange = null;
 
     const account = stringToBytes(this.username, SERVER_CHANGE_NAME_LENGTH);
     const character = stringToBytes(characterName, SERVER_CHANGE_NAME_LENGTH);
     Xor3Byte(account);
-    Xor3Byte(character);
+    if (!gameVersion.protocol.mapTransfer?.plainCharacterName) Xor3Byte(character);
 
     const p = ServerChangeAuthenticationPacket.createPacket(gameVersion.protocol.serverChangeAuthenticationSize);
     if (gameVersion.protocol.serverChangeAuthenticationSize !== undefined) p.writeLength(gameVersion.protocol.serverChangeAuthenticationSize);
@@ -595,6 +650,10 @@ export const Session = new (class {
   constructor() {
     makeObservable(this, {
       gsSocket: observable.ref,
+      transferringMap: observable,
+      switchToMapServer: action,
+      failMapTransfer: action,
+      acceptMapEntry: action,
       username: observable,
       password: observable,
       connectionLost: observable,

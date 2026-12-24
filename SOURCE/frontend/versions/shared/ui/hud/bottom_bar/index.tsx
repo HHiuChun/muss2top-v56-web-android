@@ -135,7 +135,7 @@ const Gauge = ({
  * (`UseItemRButton`); where the version's slots bind, a carried potion dropped
  * here binds the slot to that kind, the way Ctrl+key over the inventory does.
  */
-const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: string }) => {
+const ConsumableItem = observer(({ index, hotKey, classic }: { index: number; hotKey: string; classic?: boolean }) => {
   const items = Hero.items;
   const hotkey = Bag.itemHotkeys[index];
   const slot = findHotkeyItem(items, index, hotkey);
@@ -158,8 +158,8 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
             : t('bottomBar.emptySlot', { key: hotKey })
         }
         style={{
-          left: HOTKEY_X + index * HOTKEY_STEP,
-          top: HOTKEY_Y,
+          left: classic ? 210 + 30 * index : HOTKEY_X + index * HOTKEY_STEP,
+          top: classic ? local(453) : HOTKEY_Y,
           width: HOTKEY_SIZE,
           height: HOTKEY_SIZE,
         }}
@@ -181,8 +181,8 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
       {count > 0 && (
         <MuNumber
           value={count}
-          x={HOTKEY_COUNT_X + index * HOTKEY_STEP}
-          y={HOTKEY_COUNT_Y}
+          x={classic ? 226 + 31 * index : HOTKEY_COUNT_X + index * HOTKEY_STEP}
+          y={classic ? local(447) : HOTKEY_COUNT_Y}
         />
       )}
     </>
@@ -192,7 +192,7 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
 const HOTKEY_CODES = ITEM_HOTKEY_CODES;
 
 /** The slots the version has (`features.itemHotkeys`): Season 6 Q/W/E/R, 0.97d Q/W/E. */
-const ConsumableItems = () => {
+const ConsumableItems = ({classic}: {classic?: boolean}) => {
   const slots = gameVersion.features.itemHotkeys.slots;
 
   useEventBus('keyPressed', code => {
@@ -206,8 +206,8 @@ const ConsumableItems = () => {
 
   return (
     <>
-      {HOTKEY_KEYS.slice(0, slots).map((key, i) => (
-        <ConsumableItem key={key} index={i} hotKey={key} />
+      {HOTKEY_KEYS.slice(0, classic ? Math.min(3,slots) : slots).map((key, i) => (
+        <ConsumableItem key={key} index={i} hotKey={key} classic={classic} />
       ))}
     </>
   );
@@ -337,7 +337,13 @@ const DROP_NONE = -1;
 const FAN_Y = local(390);
 const FAN_WRAP = 18;
 
-function fanPosition(count: number): { left: number; top: number } {
+function fanPosition(count: number, classic = false): { left: number; top: number } {
+  if (classic) {
+    // NewUIMainFrameWindow.cpp:2359-2418. Keep subsequent rows inside the stage.
+    const offset = count < 11 ? (count%2 ? -Math.ceil(count/2) : count/2) : -5 + (count-11)%10;
+    const row = count < 11 ? 0 : 1 + Math.floor((count-11)/10);
+    return { left:310+offset*32, top:FAN_Y-row*38 };
+  }
   const w = SKILL_SLOT_WIDTH;
   const top = count >= FAN_WRAP ? FAN_Y - SKILL_SLOT_HEIGHT : FAN_Y;
   let left: number;
@@ -388,7 +394,7 @@ const SkillDragGhost = ({ drag }: { drag: SkillDrag }) =>
  * (bCantSkill), a running delay sweeps the slot red from the bottom
  * (RenderSkillDelay), and hovering shows RenderSkillInfo.
  */
-const SkillSlots = observer(() => {
+const SkillSlots = observer(({classic}: {classic?:boolean}) => {
   const [listOpen, setListOpen] = useState(false);
   /** The slot the open fan is picking for; -1 = it is only browsing. */
   const [assignSlot, setAssignSlot] = useState(-1);
@@ -543,7 +549,7 @@ const SkillSlots = observer(() => {
 
   return (
     <>
-      {page.map((slot, i) => {
+      {!classic && page.map((slot, i) => {
         const number = HeroSkills.skillHotkeys[slot] ?? -1;
         const state = number >= 0 ? skills.usability(number) : null;
         const usable = !!state?.requirementsMet;
@@ -631,10 +637,10 @@ const SkillSlots = observer(() => {
                 t('bottomBar.noSkill')) + t('bottomBar.skillHint')
         }
         style={{
-          left: CURRENT_SKILL_X,
-          top: SKILL_SLOT_Y,
+          left: classic ? 303 : CURRENT_SKILL_X,
+          top: classic ? local(443) : SKILL_SLOT_Y,
           width: SKILL_SLOT_WIDTH,
-          height: SKILL_SLOT_HEIGHT,
+          height: classic ? 34 : SKILL_SLOT_HEIGHT,
         }}
         onClick={uiClick(() => {
           if (listOpen) closeList();
@@ -661,7 +667,7 @@ const SkillSlots = observer(() => {
       </div>
       {listOpen &&
         fanSkills.map((number, count) => {
-          const { left, top } = fanPosition(count);
+          const { left, top } = fanPosition(count, classic);
           const usable = skills.requirementsMet(number);
           const key = hotkeyOf(number);
           const selected = number === HeroSkills.currentSkill;
@@ -688,7 +694,7 @@ const SkillSlots = observer(() => {
           className="skill-slot fan clear"
           title={t('bottomBar.clearSlot', { key: assignSlot })}
           style={{
-            ...fanPosition(fanSkills.length),
+            ...fanPosition(fanSkills.length, classic),
             width: SKILL_SLOT_WIDTH,
             height: SKILL_SLOT_HEIGHT,
           }}
@@ -791,7 +797,8 @@ const Orbs = observer(() => {
   );
 });
 
-export const BottomBar = observer(() => {
+export const BottomBar = observer(({ frame }: { frame?: React.ReactNode } = {}) => {
+  const classic = !!frame;
   const scale = MuWindows.scaleOf(BAR_ID);
 
   // `CMuHelper::Toggle`: the Start / Stop button of the position panel, on its key.
@@ -801,7 +808,7 @@ export const BottomBar = observer(() => {
 
   return (
     <div
-      className="bottom-bar"
+      className={classic ? 'bottom-bar classic-bar' : 'bottom-bar'}
       style={{
         width: BAR_WIDTH,
         height: BAR_HEIGHT,
@@ -809,7 +816,7 @@ export const BottomBar = observer(() => {
         transformOrigin: '50% 100%',
       }}
     >
-      {FRAME_PIECES.map(piece => (
+      {frame ?? FRAME_PIECES.map(piece => (
         <MuSpriteFrame
           key={piece.file}
           file={piece.file}
@@ -820,13 +827,13 @@ export const BottomBar = observer(() => {
         />
       ))}
 
-      <Orbs />
+      {!classic && <Orbs />}
 
-      <ConsumableItems />
+      <ConsumableItems classic={classic} />
 
-      <SkillSlots />
+      <SkillSlots classic={classic} />
 
-      {MAIN_FRAME_BUTTONS.map((button, index) => (
+      {!classic && MAIN_FRAME_BUTTONS.map((button, index) => (
         <BarButton
           key={button.file}
           index={index}
@@ -837,8 +844,7 @@ export const BottomBar = observer(() => {
         />
       ))}
 
-      <ExpBar />
-      <MasterExpBar />
+      {!classic && <><ExpBar /><MasterExpBar /></>}
       <PetCommandBar />
 
       <MuResizeGrip id={BAR_ID} width={BAR_WIDTH} />

@@ -5,8 +5,7 @@ import { t, type TextKey } from '@/i18n';
 
 /**
  * `CMixRecipes` (MixMgr.cpp): which `Mix.bmd` recipe the items in the tray make, how likely it is to
- * succeed and what it costs, and how close the tray is to the recipe it looks most like. The refinery
- * option ('G') is left out: Osbourne is not ported.
+ * succeed and what it costs, and how close the tray is to the recipe it looks most like. Option G checks the refining stone exceptions.
  */
 
 /** `MAX_ITEM_INDEX`: an item code is `group * 512 + number`. */
@@ -329,9 +328,18 @@ export function checkMix(recipes: readonly MixRecipe[], tray: readonly (Item | n
 }
 
 /** `IsMixSource` (MixMgr.cpp:254-302): whether the machine takes the item at all. */
-export function isMixSource(recipes: readonly MixRecipe[], item: Item, check: MixCheck): boolean {
+const armourExceptions = [0,2,4,5,6,7,8,10,11,12];
+const refiningExceptions = [
+  [0,1,2,4], [0,1,2], [0,1,2], [1,2,3,5,6], [0,1,2,3,8,9,10,11], [0,1,2], [0,1,2,3,4,6,7,9,10],
+  armourExceptions, armourExceptions, armourExceptions, armourExceptions, armourExceptions,
+];
+
+// MixMgr.cpp:1058-1086, IsSourceOfRefiningStone.
+export const canRefineStone = (item: Item) => (item.lvl ?? 0) >= 4 || !refiningExceptions[item.group]?.includes(item.num);
+
+export function isMixSource(recipes: readonly MixRecipe[], item: Item, check: MixCheck, jerridon = false): boolean {
   // The Lucky armour (indexes 62-72 of groups 7-11) goes to Jerridon only (`Check_LuckyItem`).
-  if (item.group >= 7 && item.group <= 11 && item.num >= 62 && item.num <= 72) return false;
+  if (!jerridon && item.group >= 7 && item.group <= 11 && item.num >= 62 && item.num <= 72) return false;
   const mix = toMixItem(item);
   const charmsAllowed = !check.recipe || check.recipe.charmOption === 'A';
   if (mix.charm && charmsAllowed && check.charmBonus + mix.count <= 10) return true;
@@ -343,6 +351,7 @@ export function isMixSource(recipes: readonly MixRecipe[], item: Item, check: Mi
       if (recipe.mixOption === 'B' && CHAOS_WEAPONS.has(mix.type)) continue;
       if (recipe.mixOption === 'C' && mix.guardianOption) continue;
       if (recipe.mixOption === 'D' && mix.fenrirOption) continue;
+      if (recipe.mixOption === 'G' && !canRefineStone(item)) continue;
       if (recipe.mixOption === 'E' && !(mix.equipment || mix.wing || mix.upgradedWing || mix.thirdWing)) continue;
       return true;
     }

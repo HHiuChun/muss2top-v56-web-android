@@ -22,6 +22,8 @@ export function parseEntry(p: DataView) {
     currentAG: values[4], maxAG: values[5], currentSD: values[6], maxSD: values[7] };
   const accountLevel = p.getUint8(69);
   if (accountLevel > 3 || values.some(v => v > 0x7fffffff)) return null;
-  return { base: out.buffer, vitals, accountLevel, reset: p.getUint32(72, true), points: p.getUint32(76, true),
+  const extensions = p.getUint8(68);
+  const extensionPrice = p.byteLength === 136 && extensions < 4 ? p.getUint32(132, true) : 0;
+  return { extensionPrice, extensions: extensions <= 4 ? extensions : 0, base: out.buffer, vitals, accountLevel, reset: p.getUint32(72, true), points: p.getUint32(76, true),
     stats: Array.from({ length: 5 }, (_, i) => p.getUint32(112 + i * 4, true)), pk: p.getUint8(56) };
 }

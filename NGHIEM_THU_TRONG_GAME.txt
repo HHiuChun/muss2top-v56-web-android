@@ -1,169 +1,22 @@
-﻿NGHIỆM THU CHƠI CHUNG 0.10
+﻿NGHIỆM THU WEB PC 0.20.0
 
-Trước khi bắt đầu, dùng tài khoản thử do dev quản lý và kiểm tra các bước trong
-GIAO_DIEN_VA_DANG_NHAP.txt trên VPS. Không gửi thông tin đăng nhập cho bên khác.
-1. Chuẩn bị các tài khoản test riêng, không đăng nhập trùng một tài khoản. Dùng PC V56
-   làm đối chiếu, chọn cùng Sub PK, cùng map, cùng tọa độ trên PC, Android và web.
-2. So sánh nhân vật, đồ, Reset, VIP, Nâng Sao, chỉ số và cấp sau khi đăng nhập. Kiểm tra
-   PC thấy người chơi Android/web và ngược lại, di chuyển hai chiều, chat, mời party, đánh quái.
-3. Thử chạm 2 ngón, mở bảng khi đang di chuyển, bàn phím ảo, mất mạng, chuyển nền và thoát.
-   Không gửi lặp giao dịch bị mất xác nhận. Nếu server từ chối phiên, ghi mã lỗi và thời gian
-   cho dev đối chiếu log máy chủ. Giữ nguyên xác thực và chính sách kiểm tra thiết bị.
-4. Thoát hẳn Android rồi đăng nhập cùng nhân vật trên PC để kiểm tra trạng thái lưu.
-   Làm lại với web. Thử các tình huống chi tiết bên dưới trên môi trường test trước khi mở.
-5. Kiểm tra HTTPS/WSS thật, tải đồng thời và các máy Android dùng GPU/WebView khác nhau.
-   Không chuyển gói dev, dữ liệu tài khoản hoặc khóa ký cho người chơi.
+Ghi mã build, trình duyệt, thời gian, sub, thao tác, kết quả trên PC V56 và web. Dùng tài khoản thử riêng, không dùng tài khoản quản trị. Che thông tin định danh và không thu mật khẩu trong log.
 
-KỊCH BẢN NGHIỆM THU CHO DEV
+1. Kết nối và nhân vật
+Chọn Web PC rồi Sub PK. Dùng cùng một tài khoản kiểm thử lần lượt trên PC và web. Thoát hẳn trước khi đổi client. So danh sách nhân vật, chỉ số, hành trang, tiền và trạng thái khi vào lại. Nếu PC vào được nhưng web báo sai mật khẩu, ghi thời điểm, mã phản hồi, sub, bản build và bước dừng. Không tắt kiểm tra máy chủ.
 
-Thực hiện trên sub/tài khoản test có dữ liệu đối chiếu, dùng số ngọc/WCoin nhỏ
-đã chuẩn bị. Không dùng tài khoản người chơi đang giữ tài sản để thử lỗi mất kết nối.
+2. Đối chiếu hình ảnh
+Cùng nhân vật, map, tọa độ, hướng máy quay và cỡ khung hình, chụp 1280 x 720 và 800 x 450 trên hai client. So chữ, khung, hitbox, vật liệu, ánh sáng, bóng, hiệu ứng và chuyển động. Thu gọn chân dung và đổi kích thước giao diện. Kiểm tra cảnh báo độ bền dưới bản đồ, hai nửa nhẫn, tên và tên nỏ, thông tin thú. Kiểm tra Ctrl+F8.
 
-A. CƠ BẢN
-1. Đăng nhập, chọn/tạo nhân vật, vào Lorencia, di chuyển và chuyển map.
-2. Kiểm tra cấp/Reset/điểm, HP/MP/SD/AG gồm giá trị >65.535; bị đánh, dùng bình,
-   chết/hồi sinh và đổi đồ. Không để số ngắn ghi đè số đầy đủ.
-3. Mở/đóng panel bằng nút và Esc; HUD gọn/mở rộng chỉ có một VIP | ★ dưới ảnh.
-4. Thử đồ/kho/shop/skill/party/guild/trade/NPC và các sự kiện đang vận hành.
+3. Moss
+Đang ở chế độ xem trước. Không gửi lệnh trừ WCoinC. Mã PC dùng 50.000, cấu hình Sub PK cục bộ ghi 2.000.000.000. Cần xác nhận giá đang áp dụng, điều kiện túi và phản hồi kết quả với người vận hành trước khi bổ sung chế độ quay thật.
 
-B. NÂNG SAO
-1. Ghi nhận sao/điểm, số ngọc rời hợp lệ trong túi và bản ghi SQL trước mỗi lần.
-2. Nộp từng loại: Ước Nguyện +20 điểm/viên; Tâm Linh +10; Sinh Mệnh/Sáng Tạo +1.
-   Đếm đúng ngọc rời được server chấp nhận, không tính trang bị/kho/ngân hàng/slot khóa.
-3. Nhấp nhanh nhiều lần: chỉ một yêu cầu được phát khi đang chờ. Số ngọc trên
-   web không bị trừ trước khi GS/DS xác nhận; kho/ngọc đóng gói phải tuân theo GS.
-4. Đủ 1.000 điểm: nâng một bậc, điểm dư giữ lại. Bậc 20 không nâng/nộp thêm.
-5. Đóng web/mất mạng giữa lúc nộp/nâng; đăng nhập lại và so ngọc/điểm/sao với SQL.
-   Web không tự phát lại giao dịch tài sản sau timeout hoặc reconnect.
-6. Chuyển sub/đổi nhân vật/thoát game rồi vào lại: trạng thái không lẫn giữa phiên,
-   không mất sao và không nhân ngọc. Kiểm tra cả client Windows đang dùng.
-7. Thử đồng thời trade, chuyển kho, bán đồ khi đang có giao dịch sao để xác nhận
-   hàng rào phía GS/DS vẫn hoạt động. Không lấy test mock làm bằng chứng SQL thật.
+4. Tích nạp
+GS cần trả số tích nạp và cờ đã nhận. Khi chưa có dữ liệu phải khóa nhận quà. Dùng dữ liệu kiểm thử do vận hành cấp, kiểm tra các mốc 50.000, 150.000, 350.000 và 850.000 WCoinC, quà đúng lớp, nhận một lần, từ chối, túi đầy và vào lại. Không lấy số dư hiện tại làm số tích nạp. Nhánh xử lý ở CustomPacketData.cpp và đồng bộ ở ObjectManager.cpp bị chú thích trong bộ nguồn GS cục bộ.
 
-C. RESET
-1. Đọc đúng phí Zen/WCoinC, cấp, giới hạn, thời gian chờ từ VPS; thiếu quote
-   ResetRules phải khóa Bắt đầu, không dùng giá đoán.
-2. Start chỉ thành Đang bật sau cờ server; Stop chỉ gửi một toggle rồi chờ xác nhận.
-3. Kiểm tra tự cộng từng chỉ số và lựa chọn không tự cộng, cả thường lẫn VIP.
-4. Thiếu phí/chưa đủ cấp/đạt giới hạn: server từ chối, không tự đổi Reset ở web.
-5. Mất mạng giữa lúc toggle: web không gửi lại mù. Nếu trạng thái chưa xác định,
-   đăng nhập lại để đồng bộ trước khi thao tác tiếp.
+5. Giao dịch
+Dùng hai tài khoản thử và vật phẩm thử giá trị thấp. Kiểm tra mời, từ chối, hủy, thay đổi Zen hoặc vật phẩm sau xác nhận. Theo dõi 6 giây chờ và việc đặt lại đồng ý ở hai bên. Đối soát vật phẩm và Zen sau hoàn tất, ngắt kết nối và vào lại. Không tự động gửi lại thao tác không rõ kết quả.
 
-D. VIP VÀ CHÍNH SÁCH CŨ
-1. Đối chiếu index/ngày/giá gói trên VPS với GetMain. Thử đủ/thiếu WCoinC.
-2. Nhấp mua, xác nhận một lần, nhấp nhanh không mua lặp. Đợi server trả trạng thái.
-3. Mất mạng/timeout sau xác nhận: không gửi lại mua; relog và kiểm tra tiền/hạn VIP.
-4. VIP mới nhận drop item/Zen theo bản vá native; mọi tài khoản vẫn nhận buff NPC
-   theo chính sách cũ. Không bật lại Auto VIP đã bị loại bỏ.
-
-E. BOSS / LỊCH / WEB CỘNG ĐỒNG
-1. Có sát thương của mình mới hiện bảng boss; Top5, hạng >5, số máu/sát thương
-   đúng; hết hạn sau không hoạt động, đổi map/chết/sub không giữ boss ma.
-2. Lịch nhận đủ dòng, không trộn revision và không mất dấu tiếng Việt.
-3. Thử từ máy khác qua HTTPS: không lỗi mixed content, WSS đúng miền, không dùng
-   localhost của người chơi. Kiểm tra IP/giới hạn phiên/chính sách web identity.
-4. Đo tải đồng thời, CPU/RAM/băng thông/FPS và các đường đi/map thực tế trước khi
-   mời đông người. Phân quyền GM do GS quyết, không do nút trên trình duyệt.
-
-Ghi lại build/hash, sub, thời điểm và kết quả mỗi bước; không ghi mật khẩu vào log.
-Các giao dịch thật, nghiệm thu SQL và tải cộng đồng do dev thực hiện sau bàn giao.
-
-
-NGHIỆM THU THÊM CỦA 0.3 (TÀI KHOẢN TEST RIÊNG)
-1. Đăng nhập đúng/sai, tạo/xóa nhân vật hợp lệ, vào map, tăng cấp và cộng điểm;
-   kiểm tra XP/HP/MP/SD/AG vượt 65.535. Chuyển map-server và sub không giữ UI cũ.
-2. Tạo party đủ 10 người, sparse index sau khi loại thành viên; HP và tên/map;
-   mời, rời, đổi mật khẩu, recall nhận một lần, hết hạn, chia đội, trade/shop gần.
-3. Mỗi loại ngân hàng: gửi viên/bó, rút1/10/20/30/99; click nhanh, snapshot lặp,
-   full inventory, mất kết nối giữa gửi và ACK. So tồn kho/bank trong SQL.
-4. Quà online/tích nạp/ngày/tuần/referral: trước/sau mốc, bit mốc thưa và bit31,
-   chỉ nhận một lần, relog/chuyển sub; thử hai phiên và GS/DS gián đoạn.
-5. Gacha từng nhóm hiện hành: giá 1/5/10, nhóm cấm mua, hết lượt, tốn đúng lượt,
-   quà/bonus đúng cấu hình, túi đầy, không tự gửi lại lúc thiếu ACK.
-6. Hanzo nâng cấp sạch/thêm Luck/Excellent: source hết điều kiện, sai Reset,
-   thiếu nguyên liệu túi, đủ nguyên liệu, đồ thần, kết quả/nghề, token cũ, đổi
-   vật phẩm cùng ô, đổi lựa chọn sau preview, đóng NPC/đi bộ, lỗi/timeout/relog.
-7. Chế tác code11: đúng ba vật phẩm khác ô, cùng nhóm/cấp/grade/Excellent,
-   phí Zen/WCoin, vật liệu/bùa, guard bật/tắt, thành công/thất bại và túi đầy.
-8. Swap/Hài Hòa/chuyển thuộc tính: preview đúng vật phẩm, thay 1/2 vật phẩm sau
-   báo giá, hết hạn, đủ/thiếu phí, tỷ lệ thành công/thất bại, đồ thần/trang bị.
-9. Guild: level/devote/ranking/online, từng vật liệu, cống hiến, mua đúng chỉ số
-   catalog, đổi catalog, thiếu điểm/Zen/WCoin/túi; không trộn ACK donate và buy.
-10. Tài khoản: mật khẩu sai/đúng/mã cá nhân, đổi tên trùng/hợp lệ, đổi nghề khi
-    còn đồ/sau tháo đồ, relog; mã giới thiệu, khóa/mở đồ, Loa có dấu và dài99byte.
-11. Buff tại đúng NPC/ngoài phạm vi, AutoHP server và helper thường; không bật
-    lại AutoVIP hay automation đã loại khỏi bản native.
-12. Events: timer/đăng ký/di chuyển hợp lệ, map khác không nhận bảng điểm cũ,
-    BsV/Thần Ma đúng đội/rank/countdown/kết thúc/death; map custom phải hoàn
-    thiện và nghiệm thu trước, không thay bằng nền stock để đánh dấu đạt.
-13. Nạp tiền: cấu hình ngân hàng thật, account/amount/nội dung QR, history;
-    không coi tạo QR là đã trả tiền hay tự cộng tiền ở trình duyệt.
-14. So sánh mọi patch riêng trên VPS với bộ cũ và file source đang bàn giao.
-    Chỉ mở từng nhóm sau khi dev ký nhận kết quả và có rollback/web monitoring.
-
-
-NGHIỆM THU BỔ SUNG 0.4 - DEV THỰC HIỆN TRÊN TÀI KHOẢN TEST
-1. Dùng gate/lệnh được GS cho phép để vào86/88/89. So native cùng tọa độ/góc:
-   độ cao, nền, đường/biên va chạm, cổng/tường, vật thể xuyên nền, dịch chuyển,
-   death/respawn, rời map và chuyển sub. Không ép requestWarp trên game live.
-2. Map88 có3.197 placement, map86 có221, map89 có763: đo FPS/RAM/tải mạng
-   khi tập trung người, cánh custom, skill và hiệu ứng. Không lấy FPS fixture
-   máy local làm cam kết100 người/trận hay120FPS trên mọi máy.
-3. Thử5 cánh custom ở inventory/drop/equip/preview, nhìn người khác, cape gắn
-   đúng vai/lưng, animation, màu/alpha/_R. Thử NPC526 Trụ CTC và vật phẩm custom.
-4. So CEffect với CustomCloak.cpp đã kèm source/fixture; kiểm tra màu, nhịp sáng,
-   lớp mesh, UV/atlas và default59. Xác nhận waterring không còn vật liệu trắng.
-5. PCPoint: safe/non-safe zone, shop bật/tắt, hàng trống, loại giá4/5, thiếu
-   từng tiền, hạn mua ngày, full inventory/stack, thành công/từ chối. So cả
-   WCoin, PCPoint, count ngày và inventory DB trước/sau, relog/chuyển sub.
-6. CashShop: version đúng/sai/thiếu, catalog sai ID, từng C/P/GP, biến thể,
-   đủ/thiếu tiền, gift bật/tắt, người nhận sai/đúng, lời nhắn có dấu, kho/quà
-   nhiều trang, nhận full inventory, đồ thời hạn và hết hạn.
-7. Click nhanh, double click, hai tab/phiên, trễ snapshot, mất kết nối trước/
-   sau trừ tiền, DS chậm/GS crash, thoát khi chờ. Không resend. Kiểm tra log
-   và SQL để đảm bảo không mất/nhân tiền/đồ; client fixture không chứng nhận SQL.
-8. Chạy lại Star4ngọc, Resetthường/VIP, VIPtuần/tháng, bank, Hanzo, Gacha,
-   guild, party10, rewards và các kịch bản0.3 phía trên. Giữ nút VIP | ★
-   đúng vị trí, Ctrl+F8 credits, Esc và giao diện960x540/1280x720.
-9. Qua HTTPS thật: WSS, cache release, tốc độ lần đầu, đăng nhập lại, proxy
-   timeout, restart gateway, log và rollback. Dev ký kết quả trước mở cộng đồng.
-
-
-NGHIỆM THU 0.5
-1) Kiểm tra ba item Rồng còn model theo cấu hình hiện tại, so native cùng góc
-   và vị trí: +0/+9/+15, inventory/drop/held, Off/Legacy/Both/Improved.
-2) So nhịp sáng, cuộn UV và atlas ở các mốc 49/50, 749/750, 999/1000/1001ms.
-   Đổi đồ, đóng UI, chuyển map/sub: sprite cũ phải được giải phóng.
-3) Các item Trấn Phái đã bị xóa tiếp tục không xuất hiện. Không khôi phục đồ
-   hoặc đăng ký model mới chỉ để thử các binding CEffect còn sót trong GetMain.
-4) Waterring: kim loại giữ nguyên, slot ngọc có texture ngọc nước, UV/normal
-   và hình dạng không đổi; không còn vật liệu trắng do thiếu ảnh. Nếu cần đúng
-   ảnh waterring nguyên bản phải có file gốc và so lại; gói này dùng ảnh thay thế.
-5) Chạy lại toàn bộ Nâng Sao/Reset/VIP/bank/shop, ba map và các kịch bản 0.4
-   phía trên. Đối chiếu log, tồn kho và SQL trên tài khoản test trước khi phát hành.
-
-Kiểm tra hình ảnh 0.10
-1. Cùng độ phân giải, cùng vị trí, nhân vật và trang bị, quay nhân vật ở Lorencia, Arena và ba bản đồ riêng. Đối chiếu góc máy, chiều sâu, đường đi, bóng và màu nền với PC.
-2. Thử đeo và tháo cánh 150, 151, 152 rồi đổi sang 155 và 156. Kiểm tra vị trí sáng khi chạy, dừng, đổi bản đồ. Đối chiếu từng kỹ năng và hiệu ứng trong giao tranh.
-3. Thu gọn và mở chân dung. Kiểm tra một nút VIP | ★, tổ đội đủ mười người, Reset thường và VIP, mua VIP, lịch nhiều ngày, nhiều boss. So khớp số liệu do máy chủ xác nhận. Không xác nhận giao dịch thực khi chưa được phép.
-4. Mở APK theo chiều ngang. Thử di chuyển, đổi màn hình, đưa ứng dụng về nền rồi trở lại. Chụp lỗi đã che dữ liệu tài khoản, ghi dòng máy, phiên bản Android, WebView, map và trang bị.
-5. Thử trên hồ sơ trình duyệt mới. Chụp cố định cảnh Sub PK trong 20 giây. Kiểm tra quạ bay, tư thế cưỡi ngựa và lửa rơi, so với PC ở cùng tỉ lệ khung hình.
-6. Thử 30 nút ngoại tuyến trên 5 trang. So với nhân vật PC có cùng kỹ năng. Đối chiếu tia sét ở gần và xa, vòng lửa khi đáp đất, đổ màu lên nền và các hiệu ứng chồng nhau. So sánh cả chế độ cổ điển và thiết lập đã lưu. Trên Android kiểm tra thanh thử không che nút di chuyển.
-7. Đăng nhập trên máy chủ kiểm thử được phép. Kiểm tra VIP Tuần và VIP Tháng, giá và bước xác nhận, lọc nghề và phân trang xếp hạng, chuyển map, chọn lại nhân vật và thoát về đăng nhập. Chỉ thực hiện giao dịch khi có ủy quyền.
-
-
-Bản thử 0.9
-
-• Chọn Thử skill 3D ở /choi.html hoặc trong APK. Dùng hai nút mũi tên để xem 5 trang, mỗi trang 6 nút. Chờ nhân vật và tài nguyên tải xong. Thử lại một lần nếu hiệu ứng ngắn xuất hiện khi đang tải. Dấu × đóng thanh thử. Đạn có điểm ngắm ngoại tuyến và các phép hỗ trợ có thể tự nhắm vào nhân vật mẫu.
-• Dùng Chức năng để xem các cửa sổ. Có thể cuộn dọc hoặc vuốt phần nội dung dài. Tài khoản và các nhóm dịch vụ có cột chọn bên trái. Dấu ? trong ngân hàng nghĩa là chưa nhận số dư từ máy chủ. Không nhập thông tin tài khoản thật ở chế độ thử.
-• Mở XEM_GIAO_DIEN.html trong thư mục đã giải nén để xem ảnh chụp. Tài khoản, giao dịch và trận đánh thật vẫn cần nghiệm thu với đội phát triển.
-
-So màu cùng cảnh và cấu hình ở Lorencia, Crywolf và công thành. Đối chiếu khi nhiều nhân vật dùng Twister. Kiểm tra toàn bộ tab và nút xác nhận với dữ liệu thử được cấp trên môi trường nghiệm thu. Không bấm lại thao tác khi chưa có kết quả.
-
-Thử giao diện 0.10
-1. Mở Thử skill 3D để vào Lorencia với nhân vật mẫu. Dùng hai mũi tên trên thanh kỹ năng để chuyển trang. Dấu × tắt thanh thử.
-2. Mở Chức năng. Dùng − hoặc + ở hàng Giao diện. Mặc định trả tùy chọn kích thước về 100%. Tỉ lệ được lưu trên thiết bị, dùng chung với mục Interface size trong cài đặt.
-3. Bấm mũi tên thu gọn chân dung. Các cửa sổ và HUD giảm thêm 15% so với cỡ đã chọn. Mở rộng để bỏ mức giảm này. Khi thu nhỏ khung trình duyệt, kích thước giao diện cũng thích nghi. Kích thước thực tế còn phụ thuộc giới hạn màn hình.
-4. Mở Ngân hàng ngọc, Tài khoản, VIP, Reset, Lịch sự kiện, Shop Danh Vọng và CashShop. Chữ, hình, nút và vùng bấm phải cùng đổi cỡ. Cuộn dọc để xem hết nội dung. Các cửa hàng ngoại tuyến chỉ xem khung, không thực hiện giao dịch.
-
-Đối chiếu tỉ lệ 100%, 70% rồi mở lại ứng dụng. Kéo cửa sổ sát góc dưới, thay đổi tỉ lệ, thử mở rộng HUD, khôi phục mặc định và đóng bằng ×. Thử trên màn hình ngang nhỏ và màn hình PC.
+6. Công Thành
+Kiểm tra đường chuyển kênh, lịch và điều kiện vào trước khi thử. Dữ liệu tại máy chỉ có đường từ Sub Trade 21 sang Sub CTC 39 và Mini đang tắt. Không tự chuyển Sub PK sang 39. Kiểm tra NPC, phe công và thủ, cổng vào, thời gian, trụ, cửa, trạng thái thắng thua, bản đồ sau khi thoát và đăng nhập lại.
+Các mục khác gồm Auto VIP, nhiệm vụ, NPC, sự kiện, shop và giao dịch cần nghiệm thu riêng. Không suy ra trạng thái VPS từ gói tin mẫu.

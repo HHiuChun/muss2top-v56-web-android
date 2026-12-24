@@ -1,5 +1,6 @@
 import type { Item } from '../../ecs/world';
 import type { ItemHotkeys } from '../../version/contract';
+import { storagePages } from './storagePages';
 import { InventoryConstants } from '@/core/inventoryConstants';
 
 /**
@@ -103,7 +104,7 @@ function searchRange(slot: number, hotkey: ItemHotkey): [number, number] {
 }
 
 const GRID_START = InventoryConstants.LastEquippableItemSlotIndex + 1;
-const GRID_END = InventoryConstants.FirstExtensionItemSlotIndex;
+
 
 /** Items with a level of their own, where the level must match to count. */
 const levelMatters = (n: number) => n === SIEGE || n === TOWN_PORTAL || n === FRUIT;
@@ -121,7 +122,7 @@ export function findHotkeyItem(
   const [start, end] = searchRange(slot, hotkey);
 
   for (let n = start; n >= end; n--) {
-    for (let i = GRID_END - 1; i >= GRID_START; i--) {
+    for (let i = storagePages.bagEnd - 1; i >= GRID_START; i--) {
       const item = items[i];
       if (!item || item.group !== POTION_GROUP || item.num !== n) continue;
       if (levelMatters(n) && (item.lvl ?? 0) !== hotkey.level) continue;
@@ -142,7 +143,7 @@ export function countHotkeyItems(
   let count = 0;
 
   for (let n = start; n >= end; n--) {
-    for (let i = GRID_START; i < GRID_END; i++) {
+    for (let i = GRID_START; i < storagePages.bagEnd; i++) {
       const item = items[i];
       if (!item || item.group !== POTION_GROUP || item.num !== n) continue;
       if (!isHealing(n) && levelMatters(n) && (item.lvl ?? 0) !== hotkey.level) {

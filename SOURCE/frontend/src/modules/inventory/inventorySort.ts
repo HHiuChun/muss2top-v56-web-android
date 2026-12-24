@@ -1,5 +1,6 @@
 import { reaction } from 'mobx';
 import { t } from '../../i18n';
+import { storagePages } from './storagePages';
 import { Bag } from './state';
 import { Session } from '../session';
 import { addNotification } from '../chat';
@@ -11,10 +12,8 @@ import {
   type Square,
 } from './inventoryLayout';
 import {
-  gridFirstIndex,
   StorageKind,
   storageColumns,
-  storageRows,
 } from './itemStorage';
 
 /**
@@ -51,8 +50,7 @@ type Grid = {
 function read(storage: StorageKind): Grid {
   const items = Bag.itemsOfStorage(storage);
   const columns = storageColumns(storage);
-  const rows = storageRows(storage);
-  const first = gridFirstIndex(storage);
+  const { first, rows } = storagePages.grid(storage);
   const squares: Square[] = [];
 
   for (let square = 0; square < columns * rows; square++) {
@@ -77,6 +75,7 @@ function occupancy(grid: Grid, ignore: number): Uint8Array {
 export const InventorySort = new (class _InventorySort {
   private storage: StorageKind = StorageKind.Inventory;
   private running = false;
+  private page = 0;
   private moves = 0;
   private parks = 0;
   private stop: (() => void) | null = null;
@@ -97,6 +96,7 @@ export const InventorySort = new (class _InventorySort {
     if (Bag.pickedItem || Bag.pendingItemMove) return;
 
     this.storage = storage;
+    this.page = storagePages.page(storage);
     this.running = true;
     this.moves = 0;
     this.parks = 0;
@@ -136,6 +136,7 @@ export const InventorySort = new (class _InventorySort {
 
     // Planned afresh every step: after a move (or a park) the grid is a
     // different grid, and a plan keyed by the old slots would be stale.
+    if (storagePages.page(this.storage) !== this.page) { this.cancel(); return; }
     const grid = read(this.storage);
     const targets = planLayout(grid.squares, grid.columns, grid.rows, grid.first);
 

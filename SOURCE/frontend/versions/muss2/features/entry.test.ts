@@ -8,7 +8,9 @@ it.each([132, 136])('normalizes the native %i-byte entry while preserving 32-bit
   p.setUint8(56, 3); p.setUint8(69, 1); p.setUint32(72, 500, true); p.setUint32(76, 120000, true);
   for (let i = 0; i < 8; i++) p.setUint32(80 + 4 * i, 200000 + i, true);
   for (let i = 0; i < 5; i++) p.setUint32(112 + 4 * i, 90000 + i, true);
+  p.setUint8(68, 2); if (size === 136) p.setUint32(132, 200000, true);
   const value = parseEntry(p); expect(value).not.toBeNull();
+  expect(value?.extensionPrice).toBe(size === 136 ? 200000 : 0);
   expect(value?.reset).toBe(500); expect(value?.points).toBe(120000); expect(value?.accountLevel).toBe(1);
   expect(value?.stats).toEqual([90000, 90001, 90002, 90003, 90004]);
   expect(value?.vitals.currentHP).toBe(200000);

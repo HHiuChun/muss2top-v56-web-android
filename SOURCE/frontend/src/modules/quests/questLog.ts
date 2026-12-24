@@ -3,6 +3,7 @@ import { t, type TextKey } from '../../i18n';
  * (NewUIQuestProgress.cpp), `CNewUIMyQuestInfoWindow` (NewUIMyQuestInfoWindow.cpp).
  * Packet map and quest key: readme.md. */
 import { observable, reaction, runInAction } from 'mobx';
+import { gameVersion } from '@/version';
 import { GameOptions } from '@/controllers/settings';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { itemLevelName } from '@/controllers/item_rules';
@@ -158,6 +159,7 @@ const state = observable({
    * groups - so only the fact is remembered.
    */
   eventQuestsReceived: false,
+  suggested: 0,
 
   // ---- CNewUIMyQuestInfoWindow ----
   myQuestOpen: false,
@@ -179,6 +181,10 @@ export function eventQuestListReceived(): boolean {
 export function questSubject(key: number): string {
   const entry = questProgressEntry(key);
   const subject = entry ? questWords(entry.subject) : undefined;
+  if (!subject && entry?.uiType === 1 && gameVersion.protocol.serverPushesQuestList && questKeyNumber(key) === 0) {
+    const next = questProgressEntry(key + 1);
+    if (next?.subject && next.uiType === 1) return questWords(next.subject) || t('quest.tab.quest');
+  }
   return subject ?? t('quest.subjectFallback', { number: questKeyNumber(key), group: questKeyGroup(key) });
 }
 
@@ -186,6 +192,22 @@ export function questSubject(key: number): string {
 export function questSummaryLines(key: number): string[] {
   const entry = questProgressEntry(key);
   return entry ? questWordLines(entry.summary) : [];
+}
+
+// QuestMng.cpp:786-825. An offer is not an accepted quest.
+export function suggestedQuest(): number {
+  const key = state.suggested;
+  return key && questProgressEntry(key)?.uiType === 1 && !state.active.includes(key) ? key : 0;
+}
+
+export function openSuggestedQuest(): void {
+  const key = suggestedQuest();
+  if (!key || state.busy || state.listOpen || state.progressOpen || dialogueOpen() || Session.isOffline) return;
+  selectQuest(questKeyNumber(key), questKeyGroup(key), 0);
+}
+
+export function detachedQuest(key: number): boolean {
+  return !!gameVersion.protocol.serverPushesQuestList && questProgressEntry(key)?.uiType === 1;
 }
 
 export function questListOpen(): boolean {
@@ -252,28 +274,52 @@ export function myQuestEmptyMessage(): string {
 
 // ---- commands ----------------------------------------------------------------
 
+let questTimer: ReturnType<typeof setTimeout> | undefined;
+function clearQuestWait(): void {
+  if (questTimer !== undefined) clearTimeout(questTimer);
+  questTimer = undefined;
+}
+
+function waitForQuestReply(group: number): void {
+  clearQuestWait();
+  runInAction(() => { state.busy = true; });
+  const notice = gameVersion.protocol.questNoReply;
+  if (!notice) return;
+  const socket = Session.gsSocket;
+  questTimer = setTimeout(() => {
+    questTimer = undefined;
+    if (!state.busy || Session.gsSocket !== socket || Session.isOffline) return;
+    runInAction(() => { state.busy = false; });
+    // Only ask for counters. Never replay accept, complete or cancel on a timeout.
+    for (const key of state.active) if (questKeyGroup(key) === group) requestQuestState(key);
+    closeQuestProgress();
+    closeQuestList();
+    addNotification(notice, 'error');
+  }, 12000);
+}
+
 function send(buffer: DataView): boolean {
-  if (Session.isOffline) return false;
+  if (Session.isOffline || Session.transferringMap) return false;
   Session.sendToGS(buffer);
   return true;
 }
 
 /** `SendActiveQuestListRequest` + `SendEventQuestStateListRequest`. */
 export function requestActiveQuests(): void {
+  if (gameVersion.protocol.serverPushesQuestList) return;
   send(ActiveQuestListRequestPacket.createPacket().buffer);
   send(EventQuestStateListRequestPacket.createPacket().buffer);
 }
 
 /** `SendQuestSelection`: the hero picked a quest in the NPC's list. */
-export function selectQuest(number: number, group: number): void {
+export function selectQuest(number: number, group: number, choice = 0): void {
+  if (state.busy) return;
   const packet = QuestSelectRequestPacket.createPacket();
   packet.QuestNumber = number;
   packet.QuestGroup = group;
-  packet.SelectedTextIndex = 0;
+  packet.SelectedTextIndex = gameVersion.protocol.questDialogSelection ? choice : 0;
   if (send(packet.buffer)) {
-    runInAction(() => {
-      state.busy = true;
-    });
+    waitForQuestReply(packet.QuestGroup);
   }
 }
 
@@ -286,32 +332,29 @@ export function answerQuestStep(index: number): void {
   packet.QuestGroup = questKeyGroup(key);
   packet.ProceedAction = index + 1;
   if (send(packet.buffer)) {
-    runInAction(() => {
-      state.busy = true;
-    });
+    waitForQuestReply(packet.QuestGroup);
     playUiSound('click');
   }
 }
 
 /** `SendQuestCompletionRequest`. */
 export function completeQuest(key = state.currentKey): void {
+  if (state.busy) return;
   const packet = QuestCompletionRequestPacket.createPacket();
   packet.QuestNumber = questKeyNumber(key);
   packet.QuestGroup = questKeyGroup(key);
   if (send(packet.buffer)) {
-    runInAction(() => {
-      state.busy = true;
-    });
+    waitForQuestReply(packet.QuestGroup);
   }
 }
 
 /** `SendQuestGiveUp`: the Give-up button of the quest log. */
 export function cancelQuest(key = state.selectedKey): void {
-  if (!key) return;
+  if (!key || state.busy) return;
   const packet = QuestCancelRequestPacket.createPacket();
   packet.QuestNumber = questKeyNumber(key);
   packet.QuestGroup = questKeyGroup(key);
-  send(packet.buffer);
+  if (send(packet.buffer) && gameVersion.protocol.questNoReply) waitForQuestReply(packet.QuestGroup);
 }
 
 /** `SendQuestStateRequest`: fetch conditions + rewards for the log. */
@@ -365,6 +408,9 @@ export function closeQuestProgress(): void {
   const fromNpc = progressFromNpc;
   progressFromNpc = false;
   runInAction(() => {
+    if (!fromNpc && questKeyNumber(state.currentKey) && questKeyGroup(state.suggested) === questKeyGroup(state.currentKey)) {
+      state.suggested = 0;
+    }
     state.progressOpen = false;
     state.busy = false;
   });
@@ -597,6 +643,13 @@ function cacheProgress(key: number, conditions: RawCondition[], rewards: RawRewa
         return requirementLines(objectivesOf(), rewards);
       },
     });
+    if (gameVersion.protocol.serverPushesQuestList) {
+      // QuestWorld has only one live index per group. A new detail replaces the old row.
+      for (const old of [...state.active]) {
+        if (old === key || questKeyGroup(old) !== questKeyGroup(key)) continue;
+        removeActive(old);
+      }
+    }
     if (!state.active.includes(key)) state.active.push(key);
   });
 }
@@ -626,7 +679,7 @@ export function questClientAction(key: number): void {
   const packet = QuestClientActionRequestPacket.createPacket();
   packet.QuestNumber = questKeyNumber(key);
   packet.QuestGroup = questKeyGroup(key);
-  send(packet.buffer);
+  if(send(packet.buffer)&&gameVersion.protocol.serverPushesQuestList)scheduleKillRefresh(key);
 }
 
 /** Drop a quest from the lists only: `ReceiveQuestGiveUp` leaves the progress window up. */
@@ -662,13 +715,23 @@ function cancelKillRefreshes(): void {
 
 function scheduleKillRefresh(key: number): void {
   if (killRefreshTimers.has(key)) return;
+  const source=Session.gsSocket;
   killRefreshTimers.set(
     key,
     setTimeout(() => {
       killRefreshTimers.delete(key);
-      if (state.active.includes(key)) requestQuestState(key);
+      if (source===Session.gsSocket&&state.active.includes(key)) requestQuestState(key);
     }, KILL_REFRESH_DELAY_MS)
   );
+}
+
+/** Ask only for the affected counters. The GameServer sends no progress frame
+ * when the inventory, a skill or the character level changes. */
+export function refreshObjectives(type:number):void {
+  if(Session.isOffline)return;
+  for(const key of state.active){
+    if(state.progress.get(key)?.objectives.some(o=>o.type===type))scheduleKillRefresh(key);
+  }
 }
 
 function countsKillsOf(key: number, monsterType: number): boolean {
@@ -727,7 +790,7 @@ export function installQuestLog(): void {
    * new counts, so a hero kill that a running quest counts asks for its state.
    */
   EventBus.on('ObjectGotKilled', packet => {
-    if (!GameOptions.questTracker && !state.myQuestOpen) return;
+    if (!GameOptions.questTracker && !state.myQuestOpen && !state.progressOpen) return;
     const p = new ObjectGotKilledPacket(packet);
     const world = Ecs.world;
     const hero = world?.playerEntity;
@@ -764,12 +827,14 @@ export function installQuestLog(): void {
     }
   });
 
-  // F6 03 - the answer to `EventQuestStateListRequest`; the original's
-  // handler is unknown / a no-op, so this only records that it came.
+  // F6 03: profiles with server-pushed offers carry a source and a destination key.
   EventBus.on('QuestEventResponse', packet => {
     if (packet.byteLength < QuestEventResponsePacket.Length!) return;
     runInAction(() => {
       state.eventQuestsReceived = true;
+      if (gameVersion.protocol.serverPushesQuestList && packet.byteLength === 12) {
+        state.suggested = packet.getUint32(8, true);
+      }
     });
   });
 
@@ -791,7 +856,7 @@ export function installQuestLog(): void {
 
     const key = questKey(p.QuestStepNumber, p.QuestGroup);
     setProgressContents(key);
-    progressFromNpc = true;
+    progressFromNpc = !detachedQuest(key);
     runInAction(() => {
       state.listOpen = false;
       state.progressOpen = true;
@@ -803,7 +868,7 @@ export function installQuestLog(): void {
     const p = new QuestProgressPacket(packet);
     const key = storeProgress(p);
     setProgressContents(key);
-    progressFromNpc = true;
+    progressFromNpc = !detachedQuest(key);
     runInAction(() => {
       state.mode = 'requestReward';
       state.listOpen = false;
@@ -813,6 +878,7 @@ export function installQuestLog(): void {
 
   EventBus.on('QuestState', packet => {
     const p = new QuestStatePacket(packet);
+    if(gameVersion.protocol.serverPushesQuestList&&!state.active.includes(questKey(p.QuestNumber,p.QuestGroup)))return;
     storeProgress(p);
   });
 
@@ -840,16 +906,24 @@ export function installQuestLog(): void {
 
   EventBus.on('QuestCancelled', packet => {
     const p = new QuestCancelledPacket(packet);
-    removeActive(questKey(p.QuestNumber, p.QuestGroup));
+    if (gameVersion.protocol.questNoReply) runInAction(() => { state.busy = false; });
+    const key=questKey(p.QuestNumber,p.QuestGroup);
+    removeActive(key);
+    if(gameVersion.protocol.serverPushesQuestList&&state.progressOpen&&state.currentKey===key)closeQuestProgress();
   });
 
   EventBus.on('QuestStateList', packet => {
     const p = new QuestStateListPacket(packet);
     const keys = p.getQuests().map(q => questKey(q.Number, q.Group));
     runInAction(() => {
+      for(const old of [...state.active])if(!keys.includes(old))removeActive(old);
       state.active = keys;
       for (const key of [...state.progress.keys()]) if (!keys.includes(key)) state.progress.delete(key);
       if (!keys.includes(state.selectedKey)) state.selectedKey = 0;
+      if (gameVersion.protocol.serverPushesQuestList) {
+        // A fresh list may be sent after a map hand-off or a reward.
+        for (const key of keys) if (state.progress.has(key)) scheduleKillRefresh(key);
+      }
     });
   });
 
@@ -872,12 +946,17 @@ export function installQuestLog(): void {
   // OpenMU resends the character information on a bulk stat add or a reset;
   // only a different hero starts from an empty log.
   let heroName: string | null = null;
+  let questSocket: WebSocket | undefined;
   EventBus.on('CharacterInformation', () => {
-    if (Hero.name !== heroName) {
+    if (Hero.name !== heroName || (gameVersion.protocol.serverPushesQuestList && questSocket !== Session.gsSocket)) {
+      questSocket = Session.gsSocket;
+      clearQuestWait();
+      rewardShown.clear();
       heroName = Hero.name;
       requestedStates.clear();
       cancelKillRefreshes();
       runInAction(() => {
+        state.suggested = 0;
         state.active = [];
         state.progress.clear();
         state.available = [];
@@ -893,7 +972,9 @@ export function installQuestLog(): void {
 }
 
 function reset(): void {
+  clearQuestWait();
   runInAction(() => {
+    state.suggested = 0;
     state.listOpen = false;
     state.progressOpen = false;
     state.busy = false;

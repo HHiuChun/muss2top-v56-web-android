@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { Merchant } from '@/modules/npc_shop';
 import { Hero } from '@/modules/hero';
+import { tradeProfile } from '@/modules/economy/tradeProfile';
 import { Economy, type EconomyPrompt } from '@/modules/economy/economy';
 import { JEWELS, JewelMix } from '@/modules/chaos_mix/jewelMix';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
@@ -121,7 +122,7 @@ function specOf(prompt: EconomyPrompt): Spec {
           amount: zen(Hero.money + Economy.myTradeMoney),
         }),
         field: 'amount',
-        max: Hero.money + Economy.myTradeMoney,
+        max: Math.min(Hero.money + Economy.myTradeMoney, tradeProfile ? tradeProfile.moneyLimit - 1 : Infinity),
       };
     case 'shop-price': {
       const item = Economy.myShopItems[prompt.slot];

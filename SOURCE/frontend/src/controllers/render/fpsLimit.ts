@@ -7,7 +7,13 @@ export const FPS_LIMIT_STEPS: readonly number[] = [0, 30, 45, 60, 90, 120, 144];
 
 export const FPS_LIMIT_MAX = FPS_LIMIT_STEPS.length - 1;
 
+let sessionLimit: number | null = null;
+export function setSessionFrameLimit(fps: number | null) {
+  sessionLimit = fps;
+}
+
 export function fpsLimitForStep(step: number): number {
+  if (sessionLimit !== null) return sessionLimit;
   return FPS_LIMIT_STEPS[Math.max(0, Math.min(FPS_LIMIT_MAX, step))] ?? 0;
 }
 

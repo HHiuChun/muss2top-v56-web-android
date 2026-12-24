@@ -32,7 +32,7 @@ export const choiceTile = (index: number, selected: boolean, hover: boolean) =>
 // BimNewUI*::Create and SetPos. Columns are 640x480 logical pixels.
 // Weekly shares Benefit. Grade and Alchemy use the item pane.
 export const pcWindows={
-  vip:[250,150,80],ranking:[300,220,80],account:[240,270,80],
+  expansion:[260,220,0],advanced:[250,267,0],vip:[250,150,80],ranking:[300,220,80],account:[240,270,80],
   benefits:[420,325,115],weekly:[420,325,115],buff:[220,195,0],
   donate:[250,240,80],events:[250,240,80],gacha:[420,270,80],
   mix:[270,270,80],loa:[240,190,0],npc:[190,200,0],online:[190,240,0],

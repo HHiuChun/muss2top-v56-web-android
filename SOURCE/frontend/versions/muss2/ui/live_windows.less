@@ -1,0 +1,70 @@
+.muss2-native-ui .muss2-panel.pc-live {
+  padding:0; border:0; text-shadow:1px 1px #000; font:600 9px/11px 'V56 UI',sans-serif;
+  button { white-space:normal; line-height:11px; overflow-wrap:anywhere; }
+  .pc-prize {
+    position:relative; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; contain:paint;
+    background:radial-gradient(#3e3935,#181615); border:1px solid #655641; box-sizing:border-box;
+    &:hover { border-color:#ffdc70; }
+    small { position:absolute; font-size:7px; text-align:center; color:#d6bb8e; }
+    &:has(img) small, &:has(canvas) small { display:none; }
+    img,canvas { min-width:0; min-height:0; width:100%; height:100%; object-fit:contain; }
+  }
+  &.live-gates {
+    background:transparent; box-shadow:none;
+    .mini-gate { position:absolute; left:130px; width:30px; height:15px; font-size:8px; color:#e6fcf7; }
+    .mini-gate:disabled { opacity:.83; color:#bdb7ac; }
+    .mini-hint { position:absolute; left:173px; right:8px; top:162px; line-height:11px; color:#ffdc80; text-align:center; }
+    .panel-close { top:8px; right:10px; }
+  }
+  &.live-total {
+    aside { position:absolute; left:6px; width:68px; top:7px; display:grid; gap:5px; text-align:center; color:#ffda70; }
+    aside b { margin-bottom:4px; }
+    aside button { width:100%; }
+    .tier-title { position:absolute; left:94px; top:6px; right:23px; text-align:center; color:#f4ce75; }
+    .tier-title span { display:block; color:#e5dfd1; margin-top:3px; }
+    .tier-row {
+      position:absolute; left:95px; right:10px; height:48px; border-top:1px solid #ffffff40;
+      b { display:block; padding:2px 0; line-height:11px; color:#f9d579; }
+      button { position:absolute; right:0; width:51px; top:16px; height:25px; }
+      .tier-icons { display:flex; gap:3px; }
+    }
+  }
+  &.live-moss {
+    text-align:center;
+    header,h3 { margin:0; position:absolute; left:15px; right:15px; color:#ffdc80; top:11px; font-size:10px; }
+    h3 { color:#7ef5fe; top:44px; font-size:11px; }
+    .moss-list,.moss-draw,.moss-slot { position:absolute; border:1px solid #a48353; background:#0b0a09ba; box-shadow:inset 0 0 0 2px #2d2319; box-sizing:border-box; }
+    .moss-list,.moss-draw { left:16px; width:156px; color:#ffdb7b; }
+    .moss-list {
+      top:64px; height:140px; padding:7px 6px 0; text-align:left; font-size:8.8px;
+      > b { display:block; margin:4px 0; line-height:12px; }
+      > span { display:block; height:16px; line-height:11px; }
+    }
+    .moss-cost { position:absolute; color:#f3d599; top:216px; left:8px; right:8px; }
+    .moss-draw {
+      top:240px; height:150px;
+      > span { position:absolute; left:3px; right:3px; top:83px; }
+      button { position:absolute; left:56px; top:109px; width:44px; height:32px; background:none; }
+    }
+    .moss-back { position:absolute; left:20px; top:395px; height:22px; }
+    .moss-slot { width:50px; height:50px; top:19px; left:53px; background:#0b1216; }
+    .moss-light {
+      position:absolute; inset:0; background:radial-gradient(white,#fee3729c 28%,transparent 70%);
+      animation:moss-rotate 2s linear;
+      i { position:absolute; top:21px; left:23px; width:2px; height:6px; background:#fff;
+        animation:moss-shine .4s infinite alternate; box-shadow:0 0 5px 2px #ffc559; }
+    }
+  }
+}
+@keyframes moss-rotate { from {transform:scale(.2);} to { transform:rotate(360deg); } }
+@keyframes moss-shine { from { opacity:.2; } to { opacity:1; } }
+.pc-mini-siege {
+  transform-origin:bottom right;
+  position:absolute; right:0; bottom:60px; width:128px; height:157px; pointer-events:none;
+  time { position:absolute; top:10px; width:100%; text-align:center; color:#ffdb78; font:700 10px/12px 'V56 UI',sans-serif; text-shadow:1px 1px #000; }
+  i { position:absolute; }
+}
+.pc-mini-start {
+  pointer-events:none; position:absolute; left:50%; top:30%; transform:translateX(-50%); animation:pc-mini-start 3s linear both;
+}
+@keyframes pc-mini-start { 0%,100% {opacity:0;} 35%,85% {opacity:1;} }

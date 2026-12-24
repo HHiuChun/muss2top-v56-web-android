@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Item } from '@/ecs/world';
 import { loadMixRecipes, mixRecipes } from '@/controllers/assets';
-import { checkMix, isMixSource, sourceStatus } from './mixRecipes';
+import { checkMix, isMixSource, sourceStatus, canRefineStone } from './mixRecipes';
 
 const MIX = 'Data/Local/mix.bmd';
 
@@ -71,4 +71,17 @@ describe.skipIf(!existsSync(MIX))('the seed sphere application recipes', () => {
   it('refuses a water sphere on a weapon', () => {
     expect(checkMix(attach, [socketSword, sphere(101), chaos, creation]).recipe).toBeNull();
   });
+});
+
+it('applies the low-level exceptions of MixMgr.cpp:1058-1086 across all twelve equipment groups', () => {
+  let blocked = 0;
+  for (let group = 0; group <= 11; group++) {
+    for (let num = 0; num < 32; num++) {
+      if (!canRefineStone(sword({group,num,lvl:3}))) blocked++;
+      expect(canRefineStone(sword({group,num,lvl:4}))).toBe(true);
+    }
+  }
+  expect(blocked).toBe(85);
+  expect(canRefineStone(sword({group:6,num:5,lvl:0}))).toBe(true);
+  expect(canRefineStone(sword({group:6,num:6,lvl:0}))).toBe(false);
 });

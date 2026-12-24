@@ -101,3 +101,57 @@ describe('V56 custom action isolation', () => {
     expect(sent).toHaveLength(2); expect(sent[1].getUint8(4)).toBe(6); expect(f.guild.get('me')).toMatchObject({ devote: 1000 });
   });
 });
+
+describe('native bag purchases', () => {
+  it('requires a current positive quote and exactly one explicit request until an upgrade arrives', () => {
+    const { f, sent, advance } = setup();
+    f.receiveBag(2, 200000); const stale = f.bagOffer;
+    if (!stale) throw Error('Expected a quote');
+    f.receiveBag(2, 201000); expect(f.buyBag(stale)).toBe(false);
+    const offer = f.bagOffer;
+    if (!offer) throw Error('Expected new quote');
+    expect(f.buyBag(offer)).toBe(true);
+    expect(Array.from(new Uint8Array(sent[0].buffer))).toEqual([193,4,53,2]);
+    expect(f.bagOffer?.count).toBe(2); expect(f.buyBag(offer)).toBe(false);
+    f.receiveBag(2, 201000); f.receiveBag(1, 5);
+    expect(f.pending?.kind).toBe('bag');
+    advance(10100); expect(f.unknown).toBe(true); expect(f.buyBag(offer)).toBe(false);
+    f.receiveBag(3, 500000);
+    expect(f.pending).toBeNull(); expect(f.unknown).toBe(false); expect(f.buyBag(offer)).toBe(false);
+    expect(f.bagOffer?.count).toBe(3); expect(sent).toHaveLength(1);
+  });
+
+  it('rejects free, full, interrupted and previous-session offers', () => {
+    const { f, sent, block } = setup();
+    f.receiveBag(0,0); expect(f.bagOffer?.price).toBe(0);
+    f.receiveBag(0,50000); const old = f.bagOffer;
+    if (!old) throw Error('Expected a quote');
+    f.context('Next', true, {}); expect(f.buyBag(old)).toBe(false);
+    f.receiveBag(0,50000); expect(f.buyBag(old)).toBe(false);
+    block(); if (f.bagOffer) expect(f.buyBag(f.bagOffer)).toBe(false);
+    f.receiveBag(4,50000); expect(f.bagOffer?.price).toBe(0);
+    expect(sent).toHaveLength(0);
+  });
+});
+
+describe('in-game event buttons', () => {
+  it('focuses a server ID without joining or moving and resets on normal menu or logout', () => {
+    const { f, sent } = setup();
+    f.openEvents(1, 7);
+    expect([f.panel, f.eventPage, f.eventFocus]).toEqual(['events', 1, 7]);
+    f.openEvents(0);
+    expect(f.eventFocus).toBeNull();
+    f.openEvents(1, 4);
+    expect(sent.map(p => [p.getUint8(2), p.getUint8(3)])).toEqual([[0xf3, 0xe8]]);
+    f.open('events');
+    expect([f.eventPage, f.eventFocus]).toEqual([0, null]);
+    f.openEvents(1, 1);
+    f.context('', false, null);
+    expect([f.panel, f.eventPage, f.eventFocus]).toEqual([null, 0, null]);
+  });
+  it('shows the requested war rankings instead of the sign-up page', () => {
+    const { f } = setup();
+    f.receiveWarRanks({ kind:'tm', open:true, blue:0, red:0, rows:[] }, 89);
+    expect([f.panel, f.eventPage]).toEqual(['events', 2]);
+  });
+});

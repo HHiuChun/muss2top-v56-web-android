@@ -10,7 +10,7 @@ vi.hoisted(() => {
 
 // Skills first: they keep the app import cycle in order (versions/shared/skills/readme.md).
 await import('@versions/shared/skills/skillVisuals');
-const { NpcTalkSystem } = await import('./npcTalkSystem');
+const { NpcTalkSystem, approachNpc, nearbyNpcs } = await import('./npcTalkSystem');
 const { Merchant } = await import('../../modules/npc_shop');
 const { registerMonsters } = await import('../../controllers/monsters');
 const { default: gatewayMachine } = await import('@versions/shared/monsters/gateway_machine');
@@ -52,5 +52,28 @@ describe('talking to the Gateway Machine', () => {
     NpcTalkSystem(world).update?.(0.04);
 
     expect(talk).toHaveBeenCalledWith(expect.objectContaining({ netId: 9, npcType: 367 }));
+  });
+});
+
+describe('NPC shortcuts', () => {
+  it('sorts only talkable NPCs on this map and rejects departed or replaced targets', () => {
+    const npc = (netId: number, x: number, fields: Partial<Entity> = {}) => ({
+      netId, npcType: 367, worldIndex: 39, transform: { pos: { x, z: 80 } }, ...fields,
+    } as Entity);
+    const near = npc(2, 98), far = npc(1, 94);
+    const entities = [far, npc(3,100,{worldIndex:38}), npc(4,101,{npcType:100}),
+      npc(5,101,{objOutOfScope:true}), npc(6,100,{npcType:undefined}), near];
+    const world = {
+      mapIndex: 39, has: (e: Entity) => entities.includes(e),
+      getByNetId: (id: number) => entities.find(e => e.netId === id),
+      netObjsQuery: { entities }, playerEntity: { transform: { pos: {x:100,z:80} } },
+      attackTarget: {}, pickupTarget: {},
+    } as unknown as World;
+    expect(nearbyNpcs(world)).toEqual([near, far]);
+    expect(approachNpc(world, near)).toBe(true);
+    expect([world.talkTarget, world.attackTarget, world.pickupTarget]).toEqual([near, null, null]);
+    entities[0] = npc(1, 94);
+    expect(approachNpc(world, far)).toBe(false);
+    expect(world.talkTarget).toBe(near);
   });
 });

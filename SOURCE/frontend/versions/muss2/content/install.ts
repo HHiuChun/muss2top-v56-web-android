@@ -1,3 +1,5 @@
+import { isMobileDevice } from '@/controllers/interface/mobile';
+import { rewardWingModel } from './mini_wings';
 import { installPcSpells } from './pc_fx';
 import { items } from '../../shared/items/all';
 import { registerMonsters,monsterRegistry } from '@/controllers/monsters';
@@ -12,9 +14,10 @@ import {installCEffects} from './ceffect';
 let installed=false;
 export function installNativeContent(){
  if(installed)return;installed=true;
+ const mobile=isMobileDevice();
  const overrides=new Map(data.overrides.map(r=>[r.index,r]));
  items.add(data.items.map(row=>{
-  const old=items.get(row.Group,row.Index),override=overrides.get(row.Group*512+row.Index),model=override?.model;
+  const old=items.get(row.Group,row.Index),override=overrides.get(row.Group*512+row.Index),model=override?.model??rewardWingModel(row.Group*512+row.Index,mobile);
   const slash=model?.lastIndexOf('/')??-1;
   return {...old,...row,szModelFolder:model?model.slice(0,slash+1):old?.szModelFolder??'Empty',szModelName:model?model.slice(slash+1):old?.szModelName??''};
  }));

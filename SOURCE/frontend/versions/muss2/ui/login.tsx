@@ -4,10 +4,11 @@ import { runInAction } from 'mobx';
 import { Session } from '@/modules/session';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { LoginPage } from '../../shared/ui/pages/login';
+import { loginInputError } from './login_fields';
 
 const refusal: Record<string, string> = {
-  'Error: InvalidPassword': 'ID hoặc mật khẩu không đúng.',
-  'Error: AccountInvalid': 'ID hoặc mật khẩu không đúng.',
+  'Error: InvalidPassword': 'ID hoặc mật khẩu không đúng (00). Kiểm tra Caps Lock.',
+  'Error: AccountInvalid': 'Không xác thực được tài khoản (02). Kiểm tra chữ hoa, thường của ID.',
   'Error: AccountAlreadyConnected': 'Tài khoản đang đăng nhập ở thiết bị khác.',
   'Error: ServerIsFull': 'Máy chủ đã đầy. Hãy chọn kênh khác.',
   'Error: AccountBlocked': 'Tài khoản đang bị khóa.',
@@ -50,5 +51,5 @@ export const NativeLogin = observer(function NativeLogin() {
     </section>
   );
 
-  return <LoginPage pendingText="Đang đăng nhập…" errorText={describeError} />;
+  return <LoginPage pendingText="Đang đăng nhập…" errorText={describeError} validateInput={loginInputError} />;
 });

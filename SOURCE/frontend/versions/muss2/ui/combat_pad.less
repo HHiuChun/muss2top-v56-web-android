@@ -1,0 +1,128 @@
+// Keep the PC frame and its belt clear. Both thumb areas follow the V56 size control.
+.hud:has(.muss2-portrait) .muss2-native-ui {
+  --pad-s:var(--v56-dock,1);
+  .quick-list { z-index:16; }
+  --pad-floor:calc(62px * var(--v56-scale,1) + 8px);
+  .muss2-stick {
+    width:134px; height:134px; left:max(26px,env(safe-area-inset-left)); bottom:var(--pad-floor);
+    transform-origin:left bottom; transform:scale(var(--pad-s));
+    user-select:none; touch-action:none; box-sizing:border-box;
+    background:radial-gradient(circle,#18131070 0 43%,#be9b5e88 44%,#120f0c80 46% 64%,#1b1916cc 65%);
+    .muss2-drag { cursor:grab; }
+    .muss2-drag.held { cursor:grabbing; }
+    span { pointer-events:none; box-shadow:0 0 0 2px #171512,0 4px 8px #0009,inset 0 1px 2px #faf1c0; }
+  }
+  .battle-wheel, .pad-loot, .battle-auto, .pad-toggle {
+    position:fixed; user-select:none; touch-action:none; -webkit-touch-callout:none;
+    transform:scale(var(--pad-s)); pointer-events:auto; color:#ffe2a2;
+    text-shadow:0 1px 2px #000; font:600 13px/17px 'V56 UI',sans-serif;
+    svg { pointer-events:none; filter:drop-shadow(0 1px 2px black); }
+  }
+  .battle-wheel button, .pad-loot, .battle-auto button, .pad-toggle {
+    display:flex; justify-content:center; align-items:center; flex-direction:column;
+    pointer-events:auto; touch-action:none; padding:0; text-shadow:inherit; user-select:none;
+    border:1px solid #d6b678; color:inherit; border-radius:50%;
+    background:radial-gradient(ellipse at top,#594931ed,#1c1813ed 63%,#13110f);
+    box-shadow:0 0 0 2px #14120f, inset 0 0 0 2px #51493e,inset 0 0 0 3px #151411,0 3px 6px #0009;
+    &:hover, &:focus-visible { color:#fff3c7; border-color:#ffdf92; filter:brightness(1.2); }
+    &:active { background:#332310; box-shadow:inset 0 1px 12px #000; }
+    &[aria-pressed=true] { color:#ffe499; border-color:#ffdc68; box-shadow:0 0 0 1px #f1a629,0 0 10px #dc880c91,inset 0 0 9px #b48c35aa; }
+    >* { pointer-events:none; }
+  }
+  .battle-wheel {
+    right:max(22px,env(safe-area-inset-right)); bottom:var(--pad-floor); width:196px; height:175px;
+    transform-origin:right bottom; pointer-events:none;
+    button { position:absolute; width:52px; height:52px; }
+    .pad-slot {
+      background:radial-gradient(ellipse at top,#413a2b,#131210 69%);
+      b { position:absolute; right:-1px; bottom:0; border:1px solid #8a7047; width:15px; line-height:15px; font-size:10px; background:#1c1710; border-radius:50%; }
+      .pad-delay { position:absolute; inset:auto 5px 5px; background:#080707a6; max-height:42px; border-radius:8px; }
+    }
+    .slot-0 { right:110px; bottom:1px; }
+    .slot-1 { right:98px; bottom:63px; }
+    .slot-2 { right:50px; bottom:105px; }
+    .pad-target { right:5px; bottom:96px; width:39px; height:39px; }
+    .pad-attack {
+      right:5px; bottom:1px; width:88px; height:88px; font-size:14px; gap:2px;
+      background:radial-gradient(ellipse at 50% 35%,#814023,#3c160e 52%,#1a1510 68%);
+      border:2px solid #e3bb74;
+      box-shadow:0 0 0 2px #120f0d, inset 0 0 0 2px #6c5033,inset 0 0 0 4px #2f261a,inset 0 0 0 5px #9d7b48,0 3px 9px #000a;
+      svg { width:35px; height:35px; }
+      &[aria-pressed=true] { border-color:#fff385; box-shadow:0 0 0 3px #eea122,0 0 20px #ffc833,inset 0 0 14px #f2b41d; }
+    }
+    .pad-lock { position:absolute; bottom:166px; right:0; width:max-content; max-width:190px; padding:2px 8px; color:#ffcd91; background:#160d09b5; text-align:center; overflow-wrap:anywhere; }
+  }
+  .battle-auto {
+    z-index:17; display:flex; gap:6px; left:calc(10px + 120px * var(--pad-s)); top:calc(17px + 98px * var(--pad-s)); transform-origin:left top;
+    button { width:33px; height:33px; }
+    svg { width:19px; height:19px; }
+    .pad-auto { width:70px; flex-direction:row; gap:3px; border-radius:17px; }
+    .pad-auto svg { width:16px; color:#aada7b; }
+    .pad-auto[aria-pressed=true] svg { color:#ff9864; }
+  }
+  .pad-loot {
+    left:calc(24px + 165px * var(--pad-s)); bottom:calc(var(--pad-floor) + 10px);
+    width:58px; height:58px; transform-origin:left bottom; color:#ffda60; border-color:#ffcb4b;
+    box-shadow:0 0 0 2px #18120b,0 0 14px #f8ae3688,inset 0 0 12px #e1ad39a6;
+  }
+  .pad-toggle {
+    left:calc(24px + 151px * var(--pad-s)); bottom:calc(var(--pad-floor) + 97px * var(--pad-s));
+    width:36px; height:36px; transform-origin:left bottom; color:#dcc082;
+    &[aria-pressed=true] { box-shadow:0 0 0 2px #14120f,inset 0 0 0 2px #51493e; border-color:#ab925d; }
+  }
+  .pad-notice {
+    position:fixed; top:64%; left:50%; transform:translateX(-50%) scale(var(--pad-s));
+    color:#ffdd99; background:#0a0906d9; padding:5px 12px; text-align:center; font-size:14px;
+    border-block:1px solid #91703b; max-width:45vw; pointer-events:none;
+  }
+  &:has(.battle-wheel) .native-shortcuts {
+    right:calc(32px + 182px * var(--pad-s)); bottom:var(--pad-floor);
+    transform:scale(var(--pad-s)); transform-origin:right bottom;
+  }
+  &:has(.quick-grid) .native-shortcuts { visibility:hidden; }
+  .pad-shade {
+    position:fixed; inset:0; z-index:900; display:grid; place-items:center; background:#07060567;
+    pointer-events:auto;
+  }
+  .pad-assign {
+    width:400px; max-width:90vw; box-sizing:border-box; transform:scale(min(1.2,var(--pad-s)));
+    padding:11px; color:#f0e3ce; background:#151411f7; border:2px ridge #997d53;
+    outline:2px solid #12100f; box-shadow:0 6px 20px #000a;
+    h3 { margin:0 0 9px; font-size:15px; text-align:center; color:#ffda8b; }
+    button { min-width:0; min-height:33px; font-size:12px; padding:4px 6px; overflow-wrap:anywhere; background:linear-gradient(#3b3329,#171412); }
+    button:hover, button[aria-pressed=true] { color:#ffdc89; border-color:#cfad70; }
+    .assign-tabs,.assign-options { display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .assign-options { margin-block:9px; padding:5px; max-height:min(32vh,240px); overflow:auto; background:#030303a3; overscroll-behavior:contain; }
+    .assign-options button { display:flex; align-items:center; text-align:left; gap:6px; }
+    .assign-options button>*:first-child { flex:none; }
+    footer { display:flex; justify-content:space-between; button { min-width:85px; } }
+  }
+}
+.mu-mobile .hud:has(.muss2-portrait) .muss2-native-ui {
+  .battle-auto { top:calc(6px + 78px * var(--pad-s)); left:calc(8px + 95px * var(--pad-s)); }
+  &:has(.battle-wheel) .native-shortcuts { right:50%; transform:translateX(50%) scale(var(--pad-s)); transform-origin:center bottom; }
+}
+.hud:has(.pad-shade) .mobile-controls { visibility:hidden; }
+@media (max-height:460px) {
+  .hud:has(.muss2-portrait) .muss2-native-ui {
+    .quick-list .quick-row { min-height:23px; padding-block:2px; }
+    .quick-list .quick-nearby { max-height:75px; }
+    .muss2-stick { width:110px; height:110px; }
+    .pad-toggle { bottom:calc(var(--pad-floor) + 74px * var(--pad-s)); }
+  }
+}
+
+// The PC log has a transparent drag surface even while its history is closed.
+.hud:has(.pad-toggle) .chat-window:not(:has(.chat-log.framed, .chat-input)) {
+  pointer-events:none;
+  .chat-log:not(.framed), .mu-resize-grip { pointer-events:none; }
+  .chat-filter-tabs, .chat-log-latest { pointer-events:auto; }
+}
+
+// The generic touch strip sits above windows. Release its hit targets together
+// with the combat pad so it cannot cover the item window's top-right close button.
+.mu-mobile .hud:has(.muss2-portrait) {
+  &:not(:has(.pad-toggle)), &:has(.character-info, .quest-window, .messenger-body) {
+    .mobile-controls { visibility: hidden; }
+  }
+}

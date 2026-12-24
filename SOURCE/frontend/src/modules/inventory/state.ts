@@ -1,6 +1,7 @@
 import { makeObservable, observable, runInAction } from 'mobx';
 import { t } from '@/i18n';
 import type { Item } from '@/ecs/world';
+import { storagePages } from './storagePages';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import {
   ConsumeItemRequestPacket,
@@ -19,10 +20,8 @@ import { HeroSkills } from '../skills';
 import { learnSkillError } from '../skills/skillItems';
 import {
   StorageKind,
-  gridFirstIndex,
   storageBan,
   storageColumns,
-  storageRows,
   wireSlotOf,
 } from './itemStorage';
 import {
@@ -252,10 +251,16 @@ export const Bag = new (class {
    * item to (`ProcessStorageItemAutoMove`), or -1 when there is no room.
    */
   findFreeSquare(storage: StorageKind, item: Item): number {
+    for (const { first, rows } of storagePages.destinations(storage)) {
+      const slot = this.findInPage(storage, item, first, rows);
+      if (slot >= 0) return slot;
+    }
+    return -1;
+  }
+
+  private findInPage(storage: StorageKind, item: Item, offset: number, rows: number): number {
     const items = this.itemsOfStorage(storage);
     const columns = storageColumns(storage);
-    const rows = storageRows(storage);
-    const offset = gridFirstIndex(storage);
     const { w, h } = itemSize(item);
 
     const used = new Uint8Array(columns * rows);

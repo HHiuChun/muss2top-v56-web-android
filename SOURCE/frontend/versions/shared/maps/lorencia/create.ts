@@ -211,6 +211,8 @@ terrain.MapTileObjects[133] = PoseBoxObject;
     const modelFactory = ElfSoldier;
 
     const npcEntity = world.add({
+      // Local fixture only. Leave the 0x7000+ range for warp's offline NPCs.
+      netId: 0x6fff,
       worldIndex: world.mapIndex,
       // Elf Soldier (type 257): a KIND_NPC, so the cursor and the
       // hover name balloon treat it as one.
@@ -248,7 +250,7 @@ terrain.MapTileObjects[133] = PoseBoxObject;
         x: 0,
         y: 0,
       },
-      objectNameInWorld: 'NPC',
+      objectNameInWorld: 'Elf Soldier',
       interactable: true,
     });
 

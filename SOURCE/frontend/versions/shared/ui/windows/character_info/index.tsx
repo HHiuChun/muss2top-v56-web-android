@@ -235,6 +235,7 @@ const StatRow = observer(
         </div>
         <div
           className="stat-label"
+          data-stat-value="true"
           style={{
             left: VALUE_X,
             top: y,

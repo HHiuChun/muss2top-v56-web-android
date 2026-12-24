@@ -9,7 +9,7 @@ const store = vi.hoisted(() => {
   return data;
 });
 
-const { KeyBindings, setKeyProfile } = await import('./keyBindings');
+const { KeyBindings, setKeyProfile, configureDefaultKeys, actionOfKey } = await import('./keyBindings');
 
 // NewUIHotKey.cpp:243-247: U toggles INTERFACE_WINDOW_MENU. The session panel is ours and takes
 // F6, a key no handler of the original reads (NewUIHotKey.cpp, ZzzInterface.cpp).
@@ -26,5 +26,28 @@ describe('the window menu key', () => {
     expect(KeyBindings.inventory).toBe('KeyI');
     setKeyProfile('');
     expect(store.size).toBe(1);
+  });
+});
+
+describe('version key defaults', () => {
+  it('keeps custom assignments on profile changes without overwriting saved keys', () => {
+    const before = JSON.stringify({ inventory: 'KeyZ', hideUi: 'KeyH', muHelperConfig: 'End' });
+    store.set('mu_keys:Custom', before);
+    try {
+      configureDefaultKeys({ hideUi: 'Backslash', muHelperConfig: 'KeyZ' });
+      expect(actionOfKey('KeyH')).toBeNull();
+      expect(actionOfKey('KeyZ')).toBe('muHelperConfig');
+      setKeyProfile('Custom');
+      expect(KeyBindings.inventory).toBe('KeyZ');
+      expect(KeyBindings.muHelperConfig).toBe('End');
+      expect(KeyBindings.hideUi).toBe('Backslash');
+      expect(store.get('mu_keys:Custom')).toBe(before);
+    } finally {
+      setKeyProfile('');
+      configureDefaultKeys({});
+      store.delete('mu_keys:Custom');
+    }
+    expect(KeyBindings.hideUi).toBe('KeyH');
+    expect(KeyBindings.muHelperConfig).toBe('End');
   });
 });

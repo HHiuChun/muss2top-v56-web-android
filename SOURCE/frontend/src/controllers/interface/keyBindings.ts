@@ -65,7 +65,7 @@ export const KEY_ACTION_LABEL_KEYS: Record<KeyAction, TextKey> = {
 
 const KEY_ACTIONS = Object.keys(KEY_ACTION_LABEL_KEYS) as KeyAction[];
 
-const DEFAULTS: KeyBindings = {
+const STANDARD: KeyBindings = {
   minimap: 'Tab',
   // `IsPress('U')` toggles `CNewUIWindowMenu` (NewUIHotKey.cpp:243-247).
   windowMenu: 'KeyU',
@@ -100,6 +100,15 @@ const DEFAULTS: KeyBindings = {
   // a fresh install. An empty code matches no key press.
   performanceReadout: '',
 };
+
+let DEFAULTS = STANDARD;
+
+/** Apply the active version's defaults before input handlers mount. */
+export function configureDefaultKeys(overrides: Partial<KeyBindings>): void {
+  DEFAULTS = { ...STANDARD, ...overrides };
+  runInAction(() => Object.assign(KeyBindings, load()));
+  for (const listener of listeners) listener(KeyBindings);
+}
 
 /** Keys that cannot be bound: they already mean something else. */
 const RESERVED = new Set([
@@ -177,11 +186,18 @@ function load(): KeyBindings {
   if (!parsed) return { ...DEFAULTS };
 
   try {
-    const loaded = { ...DEFAULTS };
+    const loaded = { ...STANDARD };
     for (const action of KEY_ACTIONS) {
       const code = parsed[action];
       if (typeof code === 'string' && code && !RESERVED.has(code) && MOVED_DEFAULTS[action] !== code) {
         loaded[action] = code;
+      }
+    }
+    // An explicit binding on another action wins over a new default.
+    for (const action of KEY_ACTIONS) {
+      const next = DEFAULTS[action];
+      if (loaded[action] === STANDARD[action] && !Object.values(loaded).includes(next)) {
+        loaded[action] = next;
       }
     }
     return loaded;

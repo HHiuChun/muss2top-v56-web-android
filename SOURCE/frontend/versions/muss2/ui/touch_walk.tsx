@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Ecs } from '@/ecs/current';
 import { AppState, UIState } from '@/controllers/interface/uiState';
-import { useIsMobile } from '@/controllers/interface/mobile';
 import { nativeFeatures, nativeExtras, nativeShops } from '../features/net';
 import { steering } from './steering';
 
@@ -28,7 +27,7 @@ const Stick = observer(function Stick() {
       if (owner !== Ecs.world || document.hidden || AppState.uiState !== UIState.World) { reset(); return; }
       const box = el.getBoundingClientRect();
       const v = steering(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2, box.width / 2);
-      thumb.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px)';
+      thumb.style.transform = 'translate(' + v.x * el.offsetWidth / box.width + 'px,' + v.y * el.offsetHeight / box.height + 'px)';
       owner.touchWalk = v.forward || v.strafe ? v : null;
       e.preventDefault();
       e.stopPropagation();
@@ -70,8 +69,7 @@ const Stick = observer(function Stick() {
 });
 
 export const TouchWalk = observer(() => {
-  const touch = useIsMobile();
-  if (!touch || AppState.uiState !== UIState.World || nativeFeatures.panel || nativeExtras.panel || nativeShops.interfaceOpen) return null;
+  if (AppState.uiState !== UIState.World || nativeFeatures.panel || nativeExtras.panel || nativeShops.interfaceOpen) return null;
   return <Stick />;
 });
 

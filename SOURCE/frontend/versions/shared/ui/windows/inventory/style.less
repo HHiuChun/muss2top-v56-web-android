@@ -190,3 +190,32 @@
     max-height: 100%;
   }
 }
+
+.inventory .bag-tabs {
+  position: absolute;
+  left: 15px;
+  top: 289px;
+  width: 160px;
+  color: #f0d792;
+  text-align: center;
+  line-height: 23px;
+  text-shadow: 1px 1px #000;
+  button {
+    width: 28px;
+    height: 24px;
+    margin: 1px;
+    padding: 0;
+    font: inherit;
+    color: #e3d9bb;
+    border: 1px solid #776448;
+    background: linear-gradient(#433f36, #171818);
+    cursor: pointer;
+    &:hover, &[aria-pressed=true] { color: #fff1a1; border-color: #f6c875; background: #694320; }
+  }
+}
+
+.inventory [data-bag-next] .button-tooltip {
+  left: auto;
+  right: 0;
+  transform: none;
+}

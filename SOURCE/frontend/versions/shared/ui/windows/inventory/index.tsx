@@ -34,6 +34,7 @@ import {
 import { isUpgradeJewel } from '@/modules/inventory/jewelUpgrade';
 import { InventorySort } from '@/modules/inventory/inventorySort';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
+import { storagePages } from '@/modules/inventory/storagePages';
 import { StorageKind } from '@/modules/inventory/itemStorage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
@@ -54,7 +55,6 @@ import {
   EXPAND_BUTTON_X,
   EXPAND_SPRITE,
   EXPAND_TOOLTIP,
-  FIRST_SLOT,
   GRID_FRAME_HEIGHT,
   GRID_FRAME_WIDTH,
   GRID_FRAME_X,
@@ -75,21 +75,15 @@ import {
   REPAIR_BUTTON_X,
   REPAIR_SPRITE,
   REPAIR_TOOLTIP,
-  ROWS,
   SHOP_BUTTON_X,
   SHOP_SPRITE,
   SHOP_TOOLTIP,
   SQUARE,
-  SQUARES,
   TITLE,
   TITLE_Y,
 } from './layout';
 
 const WINDOW_ID = 'inventory';
-
-function slotOf(column: number, row: number): number {
-  return column + row * COLUMNS + FIRST_SLOT;
-}
 
 function itemSize(item: Item): { w: number; h: number } {
   const config = ItemsDatabase.getItem(item.group, item.num);
@@ -105,12 +99,12 @@ type Placed = {
   h: number;
 };
 
-function buildOccupancy(items: (Item | null)[]) {
-  const squares: (Placed | null)[] = new Array(SQUARES).fill(null);
+function buildOccupancy(items: (Item | null)[], first: number, rows: number) {
+  const squares: (Placed | null)[] = new Array(rows * COLUMNS).fill(null);
   const placed: Placed[] = [];
 
-  for (let square = 0; square < SQUARES; square++) {
-    const slot = FIRST_SLOT + square;
+  for (let square = 0; square < squares.length; square++) {
+    const slot = first + square;
     const item = items[slot];
     if (!item) continue;
 
@@ -123,7 +117,7 @@ function buildOccupancy(items: (Item | null)[]) {
 
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        if (column + x >= COLUMNS || row + y >= ROWS) continue;
+        if (column + x >= COLUMNS || row + y >= rows) continue;
         squares[square + y * COLUMNS + x] = entry;
       }
     }
@@ -140,7 +134,7 @@ function canPlace(
   h: number
 ): boolean {
   if (column < 0 || row < 0) return false;
-  if (column + w > COLUMNS || row + h > ROWS) return false;
+  if (column + w > COLUMNS || (row + h) * COLUMNS > squares.length) return false;
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -273,12 +267,20 @@ export const Inventory = observer(() => {
   const picked = Bag.pickedItem;
   const pickedSize = picked ? itemSize(picked.item) : null;
 
-  const stamp = occupancyStamp(playerData.items, FIRST_SLOT, SQUARES);
+  const { first, rows } = storagePages.grid(StorageKind.Inventory);
+  const page = storagePages.inventoryPage;
+  const extensions = storagePages.extensions;
+  const changePage = (value: number) => {
+    setHover(null);
+    setTarget(null);
+    storagePages.selectBag(value);
+  };
+  const stamp = occupancyStamp(playerData.items, first, rows * COLUMNS);
   const { squares, placed } = useMemo(
-    () => buildOccupancy(playerData.items),
+    () => buildOccupancy(playerData.items, first, rows),
     // `stamp` stands in for the item contents.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [playerData.items, stamp]
+    [playerData.items, stamp, first, rows]
   );
   const used = useMemo(() => usedMask(squares), [squares]);
   // The handlers read the latest occupancy without being recreated.
@@ -292,6 +294,13 @@ export const Inventory = observer(() => {
     ) {
       MuWindows.setOpen('inventory', !MuWindows.isOpen('inventory'));
       // NewUIHotKey.cpp:198-203.
+      playUiSound('click');
+    }
+
+    if (key === 'KeyK' && MuWindows.isOpen('inventory') && storagePages.expansionKey &&
+        !Bag.pendingItemMove && !Bag.pickedItem && (!actionOfKey(key) || actionOfKey(key) === 'skillList')) {
+      if (extensions) changePage(page ? 0 : 1);
+      else storagePages.offer?.();
       playUiSound('click');
     }
 
@@ -362,6 +371,7 @@ export const Inventory = observer(() => {
   // OpenningProcess (NewUIMyInventory.cpp:821-828).
   useEffect(() => {
     if (open) quests.clientAction(INVENTORY_QUEST);
+    else storagePages.selectBag(0);
   }, [open]);
 
   if (!open) {
@@ -415,7 +425,7 @@ export const Inventory = observer(() => {
     const column = Math.floor(point.x / SQUARE);
     const row = Math.floor(point.y / SQUARE);
 
-    if (column < 0 || column >= COLUMNS || row < 0 || row >= ROWS) return -1;
+    if (column < 0 || column >= COLUMNS || row < 0 || row >= rows) return -1;
     return row * COLUMNS + column;
   };
 
@@ -438,9 +448,9 @@ export const Inventory = observer(() => {
 
       if (at.column < 0 || at.row < 0) return;
 
-      const toSlot = slotOf(at.column, at.row);
+      const toSlot = first + at.row * COLUMNS + at.column;
 
-      if (toSlot === picked.fromSlot) {
+      if (picked.fromStorage === StorageKind.Inventory && toSlot === picked.fromSlot) {
         Bag.cancelPickedItem();
         return;
       }
@@ -574,7 +584,18 @@ export const Inventory = observer(() => {
         height={GRID_FRAME_HEIGHT}
       />
 
+      {page > 0 && (
+        <div className="bag-tabs" data-no-drag="true">
+          <div>{t(TITLE)} · {page}/{extensions}</div>
+          {Array.from({ length: extensions + 1 }, (_, i) => (
+            <button type="button" key={i} aria-pressed={page === i}
+              title={i ? t(EXPAND_TOOLTIP) + ' ' + i : t(TITLE)}
+              disabled={!!Bag.pendingItemMove} onClick={() => changePage(i)}>{i || '◆'}</button>
+          ))}
+        </div>
+      )}
       <div
+        data-bag-page={page}
         ref={gridRef}
         className={`inventory-items${Bag.pendingItemMove ? ' busy' : ''}`}
         data-no-drag="true"
@@ -582,7 +603,7 @@ export const Inventory = observer(() => {
           left: GRID_X,
           top: GRID_Y,
           width: COLUMNS * SQUARE,
-          height: ROWS * SQUARE,
+          height: rows * SQUARE,
         }}
         onPointerDown={onGridPointerDown}
         onContextMenu={onGridContextMenu}
@@ -600,7 +621,7 @@ export const Inventory = observer(() => {
       >
         <GridSquares
           columns={COLUMNS}
-          rows={ROWS}
+          rows={rows}
           used={used}
           hovered=""
           squareClass="inventory-square"
@@ -714,6 +735,7 @@ export const Inventory = observer(() => {
       <div
         className="window-button"
         data-no-drag="true"
+        data-bag-next={extensions}
         style={{ left: EXPAND_BUTTON_X, top: BUTTON_Y }}
       >
         <MuButton
@@ -721,7 +743,9 @@ export const Inventory = observer(() => {
           width={BUTTON_WIDTH}
           height={BUTTON_HEIGHT}
           frames={BUTTON_FRAMES}
-          disabled
+          disabled={!storagePages.expansionKey || !!Bag.pendingItemMove}
+          checked={page > 0}
+          onClick={() => extensions ? changePage((page + 1) % (extensions + 1)) : storagePages.offer?.()}
         >
           <span className="button-tooltip">{t(EXPAND_TOOLTIP)}</span>
         </MuButton>

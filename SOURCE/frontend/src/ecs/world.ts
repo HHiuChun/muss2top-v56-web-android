@@ -121,6 +121,8 @@ export type Entity = Partial<{
   worldIndex: ENUM_WORLD;
   modelFilePath: string;
   npcType: number;
+  siegeGateOpen: boolean;
+  siegeStone: { allied: boolean; stage: number };
   /**
    * AddTransformedCharactersToScope: a player wearing a monster's appearance
    * (a transformation ring, or a game master's `/skin`). The number is the
@@ -572,7 +574,16 @@ export class World extends ECSWorld<Entity> {
 
   currentPointerTarget: Entity | null = null;
 
-  attackTarget: Entity | null = null;
+  /** Optional local echo for an offline training scene, never a server cast. */
+  offlineCast?: (skill: number, hero: Entity, target: Entity | null, area: boolean, x: number, y: number) => void;
+  private attackFocus: Entity | null = null;
+  /** A tap expires on its first committed swing. Any new target command replaces it. */
+  singleHitTarget: Entity | null = null;
+  get attackTarget() { return this.attackFocus; }
+  set attackTarget(value: Entity | null) {
+    this.attackFocus = value;
+    this.singleHitTarget = null;
+  }
 
   /** Drop the hero walks to and picks up (MOVEMENT_GET); ItemPickupSystem. */
   pickupTarget: Entity | null = null;
@@ -584,7 +595,10 @@ export class World extends ECSWorld<Entity> {
   pointerPressed = false;
 
   /** Right mouse button held (repeats the current skill, like MouseRButton). */
+  preferPlayers = false;
   rightPointerPressed = false;
+  /** Version input while the cursor stays still. Cleared on release or scene exit. */
+  heldPointerUpdate?: (x: number, y: number) => void;
 
   /** Pending right-click cast: object under the cursor and/or the ground point. */
   castRequest: {

@@ -3,7 +3,8 @@ import { t } from '../../i18n';
 import { Bag } from './state';
 import { Session } from '../session';
 import { addNotification } from '../chat';
-import { gridFirstIndex, StorageKind, storageColumns, storageRows } from './itemStorage';
+import { storagePages } from './storagePages';
+import { StorageKind, storageColumns } from './itemStorage';
 import type { Item } from '../../ecs/world';
 
 /**
@@ -21,6 +22,7 @@ export const BulkMove = new (class _BulkMove {
   private from: StorageKind = StorageKind.Inventory;
   private to: StorageKind = StorageKind.Vault;
   private wanted: ((item: Item) => boolean) | null = null;
+  private page = 0;
   private moves = 0;
   private stop: (() => void) | null = null;
 
@@ -36,6 +38,7 @@ export const BulkMove = new (class _BulkMove {
     if (Bag.pickedItem || Bag.pendingItemMove) return;
 
     this.from = from;
+    this.page = storagePages.page(from);
     this.to = to;
     this.wanted = wanted;
     this.moves = 0;
@@ -87,9 +90,10 @@ export const BulkMove = new (class _BulkMove {
   }
 
   private nextSlot(wanted: (item: Item) => boolean): number {
+    if (this.page !== storagePages.page(this.from)) return -1;
     const items = Bag.itemsOfStorage(this.from);
-    const first = gridFirstIndex(this.from);
-    const count = storageColumns(this.from) * storageRows(this.from);
+    const { first, rows } = storagePages.grid(this.from);
+    const count = storageColumns(this.from) * rows;
 
     for (let square = 0; square < count; square++) {
       const item = items[first + square];

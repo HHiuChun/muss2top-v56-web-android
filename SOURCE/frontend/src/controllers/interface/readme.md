@@ -161,3 +161,10 @@ windows themselves are content in `versions/shared/ui/` (see
 - `components/item_icon/index.test.tsx`: a hovered icon holds the spin canvas over its still picture.
 
 A version can register a viewport and density function through configureProportionalLayout. Window chrome accepts a designScale for native logical units. Fitting precedes a user decrease, so a tall panel shrinks too. Drag clamps use the rendered size.
+
+On profiles with viewport scaling, anchored item windows reserve the actual scaled hotbar height. Freely positioned windows retain their saved size and position.
+
+
+## Web 0.12
+
+MuButton captions use their available width, actual rendered line bounds and a ResizeObserver. A connected caption is measured again when its box changes size or fonts finish loading.

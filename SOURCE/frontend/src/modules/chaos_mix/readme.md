@@ -75,3 +75,14 @@ in the `Economy` store ([../economy/readme.md](../economy/readme.md)); this fold
   bundle and unbundle from the bag and that the right click is left alone on Classic or a world that does not allow it.
 - `mixRecipes.test.ts`: the seed sphere application recipes; the real `Mix.bmd` - the fruit, a +10 upgrade with and without luck, the closest
   recipe's source statuses, the chaos weapon zen and what the tray accepts.
+
+Lahap tests free space across unlocked pages, observing the same boundaries as inventory transfers.
+
+
+## Web 0.12
+
+The additional Mix.bmd lists 5, 6, 7 and 9 map to storage 7, 8, 6 and 10. Option G uses the low-level exclusions in MixMgr.cpp 1058-1086. Lucky equipment is permitted only for a matching Jerridon source. The existing confirmation and server-result path applies.
+
+## Web 0.13
+
+lucky.ts separates the ten server-supported ticket IDs from the armour ranges accepted for refinement.

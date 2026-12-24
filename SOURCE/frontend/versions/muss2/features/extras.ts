@@ -7,7 +7,7 @@ import type { EventTime, WarTime, WarRanks } from './events_wire';
 import { guildRequest, type GuildReply } from './guild_wire';
 import { alchemyRequest, type AlchemyReply } from './alchemy';
 
-export type ExtraPanel = 'menu' | 'bank' | 'ranking' | 'party' | 'benefits' | 'weekly' | 'online' | 'gacha' | 'refine' | 'swap' | 'account' | 'donate' | 'loa' | 'mix' | 'events' | 'npc' | 'grade' | 'guild' | 'alchemy' | 'buff' | null;
+export type ExtraPanel = 'expansion' | 'advanced' | 'menu' | 'bank' | 'ranking' | 'party' | 'benefits' | 'weekly' | 'online' | 'gacha' | 'refine' | 'swap' | 'account' | 'donate' | 'loa' | 'mix' | 'events' | 'npc' | 'grade' | 'guild' | 'alchemy' | 'buff' | null;
 export type InventoryChoice = { slot: number; type: number; level: number; fingerprint: string; excellent?: number; ancient?: boolean; luck?: boolean };
 type Selected = { kind: 'swap' | 'refine'; slot: number; fingerprint: string };
 const bankItems = new Set([7181, 7182, 7184, 7190, 7199, 7209, 7210, 6159, 7211, 7212, 6174, 6175, 6280, 6281, 6282, 6283, 6284, 6285, 6286, 6287]);
@@ -19,6 +19,9 @@ export class NativeExtras {
   online = false;
   private connection: unknown;
   panel: ExtraPanel = null;
+  eventPage = 0;
+  eventFocus: number | null = null;
+  bagOffer: { count: number; price: number } | null = null;
   message = '';
   bank: number[] | null = null;
   pending: { kind: string; at: number; slot?: number; fingerprint?: string } | null = null;
@@ -41,6 +44,7 @@ export class NativeExtras {
   counters = new Map<string, { value: number; extra: number }>();
   referralApplied = '';
   itemLocked: boolean | null = null;
+  openLockTab = false;
   npc: { netId: number; name: string; npcType: number } | null = null;
   autoHP: boolean | null = null;
   eventTimes: EventTime[] | null = null;
@@ -62,21 +66,50 @@ export class NativeExtras {
   context(character: string, online: boolean, connection: unknown) {
     if (this.character === character && this.online === online && this.connection === connection) return;
     this.character = character; this.online = online; this.connection = connection;
+    this.bagOffer = null;
     this.bank = null; this.pending = null; this.unknown = false; this.ranking = null; this.rankingCount = 0; this.rankingAsked = -1;
     this.recall = null; this.share = null; this.selected = this.slotQuery = null; this.swap = null; this.refineType = null;
     this.gacha = null; this.gifts = []; this.history = null; this.rewards.clear(); this.counters.clear();
     this.referralApplied = ''; this.itemLocked = null; this.npc = null; this.autoHP = null; this.asked.clear(); this.message = ''; this.panel = null;
+    this.eventPage = 0; this.eventFocus = null;
     this.eventTimes = null; this.wars.clear(); this.warRanks.clear(); this.guild.clear(); this.clock = this.now();
     this.alchemy = null; this.alchemyAsked = false; this.alchemyItems = [];
   }
   get busy() { return !this.online || !!this.pending || this.unknown || this.blocked() || this.nativeShopOpen; }
+  receiveBag(count: number, price: number) {
+    if (!this.online || !Number.isInteger(count) || count < 0 || count > 4) return;
+    const old = this.bagOffer;
+    if (old && count < old.count) return;
+    if (old && old.count === count && old.price === price) return;
+    this.bagOffer = { count, price: count < 4 && Number.isInteger(price) && price > 0 && price <= 0x7fffffff ? price : 0 };
+    if (old && count === old.count + 1 && this.pending?.kind === 'bag') {
+      this.confirmed('bag');
+      this.message = 'Máy chủ đã mở ngăn ' + count + '.';
+    }
+  }
+  buyBag(offer: { count: number; price: number }) {
+    if (offer !== this.bagOffer || !offer.price || offer.count >= 4) return false;
+    return this.mutate('bag', shortRequest(0x35, offer.count));
+  }
   shopCommit(kind:string,p:DataView) {
     if(!this.online||this.pending||this.unknown||this.blocked()||!this.send(p))return false;
     this.pending={kind:`shop:${kind}`,at:this.now()};return true;
   }
   shopConfirmed(kind:string){this.confirmed(`shop:${kind}`);}
   get selectionValid() { return !!this.selected && this.inventory().some(i => i.slot === this.selected?.slot && i.fingerprint === this.selected.fingerprint); }
+  openEvents(page: number, focus: number | null = null) {
+    this.open('events');
+    this.eventPage = page;
+    this.eventFocus = focus;
+  }
+  openItemLock() {
+    this.open('account');
+    this.openLockTab = true;
+  }
   open(panel: ExtraPanel) {
+    this.openLockTab = false;
+    this.eventPage = 0;
+    this.eventFocus = null;
     this.panel = panel;
     if (panel === 'ranking') { this.query('rank-count', shortRequest(0xf3, 0xe7)); this.queryRank(0, 0); }
     if (panel === 'donate') this.query('donate', shortRequest(0xfb, 0x50, intBody(9999)));
@@ -197,7 +230,7 @@ export class NativeExtras {
   get eventRows() { const elapsed = Math.max(0, Math.floor((this.clock - this.eventAt) / 1000)); return this.eventTimes?.map(r => ({ ...r, time: r.time <= 0 ? r.time : Math.max(0, r.time - elapsed) })) ?? null; }
   warpEvent(index: number) { return !!this.eventRows?.some(r => r.index === index && r.time >= 0 && r.time <= 300) && this.query('event-move', shortRequest(0xf3, 0xe9, intBody(index)), 3000); }
   receiveWar(p: WarTime) { if (this.online) this.wars.set(p.kind, { ...p, at: this.now() }); }
-  receiveWarRanks(p: WarRanks, map: number) { if (this.online) { this.warRanks.set(p.kind, { ...p, map }); if (p.open) this.open('events'); } }
+  receiveWarRanks(p: WarRanks, map: number) { if (this.online) { this.warRanks.set(p.kind, { ...p, map }); if (p.open) this.openEvents(2); } }
   get warBoards() { return [...this.wars.values()].map(r => ({ ...r, time: Math.max(0, r.time - Math.max(0, Math.floor((this.clock - r.at) / 1000))) })); }
   clearWars() { this.wars.clear(); this.warRanks.clear(); }
   queryGuild(type: number) { return Number.isInteger(type) && type >= 0 && type <= 4 && this.query(`guild:${type}`, guildRequest(type, type === 0 ? 1 : 0), 2000); }

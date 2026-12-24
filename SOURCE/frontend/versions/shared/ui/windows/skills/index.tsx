@@ -1,3 +1,4 @@
+import { storagePages } from '@/modules/inventory/storagePages';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t } from '@/i18n';
@@ -80,6 +81,7 @@ export const SkillListWindow = observer(() => {
     });
 
   useEventBus('keyPressed', key => {
+    if (key === 'KeyK' && MuWindows.isOpen('inventory') && storagePages.expansionKey) return;
     if (isKey(HOT_KEY, key) && Ecs.world?.playerEntity) {
       toggle();
       playUiSound('click');

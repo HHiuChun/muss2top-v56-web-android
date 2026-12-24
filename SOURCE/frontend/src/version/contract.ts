@@ -39,12 +39,30 @@ export interface VersionEncryption {
 }
 
 export interface VersionProtocol {
+  readonly questDialogSelection?: boolean;
+  readonly extraTalkTargets?: readonly number[];
+  readonly questNoReply?: string;
+  readonly serverPushesQuestList?: boolean;
+  readonly eventEntry?: {
+    ranges(kind: 'bloodCastle' | 'devilSquare', base: number): readonly (readonly [number, number])[];
+    slot(kind: 'bloodCastle' | 'devilSquare', grade: number,
+      items: readonly ({ group: number; num: number; lvl?: number } | null)[], end: number): number;
+    missing: { bloodCastle: string; devilSquare: string };
+    chaosScore(monsters: number, players: number): string[];
+  };
   /** Optional native field layout; callers pass the same already encoded credentials. */
   loginPacket?(fields: LoginPacketFields): DataView;
   /** Fixed width before encoding, independent of the input length limit. */
   readonly loginPasswordFieldSize?: number;
   /** Required size when a native server keeps trailing structure padding. */
   readonly serverChangeAuthenticationSize?: number;
+  readonly mapTransfer?: {
+    readonly plainCharacterName: boolean;
+    readonly accepts: (server: number, port: number) => boolean;
+    readonly unavailable: string;
+    readonly refused: string;
+    readonly timeout: string;
+  };
   /**
    * Which OpenMU packet XML flavour `versions/<id>/packets/` was generated
    * from. `season6` = the un-suffixed definitions; older sets use the

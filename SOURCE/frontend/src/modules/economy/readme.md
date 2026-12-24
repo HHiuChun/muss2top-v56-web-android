@@ -61,3 +61,14 @@ vault, chaos machine, trade and personal shop. The packet handlers that feed it 
 - `economy.test.ts`: `craftingResult` keeps the tray on a refused mix, empties it on a failure, holds the result on a success;
   the mix button sends the matched recipe's id and nothing when no recipe matches; the tray storage byte per
   mix type; the seed menus; the seed researcher's socket checks and the socket it sends.
+
+Vault snapshots allocate only the confirmed warehouse capacity and use absolute wire slots on both pages.
+
+
+## Web 0.12
+
+openRefinery handles the two information menus and two direct trays, reusing the pending, inventory and close flow of the existing mix system.
+
+## Web 0.13
+
+The senior tray uses the normal chaos storage and mix 18. The Lucky Item trays use 15 and 16 for storage and 51 and 52 for mixing. Confirm only while the same items and socket are present.

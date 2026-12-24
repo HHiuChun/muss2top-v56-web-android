@@ -41,7 +41,7 @@ import { KanturuFigure, KanturuResult, KanturuWindow } from './kanturuWindow';
 import { EventTimers } from './eventTimers';
 // Aliased: this file already binds `t` to a timer record in two components.
 import { t as text } from '@/i18n';
-import { MuButton } from '@/controllers/interface/components/mu_button';
+import { FittedCaption, MuButton } from '@/controllers/interface/components/mu_button';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuItemWindow } from '@/controllers/interface/components/mu_window';
@@ -226,8 +226,6 @@ const EntryWindow = ({
   id,
   title,
   intro,
-  introY,
-  introStep,
   buttonY,
   buttons,
   onEnter,
@@ -235,31 +233,16 @@ const EntryWindow = ({
 }: EntryWindowProps) => {
   return (
     <MuItemWindow id={id} className="event-window" label={title} onClose={onClose}>
-      <div
-        className="event-title"
-        style={{ left: TITLE_X, top: TITLE_Y, width: TITLE_WIDTH }}
-      >
-        {title}
+      <div className="event-title" style={{left:14,top:3,width:150,height:31,display:'flex',
+        alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+        <FittedCaption text={title}/>
       </div>
       <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={onClose} />
 
-      {intro.map((line, i) => (
-        <div
-          key={i}
-          className="event-intro"
-          style={{
-            left: INTRO_X,
-            top: introY + i * introStep,
-            width: INTRO_WIDTH,
-            height: introStep,
-            lineHeight: `${introStep}px`,
-            fontSize: introFontSize(line),
-          }}
-          title={line}
-        >
-          {line}
-        </div>
-      ))}
+      <div className="event-intro" style={{left:8,top:36,width:174,height:buttonY-39,display:'flex',
+        alignItems:'center',justifyContent:'center',whiteSpace:'normal',overflow:'hidden',fontSize:11}}>
+        <FittedCaption text={intro.join(' ')}/>
+      </div>
 
       {buttons.map((button, i) => (
         <div
@@ -642,14 +625,16 @@ const BloodCastleResult = observer(() => {
   if (!score) return null;
 
   // OpenMU ends a Chaos Castle with this same packet (B16): word it for the map.
-  const cc = Ecs.world !== null && inChaosCastle(Ecs.world.mapIndex);
+  const cc = !!score.chaosLines || (Ecs.world !== null && inChaosCastle(Ecs.world.mapIndex));
   const lines: string[] = score.success
     ? [EVENT_TEXT.bcCongrats, cc ? EVENT_TEXT.ccQuestDone : EVENT_TEXT.bcQuestDone]
     : [EVENT_TEXT.bcUnfortunately, cc ? EVENT_TEXT.ccQuestFailed : EVENT_TEXT.bcQuestFailed];
   lines.push(
     formatText(EVENT_TEXT.rewardedExp, score.exp),
-    formatText(EVENT_TEXT.rewardedZen, score.zen),
-    formatText(cc ? EVENT_TEXT.chaosCastlePoint : EVENT_TEXT.bloodCastlePoint, score.score)
+    ...(score.chaosLines ?? [
+      formatText(EVENT_TEXT.rewardedZen, score.zen),
+      formatText(cc ? EVENT_TEXT.chaosCastlePoint : EVENT_TEXT.bloodCastlePoint, score.score),
+    ])
   );
 
   return (

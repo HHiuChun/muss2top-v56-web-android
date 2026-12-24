@@ -6,7 +6,7 @@ import {
   Vector3,
 } from '../../controllers/render/babylon/exports';
 import type { EntityTypeFromQuery, ISystemFactory } from '../world';
-import { canAttackPlayer, isAttackableEntity } from './attackSystem';
+import { canAttackPlayer, isAttackableEntity, isOtherPlayer } from './attackSystem';
 import { isMobileDevice } from '../../controllers/interface/mobile';
 import { Commands } from '../../modules/chat/commands';
 import { HeroSkills } from '../../modules/skills';
@@ -90,6 +90,7 @@ export const PointerInputSystem: ISystemFactory = world => {
   function resolveTarget(): Selectable | null {
     let best: Selectable | null = null;
     let bestDistance = Number.MAX_VALUE;
+    let prioritized = false;
     let bestDrop: Selectable | null = null;
     let bestDropDistance = Number.MAX_VALUE;
     const now = performance.now();
@@ -135,9 +136,13 @@ export const PointerInputSystem: ISystemFactory = world => {
           bestDropDistance = distance;
           bestDrop = e;
         }
-      } else if (distance < bestDistance) {
-        bestDistance = distance;
-        best = e;
+      } else {
+        const player = !!world.preferPlayers && isOtherPlayer(e);
+        if (player === prioritized ? distance < bestDistance : player) {
+          prioritized = player;
+          bestDistance = distance;
+          best = e;
+        }
       }
     }
 
@@ -180,7 +185,7 @@ export const PointerInputSystem: ISystemFactory = world => {
     // A move event reports button -1, so a right-button drag is recognised
     // by the held state, not by the button field.
     const rightDrag =
-      ev.type === PointerEventTypes.POINTERMOVE && world.rightPointerPressed;
+      ev.type === PointerEventTypes.POINTERMOVE && world.rightPointerPressed && !world.heldPointerUpdate;
 
     // Shift + middle: drop a map ping on the ground under the cursor, for
     // everyone nearby to see. Ctrl + middle is the camera drag, so each
@@ -314,6 +319,7 @@ export const PointerInputSystem: ISystemFactory = world => {
       // from where it used to stand hovers whatever used to be there.
       aimRay();
       applyTarget(resolveTarget());
+      world.heldPointerUpdate?.(aimX(lastClientX), aimY(lastClientY));
     },
   };
 };

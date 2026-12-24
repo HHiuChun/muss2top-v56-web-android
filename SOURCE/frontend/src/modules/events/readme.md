@@ -114,3 +114,8 @@ castle beds' sound gates read idle timers (no match bed plays).
   the rows a version draws.
 - `../switchOff.test.ts`: installing registers the listeners and loading does not; off, its
   packets keep only the other modules' listeners.
+
+
+## Web 0.12
+
+The optional protocol eventEntry supplies class ranges, inventory ticket offsets and Chaos Castle counters. Its native profile keeps the same confirmed-result handling and closes the entry gate on the first valid request.

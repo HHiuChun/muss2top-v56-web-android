@@ -672,6 +672,10 @@ function evolveHero(cls: number, step: number): void {
 // ---- packet handlers (ReceiveQuestHistory / State / Result / Prize) -------
 
 /** Registers the legacy quest chain's listeners; the quests module installs it (module.ts). */
+type RewardLook = (scene: Parameters<typeof showObjectEffect>[0], target: Parameters<typeof showObjectEffect>[1], reward: number) => void;
+let rewardLook: RewardLook | undefined;
+export function registerRewardLook(look: RewardLook) { rewardLook = look; }
+
 export function installLegacyQuests(): void {
   EventBus.on('LegacyQuestStateList', packet => {
     const p = new LegacyQuestStateListPacket(packet);
@@ -754,7 +758,10 @@ export function installLegacyQuests(): void {
     // whoever got it (WSclient.cpp:10408-10521); not SOUND_LEVEL_UP, so the
     // burst is shown directly rather than through the level-up event.
     const target = isHero ? hero : world?.getByNetId(p.PlayerId & 0x7fff);
-    if (world && target?.transform) showObjectEffect(world.scene, target, 'levelUp');
+    if (world && target?.transform) {
+      if (rewardLook) rewardLook(world.scene, target, p.Reward);
+      else showObjectEffect(world.scene, target, 'levelUp');
+    }
     playUiSound('changeUp');
   });
 

@@ -3,6 +3,8 @@ import { ENUM_WORLD } from '../../core/types';
 import { BaseClass, getBaseClass } from '../hero/characterStats';
 import type { Item } from '../../ecs/world';
 import { EventBus } from '../../core/eventBus';
+import { gameVersion } from '@/version';
+import { storagePages } from '../inventory/storagePages';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { addNotification, entryRefusalReason } from '../chat';
@@ -154,6 +156,7 @@ type BloodCastleQuestItem = {
 };
 
 export type BloodCastleScore = {
+  chaosLines?: string[];
   success: boolean;
   name: string;
   score: number;
@@ -227,17 +230,18 @@ export function inBloodCastle(map: ENUM_WORLD): boolean {
 export function openBloodCastle(): void {
   const pd = Hero;
   const row = LOWER_LIMIT_CLASSES.has(getBaseClass(pd.charClass)) ? 1 : 0;
+  const custom = gameVersion.protocol.eventEntry?.ranges('bloodCastle', getBaseClass(pd.charClass));
   const { buttons, active } = entryButtons(
-    BLOOD_CASTLE_LEVELS,
-    row,
+    custom ? [custom] : BLOOD_CASTLE_LEVELS,
+    custom ? 0 : row,
     pd.level,
-    isMasterClass(pd.charClass),
+    !custom && isMasterClass(pd.charClass),
     EVENT_TEXT.castleButton,
     EVENT_TEXT.castleButtonMaster,
     MASTER_CASTLE_NUMBER
   );
   runInAction(() => {
-    state.buttons = buttons;
+    state.buttons = custom ? buttons.slice(0, custom.length) : buttons;
     state.active = active;
     state.open = true;
   });
@@ -251,10 +255,17 @@ export function closeBloodCastle(): void {
 
 /** `SendBloodCastleEnterRequest(m_iNumActiveBtn + 1, 0xFF)`. */
 export function enterBloodCastle(grade: number): void {
-  if (grade !== state.active) return;
+  if (grade < 0 || grade !== state.active) return;
+  const rule = gameVersion.protocol.eventEntry;
+  const slot = rule?.slot('bloodCastle', grade, Hero.items, storagePages.bagEnd) ?? NO_TICKET_SLOT;
+  if (slot < 0) { addNotification(rule?.missing.bloodCastle ?? EVENT_TEXT.cloakLevelWrong, 'error'); return; }
+  if (rule) {
+    if (!state.open) return;
+    runInAction(() => { state.open = false; });
+  }
   const packet = BloodCastleEnterRequestPacket.createPacket();
   packet.CastleLevel = grade + 1;
-  packet.TicketItemInventoryIndex = NO_TICKET_SLOT;
+  packet.TicketItemInventoryIndex = slot;
   Session.sendToGS(packet.buffer);
 }
 
@@ -499,6 +510,7 @@ export function installBloodCastle(): void {
     runInAction(() => {
       state.score = {
         success: p.Success,
+        chaosLines: p.Type === 0xfe ? gameVersion.protocol.eventEntry?.chaosScore(p.TotalScore, p.BonusMoney) : undefined,
         name: p.PlayerName,
         // The generated reader is `getUint32`; the server sends a signed score
         // (a failed castle is -300 -> 4294966996 otherwise, B12). `| 0` is the

@@ -22,6 +22,12 @@ import type { Item } from '../../ecs/world';
 /** Durability crossings that are worth a line, high to low. */
 const DURABILITY_STEPS = [30, 10] as const;
 
+// A version with a persistent equipment HUD already displays all worn slots.
+let equipmentIndicators = false;
+export function enableEquipmentIndicators(): void {
+  equipmentIndicators = true;
+}
+
 /** A buff gets one warning this many seconds before it drops. */
 const BUFF_WARNING_SECONDS = 30;
 
@@ -91,7 +97,7 @@ export function watchStateWarnings(): void {
         return item ? durabilityPercent(item) : null;
       }),
     percents => {
-      if (!GameOptions.stateWarnings) return;
+      if (equipmentIndicators || !GameOptions.stateWarnings) return;
 
       percents.forEach((percent, slot) => {
         if (percent === null) {

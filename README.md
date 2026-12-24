@@ -1,25 +1,30 @@
-# MUSS2.TOP V56 · Web và Android
+# MUSS2.TOP V56 · Web PC 0.20.0
 
-[Bản thử 0.10.0](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.10.0) dành cho nhóm phát triển và kiểm thử. Kho này lưu mã nguồn tại thời điểm đóng gói. Bộ chạy web có tài nguyên và APK đã ký nằm trong **Releases**.
+[**Tải bộ chạy và mã nguồn cho dev**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.20.0/MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.20.0/MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip.sha256) · [Ghi chú phát hành](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.20.0)
+
+Bản thử **muss2v200002** có sẵn bản biên dịch, tài nguyên, gateway Windows x64, mã nguồn và bộ kiểm tra. Chọn tệp ZIP có tên **MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip** trong Releases. Các tệp Source code tự động của GitHub chỉ chứa mã nguồn.
 
 ## Chạy thử
 
-1. Tải [**MUSS2TOP_WEB_V56_0_10.zip**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.10.0/MUSS2TOP_WEB_V56_0_10.zip) ở mục Releases và giải nén vào một thư mục trống. Dùng tệp này khi cần chạy game. Các mục Source code do GitHub tự tạo chỉ chứa mã nguồn.
-2. Trên Windows x64, mở **CHAY_WEB.cmd** rồi vào [trang chọn chế độ trên máy của bạn](http://127.0.0.1:57080/choi.html) bằng Chrome hoặc Edge. Bộ ảnh so sánh nằm ở **XEM_GIAO_DIEN.html** trong thư mục đã giải nén.
-3. Trên Android, tải [**MUSS2TOP_V56_ANDROID_0_10_TEST.apk**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.10.0/MUSS2TOP_V56_ANDROID_0_10_TEST.apk). Ứng dụng dùng WebView và có sẵn tài nguyên. Xem [yêu cầu thiết bị](SOURCE/MU.Mobile/README.md). Tệp [**SHA256SUMS.txt**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.10.0/SHA256SUMS.txt) chứa mã kiểm tra cho cả hai bản.
-4. Chọn **Thử skill 3D** để vào Lorencia bằng nhân vật mẫu. Mở **Chức năng → Giao diện** để thay đổi tỉ lệ chữ, nút, cửa sổ và thanh kỹ năng. Thu gọn chân dung sẽ giảm thêm 15%. Dùng **Mặc định** và mở rộng chân dung để về 100%.
+1. Giải nén vào thư mục trống, đường dẫn ngắn. Mở **CHAY_WEB.cmd** và giữ cửa sổ này mở.
+2. Mở [Web PC trên máy chạy](http://127.0.0.1:57080/choi.html?mobile=0) bằng Chrome hoặc Edge. Chọn **Thử Lorencia** hoặc **Vào máy chủ → Sub PK**.
+3. Trong game, mở **U → Cấu hình → Auto VIP và sự kiện** để xem Moss, Tích nạp và Công Thành Mini. Các ảnh dùng nhân vật mẫu nằm trong thư mục **KIEM_TRA** của ZIP.
+4. Xem [hướng dẫn triển khai và quay lại bản cũ](HUONG_DAN_CHO_DEV.txt), [chuẩn bị mã nguồn](SOURCE/readme.txt) và [danh sách nghiệm thu](NGHIEM_THU_TRONG_GAME.txt).
 
-## Mã nguồn
+## Phạm vi
 
-- [Frontend và engine](SOURCE/frontend/) dùng Bun và Babylon.js. [Gateway MUSS2](SOURCE/frontend/tools/muss2/) kết nối trình duyệt đến các máy chủ đã cấu hình.
-- [Ứng dụng Android](SOURCE/MU.Mobile/) chứa WebView, phần kết nối và công cụ tạo APK.
-- [Phạm vi bản thử](GIAO_DIEN_VA_DANG_NHAP.txt) và [hướng dẫn nghiệm thu](NGHIEM_THU_TRONG_GAME.txt) ghi các giới hạn hiện tại.
+- **Moss** mở chế độ xem thử. Chưa xác minh giá WCoinC trên VPS.
+- **Tích nạp** hiển thị bốn mốc, chờ dữ liệu và xác nhận từ máy chủ trước khi cho nhận.
+- **Giao dịch** hiện Zen và thời gian chờ 6 giây. **Công Thành Mini** có bốn cổng vào và bản đồ trạng thái khi máy chủ mở sự kiện.
+- **Trang bị** có cảnh báo độ bền, hai nửa nhẫn và bộ đếm tên. Cảnh báo tự dời khi vướng bản đồ góc.
 
-Để phát triển trên Windows, giải nén [**MUSS2TOP_WEB_V56_0_10.zip**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.10.0/MUSS2TOP_WEB_V56_0_10.zip) vào thư mục riêng. Giữ nguyên bố cục của bộ chạy. Trong bản clone, sao chép các thư mục **dist** và **client-reference** từ bộ chạy vào thư mục gốc. Sao chép tệp **SOURCE/frontend/muss2.web.config.json** từ đúng vị trí tương ứng và tạo **SOURCE/frontend/.env.local** từ **SOURCE/frontend/.env.example**. Làm tiếp theo [hướng dẫn chuẩn bị nguồn](SOURCE/readme.txt) và [hướng dẫn Android](SOURCE/MU.Mobile/README.md). Giữ khóa ký và mật khẩu ở ngoài kho.
+Đã kiểm tra tới màn hình đăng nhập Sub PK. Giao dịch giữa tài khoản thật, phần thưởng, Công Thành trên VPS và đối chiếu toàn bộ hình ảnh PC vẫn cần [nghiệm thu](DOI_CHIEU_CHUC_NANG.txt). Bản này chưa xác nhận tương đương 100% PC.
 
-## Giới hạn
+## Mã nguồn và vận hành
 
-Đã kiểm tra màn hình đăng nhập Sub PK trên web và máy ảo Android 16. Việc đăng nhập bằng tài khoản thật, giao dịch, máy Android vật lý, đối chiếu toàn bộ hình ảnh với PC và triển khai VPS vẫn cần nghiệm thu. Bộ chạy tương thích cũ sử dụng Node 18 đã hết hỗ trợ. Không công khai thư mục bộ chạy hoặc dùng nó làm thư mục gốc của web server. Các gói tham chiếu GS, DS và SQL được giữ riêng.
+[Frontend](SOURCE/frontend/) dùng Bun và Babylon.js. [Gateway](SOURCE/frontend/tools/muss2/) chỉ chuyển kết nối tới các đích đã cấu hình. Bộ chạy tương thích cũ dùng Node 18 đã hết hỗ trợ. Khi triển khai thử, chỉ trỏ IIS vào **IIS/site** đã cấu hình. Giữ cấu hình vận hành, tài khoản và khóa ký ngoài Git. Không có bản sao SQL, GameServer hay DataServer trong gói này.
+
+Web mobi giữ giao diện và điều khiển riêng. [APK và bộ chạy cũ 0.10.0](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.10.0) được giữ nguyên. [Mã nguồn Android](SOURCE/MU.Mobile/) và [ghi chú bản Android 0.10](GIAO_DIEN_VA_DANG_NHAP.txt) thuộc đợt phát hành trước.
 
 ## Ghi công
 

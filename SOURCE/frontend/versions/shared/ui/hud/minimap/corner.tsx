@@ -101,7 +101,7 @@ const MapMarker = ({
   );
 };
 
-export const MinimapCorner = observer(() => {
+export const MinimapCorner = observer(({ onTap }: { onTap?: () => void }) => {
   const world = Ecs.world;
   // Under the sheet it would only be a dimmed ghost of the same map.
   const shown = !!world && !MuWindows.isOpen('minimap');
@@ -117,7 +117,7 @@ export const MinimapCorner = observer(() => {
   const scale = PANEL_SCALE * MuWindows.hudScale;
   const mapSize = ZOOM_LEVELS[zoom];
   const rotation = useMapRotation(shown);
-  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan);
+  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan, onTap);
 
   // Before paint, so the picture never shows its top-left corner for a frame.
   useLayoutEffect(() => {

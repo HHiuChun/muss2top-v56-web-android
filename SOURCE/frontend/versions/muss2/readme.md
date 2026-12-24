@@ -18,3 +18,50 @@ x86 layouts, browser requests accepted by the delivered GS session header, trans
 fences and stale-sub rejection. Account gameplay and financial transactions on real VPS/SQL
 remain developer acceptance. Additional custom modules, OS/HWID policy, load/mobile testing
 and complete V56 equivalence are outstanding; no machine identity or server check is faked.
+
+
+## Web 0.12
+
+Web 0.12 adds the Season 2 frame and V56 tool buttons, native quest and match responses, four NPC crafting services and job-change visuals. The server remains authoritative. Account, economy, event and visual parity on the live deployment still require in-game comparison.
+
+## Web 0.13
+
+The profile adds PC siege and service windows. The optional offline window gallery is labelled and cannot perform server actions.
+
+
+## Web 0.17
+
+The browser uses the version-owned V56 UI and the existing web renderer. It does
+not run Main.exe. The same gateway and server list serve both input layouts.
+Open /choi.html to choose Web PC or Web Mobi. The default uses the primary
+pointer and touch capability, independent of the viewport size. The mobile
+query parameter on /online or /offline overrides detection (0 for desktop,
+1 for touch). The launcher forwards that choice with the server URL.
+
+Desktop keeps the portrait, VIP/star entry, minimap and bottom bar. U opens
+the four-row menu. H opens events, F8 ranking, X CashShop, Z Helper settings
+and Home toggles Helper. Backslash hides the HUD by default. Explicit key
+reassignments take priority. Ctrl+F8 still opens the project credits.
+Touch adds the event and NPC list, quick actions, movement, monster attacks,
+skill assignment, loot and Auto controls. The practice flag is for offline QA.
+Test character login and server actions separately on the configured server.
+
+
+## Web 0.18
+
+Desktop only. NewUIHotKey.cpp, CGMCameraWorld.cpp, ZzzInterface.cpp and the
+two BimNewUI guide and configuration windows define the input and window layout.
+F1 displays eight topics from the official Vietnamese text table, with a local
+Guild summary and without the legacy phone number. Text describes the client
+defaults. The server decides rewards and costs.
+
+U opens the four-row menu. The fourth entry opens configuration, with the
+feature list reachable through Chức năng. Use F9 for reduced effects, F10 for
+wheel zoom and middle drag, and F11 to restore the map view. Fullscreen moved
+to configuration on desktop. End holds the current skill at the pointer outside
+safe zones. Clicking, changing maps, losing focus or opening chat stops it.
+No custom skill packet, cooldown or target eligibility was added. Display
+presets are session-scoped. The mobile layout keeps its existing controls.
+
+Native system tray handling, installation-specific Windows options, complete
+advanced VIP automation and account-based VPS acceptance are still outstanding.

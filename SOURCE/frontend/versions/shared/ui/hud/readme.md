@@ -67,3 +67,8 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 
 Party rows publish their health in tenths for versions drawing a segmented bar.
 The original hit handlers, skill targeting and sprites stay available.
+
+
+## Web 0.12
+
+BottomBar accepts a version-owned frame. In classic mode three visible potion slots, the active skill and a centered selection fan replace the five-slot strip. The shared bind and use handlers remain in place.

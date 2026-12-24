@@ -16,10 +16,19 @@ nav a:first-child { border-color: #ddbc79; color: #ffecb8; background: linear-gr
 a:focus-visible, nav a:hover { outline: 2px solid #f4db93; filter: brightness(1.2) }
 footer { font-size: clamp(11px,1.85vh,14px) }
 @media (orientation:portrait) { body { background-size: 134% auto; background-position: center 35% } main { padding-bottom: 11vh } }
+#layouts { margin: 0 auto 1.7vh; display: flex; justify-content: center }
+#layouts[hidden] { display: none }
+#layouts button { font: 600 14px 'Segoe UI',sans-serif; color: #ccc1ad; background: #110e0ceb; border: 1px solid #736047; min-height: 36px; padding: 6px 20px; cursor: pointer }
+#layouts button[aria-pressed=true] { background: #49341def; border-color: #e5c586; color: #ffecb8; box-shadow: inset 0 -2px #e5c586 }
+#layouts button:focus-visible { outline: 2px solid #fff }
 </style>
 </head>
 <body>
 <main>
+<div id="layouts" role="group" aria-label="Giao diện trong game" hidden>
+<button type="button" data-mobile="0">Web PC</button>
+<button type="button" data-mobile="1">Web Mobi</button>
+</div>
 <nav aria-label="Chọn chế độ">
 <a id="online" href="/">Vào máy chủ PC</a>
 <a id="offline" href="/offline?version=MUSS2&amp;list=off">Thử Lorencia</a>
@@ -33,6 +42,38 @@ if(location.hostname==='muss2.invalid'){
  document.getElementById('offline').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
  document.getElementById('skills').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
  document.getElementById('worlds').href+='&mobile=1&nosw=1&ws=wss://muss2.invalid';
+} else {
+ const layouts=document.getElementById('layouts');
+ const online=document.getElementById('online');
+ const links=['offline','skills','worlds'].map(id=>document.getElementById(id));
+ const override=new URL(location.href).searchParams.get('mobile');
+ let mode=override==='1'||override==='0'?override:matchMedia('(pointer: coarse)').matches&&navigator.maxTouchPoints>0?'1':'0';
+ // Keep the gateway's configured server and relay for both input modes.
+ const gateway=fetch('/',{method:'HEAD',cache:'no-store'}).then(response=>{
+   const url=new URL(response.url);
+   if(url.origin!==location.origin||url.pathname!=='/online'||!response.ok)throw Error();
+   return url;
+ }).catch(()=>new URL('/online?version=MUSS2&list=/muss2-serverlist.txt',location.href));
+ function useLayout(value){
+   mode=value;
+   for(const button of layouts.children)button.setAttribute('aria-pressed',String(button.dataset.mobile===mode));
+   for(const link of links){
+     const url=new URL(link.href);
+     url.searchParams.set('mobile',mode);
+     link.href=url.href;
+   }
+   online.textContent='Vào máy chủ';
+   gateway.then(url=>{url.searchParams.set('mobile',mode);online.href=url.href});
+ }
+ for(const button of layouts.children)button.onclick=()=>useLayout(button.dataset.mobile);
+ online.addEventListener('click',async e=>{
+   if(online.pathname!=='/')return;
+   e.preventDefault();
+   await gateway;
+   location.assign(online.href);
+ });
+ useLayout(mode);
+ layouts.hidden=false;
 }
 const probe=document.createElement('canvas').getContext('webgl2');
 if(!probe){document.getElementById('problem').textContent='Chưa có WebGL 2. Hãy cập nhật Android System WebView hoặc dùng trình duyệt hỗ trợ WebGL 2.'}

@@ -51,7 +51,7 @@ export const WINDOW_Z_MODAL = 600;
  */
 export type WindowCloser = () => boolean | void;
 
-type WindowSize = { width: number; height: number; designScale?: number };
+type WindowSize = { width: number; height: number; designScale?: number; bottomBarUnits?: number };
 type ScreenFactor = (width:number,height:number)=>number;
 
 // A decrease must also apply to panels which are already at the viewport limit.
@@ -137,7 +137,12 @@ export const MuWindows = new (class _MuWindows {
     const preference=this.preferenceScale;
     let fit=this.fitScaleOf(id);
     if (!this.factor) return Math.min(base*preference,fit);
-    if(id==='bottom-bar') fit=Math.min(fit,this.viewport.width/640);
+    if (id === 'bottom-bar') fit = Math.min(fit, this.viewport.width / 640);
+    else if (size?.bottomBarUnits && (this.placement(id).y === null || this.placement(id).x === null)) {
+      // Item windows are anchored above the scaled skill bar. Leave the full title reachable.
+      const bottom = size.bottomBarUnits * this.scaleOf('bottom-bar');
+      fit = Math.min(fit, Math.max(0.25, (this.viewport.height - bottom - 4) / size.height));
+    }
     return fittedScale(base,fit,this.screenScale,preference);
   }
 

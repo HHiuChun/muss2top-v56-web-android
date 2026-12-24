@@ -710,6 +710,8 @@ export const SkillCastSystem: ISystemFactory = world => {
         } else {
           sendTargeted(def.num, target!.netId ?? Hero.playerId ?? 0);
         }
+      } else {
+        world.offlineCast?.(def.num, hero, target, area, tx, ty);
       }
 
       // Where the cast puts the caster (`controllers/combat/skillMovement`): the contact

@@ -54,3 +54,8 @@ talk in flight with the merchant window's state and actions (`Merchant`).
 
 ## Tests
 - `net.test.ts`: what a walk closes, and that the chaos machine stays.
+
+
+## Web 0.12
+
+ReceiveTalk responses 17, 18, 19 and 22 route to Elpis, Osbourne, Jerridon and Cherry Blossom respectively. The menus use the active language pack.

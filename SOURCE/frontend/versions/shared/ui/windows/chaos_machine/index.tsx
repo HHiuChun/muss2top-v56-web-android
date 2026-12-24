@@ -2,10 +2,11 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t, type TextKey } from '@/i18n';
 import { observer } from 'mobx-react-lite';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playUiSound } from '@/controllers/sound/sfx';
 import { isTypingInField } from '@/ecs/systems/keyboardInputSystem';
 import { Bag } from '@/modules/inventory';
+import { globalText } from '@/controllers/assets';
 import { Economy, MIX_TYPE } from '@/modules/economy/economy';
 import { StorageKind } from '@/modules/inventory/itemStorage';
 import { recipeNameLines, recipeTextLines, sourceStatus, type MixCheck } from '@/modules/chaos_mix/mixRecipes';
@@ -91,7 +92,17 @@ const TITLE: Readonly<Record<number, TextKey>> = {
   [MIX_TYPE.attachSocket]: 'chaos.application',
   [MIX_TYPE.detachSocket]: 'chaos.destruction',
 };
-const titleOf = (type: number) => t(TITLE[type] ?? 'chaos.regular');
+const mixLabels: Record<number, [number, string]> = {
+  [MIX_TYPE.osbourne]: [2061,'Osbourne'], [MIX_TYPE.jerridon]: [2062,'Jerridon'],
+  [MIX_TYPE.elpis]: [2063,'Elpis'], [MIX_TYPE.blossom]: [2563,'Cherry Blossom'],
+};
+const titleOf = (type: number) => {
+  if(type===MIX_TYPE.senior)return 'Đồ thành chủ';
+  if(type===MIX_TYPE.luckyTrade)return 'Đổi vé may mắn';
+  if(type===MIX_TYPE.luckyRefine)return 'Tinh luyện may mắn';
+  const label = mixLabels[type];
+  return label ? globalText(label[0]) || label[1] : t(TITLE[type] ?? 'chaos.regular');
+};
 
 /** The goblin's three kinds: a tax line, and the title 5 higher. */
 const isGoblin = (type: number) => type <= MIX_TYPE.option380;
@@ -370,7 +381,11 @@ const MixMenu = observer(() => {
 const NOTICE = { top: 100, textTop: 35, textWidth: 180, line: 15, button: { width: 54, height: 30 }, bottom: 50 };
 
 /** `CreateOkMessageBox` after a refused mix (WSclient.cpp:6812-6820); OK and Escape close it with a click. */
-const MixNotice = observer(({ text }: { text: string }) => {
+const MixNotice = observer(({ text, osbourne }: { text: string; osbourne?: boolean }) => {
+  const accept = useCallback(() => {
+    if (!osbourne) Economy.closeMixNotice();
+    else if (Economy.seedMenu === 'osbourne') Economy.chooseSeedMix(MIX_TYPE.osbourne);
+  }, [osbourne]);
   const textRef = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState(2);
   useLayoutEffect(() => {
@@ -384,11 +399,11 @@ const MixNotice = observer(({ text }: { text: string }) => {
       e.stopPropagation();
       if (e.repeat) return;
       playUiSound('click');
-      Economy.closeMixNotice();
+      accept();
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, []);
+  }, [accept]);
   const middle = Math.max(0, lines - 2);
   return (
     <div className="chaos-menu-layer" data-no-drag="true">
@@ -405,7 +420,7 @@ const MixNotice = observer(({ text }: { text: string }) => {
           width={NOTICE.button.width}
           height={NOTICE.button.height}
           frames={{ up: 0, active: 1, down: 2 }}
-          onClick={() => Economy.closeMixNotice()}
+          onClick={accept}
           style={{ position: 'absolute', left: (MSGBOX_WIDTH - NOTICE.button.width) / 2, top: msgBoxHeight(middle) - NOTICE.bottom }}
         />
       </MsgBoxFrame>
@@ -413,12 +428,43 @@ const MixNotice = observer(({ text }: { text: string }) => {
   );
 });
 
+// NewUICustomMessageBox.cpp:6797-6954. The two information buttons only replace the text.
+const Elpis = observer(() => {
+  const [page, setPage] = useState(0);
+  const buttons = [2201,2202,2203,1002];
+  return <div className="chaos-menu-layer" data-no-drag="true">
+    <MsgBoxFrame lines={MENU_LINES} top={MSGBOX_TOP_TITLEBAR_SPRITE} className="chaos-menu" style={{top:MENU_TOP}}>
+      <div className="chaos-menu-title" style={{left:10,right:10,top:MENU_TITLE_Y}}>{globalText(2206) || 'Elpis'}</div>
+      <div className="chaos-menu-line" style={{left:20,right:20,top:34,lineHeight:'15px',maxHeight:106,overflowY:'auto',whiteSpace:'normal'}}>
+        {globalText(page || 2074)}
+      </div>
+      {buttons.map((key,i) => {
+        const width = i===3 ? MENU_CLOSE_WIDTH : MENU_BUTTON_WIDTH + 20;
+        // Reserve two complete lines of Vietnamese inside the long help button.
+        const height = i===1 ? 36 : MENU_BUTTON_HEIGHT;
+        return <MuButton key={key} file={i===3 ? MENU_CLOSE_SPRITE : MENU_BUTTON_SPRITE}
+          width={width} height={height} frames={{up:0,active:1,down:2}}
+          label={globalText(key) || ['Refinery','Harmony','Elpis',t('chaos.menu.close')][i]}
+          labelStyle={{fontSize:10,textAlign:'center',lineHeight:'11px',paddingInline:5}} color={TEXT_COLOR.brightGray} activeColor={TEXT_COLOR.white}
+          onClick={() => {
+            if (i<2) setPage(2198+i);
+            else if (i===2) Economy.chooseSeedMix(MIX_TYPE.elpis);
+            else Economy.closeSeedMenu();
+          }}
+          style={{position:'absolute',backgroundSize:width+'px '+3*height+'px',left:(MSGBOX_WIDTH-width)/2,top:i===3 ? msgBoxHeight(MENU_LINES)-MENU_CLOSE_BOTTOM : [144,174,211][i]}} />;
+      })}
+    </MsgBoxFrame>
+  </div>;
+});
+
 export const ChaosMachine = observer(() => {
   const notice = Economy.mixNotice && <MixNotice text={t(Economy.mixNotice)} />;
   if (!Economy.mixOpen) {
     return (
       <>
-        {Economy.seedMenu && <SeedMenu npc={Economy.seedMenu} />}
+        {Economy.seedMenu === 'elpis' ? <Elpis /> : Economy.seedMenu === 'osbourne'
+          ? <MixNotice osbourne text={[globalText(2223),globalText(2224)].join(' ')} />
+          : Economy.seedMenu && <SeedMenu npc={Economy.seedMenu} />}
         {notice}
       </>
     );
@@ -454,7 +500,10 @@ export const ChaosMachine = observer(() => {
           onClick={() => Economy.closeMix()}
         />
 
-        {!finished && !Economy.mixMenuOpen && <RecipeText check={Economy.mixCheck} type={type} />}
+        {!finished && !Economy.mixMenuOpen && (Economy.specialMix ? <div style={{position:'absolute',top:48,left:12,width:166,fontSize:10,lineHeight:'13px',textAlign:'center',whiteSpace:'normal',color:'#ffe2a5'}}>
+          {Economy.specialMix===18?'30 Bảo Hộ, 30 Ước Nguyện và 30 Tâm Linh đã nén. Phí 1 tỷ Zen.':
+            Economy.specialMix===51?'Đặt một vé may mắn vào khay.':'Đặt một trang bị may mắn. Vật phẩm sẽ bị tiêu hao và có thể thất bại.'}
+        </div> : <RecipeText check={Economy.mixCheck} type={type} />)}
         {card && <CardText />}
         {isSocketTray(type) && <SocketList type={type} />}
 
@@ -480,7 +529,7 @@ export const ChaosMachine = observer(() => {
             width={MIX_BUTTON_WIDTH}
             height={MIX_BUTTON_HEIGHT}
             frames={MIX_BUTTON_FRAMES}
-            disabled={Economy.mixPending || finished}
+            disabled={Economy.mixPending || finished || (!!Economy.specialMix && !Economy.specialReady)}
             onClick={() => Economy.mix()}
           >
             <span className="button-tooltip">{type >= MIX_TYPE.extractSeed ? title : t(MIX_TOOLTIP)}</span>

@@ -598,6 +598,15 @@ export const AnimationSystem: ISystemFactory = world => {
         // Killed but the Die clip has not started yet (death delay): freeze.
         if (entity.dying) continue;
 
+        // At a Loren gate clip 1 means open. Hold the last frame until
+        // the next server state instead of cycling back to the closed idle.
+        if (entity.siegeGateOpen !== undefined) {
+          const gate = entity.siegeGateOpen ? MonsterActionType.Stop2 : MonsterActionType.Stop1;
+          monsterAnimation.action = gate;
+          modelObject.AnimationSpeed = modelObject.actionPlaySpeed(gate) ?? monsterPlaySpeed(73, gate);
+          if (modelObject.CurrentAction !== gate) modelObject.playAction(gate, false);
+          continue;
+        }
         const oneShot = MONSTER_ONE_SHOT_ACTIONS.has(monsterAnimation.action);
         if (
           oneShot &&

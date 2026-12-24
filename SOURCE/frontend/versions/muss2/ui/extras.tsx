@@ -17,7 +17,7 @@ import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import type { Item } from '@/ecs/world';
-import { nativeExtras as x, nativeFeatures as f, nativeInventory, nativeMix as mix } from '../features/net';
+import { nativeCharacter, nativeExtras as x, nativeFeatures as f, nativeInventory, nativeMix as mix } from '../features/net';
 import { BANK_JEWELS } from '../features/extras_wire';
 import type { ExtraPanel } from '../features/extras';
 import type { RewardItem } from '../features/rewards_wire';
@@ -28,7 +28,7 @@ import { NativeShopWindow,openNativeShop } from './shops';
 
 const format = (n: number) => n.toLocaleString('vi-VN');
 const duration = (n: number) => `${Math.floor(n / 3600).toString().padStart(2, '0')}:${Math.floor(n % 3600 / 60).toString().padStart(2, '0')}:${(n % 60).toString().padStart(2, '0')}`;
-const title: Record<Exclude<ExtraPanel, null>, string> = { menu: 'Chức năng MUSS2.TOP', bank: 'Ngân hàng ngọc', ranking: 'Bảng xếp hạng', party: 'Tổ đội', benefits: 'Phúc lợi', weekly: 'Tích tiêu tuần', online: 'Quà trực tuyến', gacha: 'Gacha', refine: 'Tinh luyện Hài Hòa', swap: 'Đổi vật phẩm', account: 'Tài khoản', donate: 'Nạp tiền', loa: 'Loa thông báo', mix: 'Hanzo', events: 'Sự kiện', npc: 'Dịch vụ NPC', grade: 'Chế tác trang bị', guild: 'Cống hiến và cấp Guild', alchemy: 'Chuyển thuộc tính', buff: 'Buff VIP' };
+const title: Record<Exclude<ExtraPanel, null>, string> = { menu: 'Chức năng MUSS2.TOP', advanced: 'Chỉ số nâng cao', expansion: 'Mở rộng hành trang', bank: 'Ngân hàng ngọc', ranking: 'Bảng xếp hạng', party: 'Tổ đội', benefits: 'Phúc lợi', weekly: 'Tích tiêu tuần', online: 'Quà trực tuyến', gacha: 'Gacha', refine: 'Tinh luyện Hài Hòa', swap: 'Đổi vật phẩm', account: 'Tài khoản', donate: 'Nạp tiền', loa: 'Loa thông báo', mix: 'Hanzo', events: 'Sự kiện', npc: 'Dịch vụ NPC', grade: 'Chế tác trang bị', guild: 'Cống hiến và cấp Guild', alchemy: 'Chuyển thuộc tính', buff: 'Buff VIP' };
 export function openExtra(panel: ExtraPanel) { f.open(null); x.open(panel); }
 function itemLabel(index: number, level = 0) { return `${itemBaseName(Math.floor(index / 512), index % 512) || `Vật phẩm ${Math.floor(index / 512)}:${index % 512}`}${level ? ` +${level}` : ''}`; }
 const Confirm = observer(({ label, detail = label, disabled = false, action }: { label: string; detail?: string; disabled?: boolean; action: () => unknown }) => {
@@ -39,7 +39,7 @@ const Confirm = observer(({ label, detail = label, disabled = false, action }: {
 const ItemRow = observer(({ item }: { item: Item }) => <span className="extra-item"><span className="extra-icon"><ItemIcon item={item} /></span>{itemLabel(item.group * 512 + item.num, item.lvl)}</span>);
 const GiftItems = observer(({ items }: { items: RewardItem[] }) => <div className="extra-gifts">{items.map((r, i) => r.index < 0 ? <span key={i}>Phần thưởng theo máy chủ</span> : <ItemRow key={i} item={{ group: Math.floor(r.index / 512), num: r.index % 512, lvl: r.level, luck: !!r.luck, hasSkill: !!r.skill, optionLevel: r.option, excellentFlags: r.excellent, isExcellent: !!r.excellent, isAncient: !!r.set }} />)}</div>);
 
-const InterfaceSize = observer(()=>{
+export const InterfaceSize = observer(()=>{
   const step=GameOptions.uiScale;
   return <div className="interface-size" role="group" aria-label="Tỉ lệ giao diện">
     <span>Giao diện</span>
@@ -49,6 +49,39 @@ const InterfaceSize = observer(()=>{
     <button onClick={()=>setGameOption('uiScale',3)}>Mặc định</button>
   </div>;
 });
+const Expansion = observer(() => {
+  const offer = x.bagOffer;
+  if (!offer) return <p>Đang chờ thông tin hành trang từ máy chủ.</p>;
+  const cost = format(offer.price) + ' WCoin';
+  return <>
+    <h3>{Hero.name} · {offer.count}/4 ngăn đã mở</h3>
+    {offer.count === 4 ? <p>Đã mở đủ bốn ngăn. Bấm I rồi K để xem.</p> :
+      !offer.price ? <p>Máy chủ chưa báo giá mở ngăn tiếp theo.</p> : <>
+        <p>Ngăn {offer.count + 1} thêm 32 ô. Giá {cost}.</p>
+        <Confirm key={offer.count + '-' + offer.price} label="Mở thêm ngăn"
+          detail={'Mở ngăn ' + (offer.count + 1) + ' cho ' + Hero.name + ' với ' + cost + '?'}
+          disabled={x.busy} action={() => x.buyBag(offer)} />
+      </>}
+    {x.busy && !x.pending && <p>Hãy hoàn tất thao tác đang thực hiện và đóng kho, cửa hàng hoặc giao dịch.</p>}
+  </>;
+});
+
+const statLabels = ['Phản sát thương', 'Sát thương chí mạng', 'Sát thương hoàn hảo', 'Sát thương gấp đôi',
+  'Sát thương gấp ba', 'Giảm sát thương', 'Hồi phục HP', 'Bỏ qua phòng thủ'];
+const Advanced = observer(() => {
+  const stats = nativeCharacter.advanced;
+  if (!stats) return <p>Đang chờ chỉ số nhân vật từ máy chủ.</p>;
+  return <>
+    <h3>{Hero.name} · {stats.level ? 'VIP ' + stats.level : 'Thường'}</h3>
+    {stats.expires && <p>Hạn VIP {stats.expires}</p>}
+    <table><tbody>{statLabels.map((name, i) => <tr key={name}>
+      <td>{name}</td><td style={{ textAlign: 'right', color: stats.values[i] ? '#89ec85' : '#aaa' }}>
+        {stats.values[i] ? stats.values[i] + '.00%' : '---'}
+      </td>
+    </tr>)}</tbody></table>
+  </>;
+});
+
 const Menu = observer(() => <><InterfaceSize/><div className="extra-menu"><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('pc')}>Shop Danh Vọng</button><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('cash')}>CashShop</button>{(Object.keys(title) as Exclude<ExtraPanel, null>[]).filter(p => p !== 'menu' && p !== 'npc').map(p => <button key={p} onClick={() => { if (p === 'mix') mix.open(2); openExtra(p); }}>{title[p]}</button>)}<button disabled={!x.online} onClick={() => x.buffNpc()}>Buff NPC miễn phí</button><button disabled={!x.online || x.autoHP === null} onClick={() => x.toggleAutoHP()}>Tự dùng HP: {x.autoHP === null ? 'Chờ đồng bộ' : x.autoHP ? 'Bật' : 'Tắt'}</button></div></>);
 const Bank = observer(() => {
   const [type, setType] = useState(0), [count, setCount] = useState(1), [choice, setChoice] = useState('');
@@ -148,9 +181,9 @@ const ItemService = observer(({ kind }: { kind: 'swap' | 'refine' }) => {
     {kind === 'refine' ? <><p>Máy chủ xác định loại Hài Hòa: {matches ? x.refineType ?? 'Chưa xác nhận' : 'Chưa xác nhận'}. Mỗi thao tác áp dụng phí/ngọc theo cấu hình máy chủ.</p>{['Thêm dòng Hài Hòa', 'Xóa dòng Hài Hòa', 'Tinh luyện bằng đá cấp thấp', 'Tinh luyện bằng đá cấp cao'].map((n, i) => <p key={n}><Confirm label={n} detail={`${n} cho ${selected ? itemLabel(selected.type, selected.level) : 'vật phẩm đã chọn'} ở ô ${selected?.slot ?? '?'}?`} disabled={x.busy || !matches || !x.selectionValid || x.refineType === null} action={() => x.refine(i, selected)} /></p>)}</> : x.swap && x.selectionValid && matches ? <><p>Yêu cầu VIP: {x.swap.vip} | {format(x.swap.wc)} WCoinC | {format(x.swap.wp)} WCoinP | {format(x.swap.zen)} Zen</p><label>Nhận vật phẩm<select value={output} onChange={e => setOutput(+e.target.value)}>{x.swap.rows.map((r, i) => <option key={r.index} value={i}>{itemLabel(ItemSerializer.DeserializeItem(new Uint8Array(r.item)).group * 512 + ItemSerializer.DeserializeItem(new Uint8Array(r.item)).num)}</option>)}</select></label><Confirm label="Đổi vật phẩm" detail={`Tiêu vật phẩm gốc ở ô ${selected?.slot} và phí để đổi kết quả đã chọn (${output + 1})?`} disabled={x.busy || !x.swap.rows[output]} action={() => { const row = x.swap?.rows[output]; if (row) x.swapItem(row.index, selected); }} /></> : <p>Chờ máy chủ xác nhận công thức cho đúng ô vật phẩm.</p>}
   </>;
 });
-const Account = observer(() => {
+const Account = observer(({ start = 0 }: { start?: number }) => {
   const [old, setOld] = useState(''), [next, setNext] = useState(''), [personal, setPersonal] = useState(''), [name, setName] = useState(''), [code, setCode] = useState(''), [lock, setLock] = useState(''), [cls, setClass] = useState(0);
-  const [tab,choose]=useState(0);
+  const [tab,choose]=useState(start);
   return <><PcTabList names={['Mật khẩu','Đổi tên','Giới thiệu','Khóa đồ','Đổi nghề']} value={tab} onSelect={choose}/>
     <p>Khóa vật phẩm: {x.itemLocked === null ? 'Chưa đồng bộ' : x.itemLocked ? 'Đang khóa' : 'Đang mở'}</p>
     {tab===0 && <div key={0}>
@@ -194,12 +227,28 @@ const Hanzo = observer(() => {
   </>;
 });
 const Events = observer(() => {
-  const [tab,choose]=useState(0);
+  const tab=x.eventPage;
+  const choose=(page:number)=>x.openEvents(page);
+  const focus=x.eventFocus;
+  const rows=x.eventRows?.filter(r=>focus===null || r.index===focus);
+  const label=(index:number)=>webCatalog.eventNames[index] || ['Blood Castle','Devil Square','Chaos Castle'][index] || 'Sự kiện '+index;
   const tabs=x.panel==='events';
   return <>
     {tabs && <PcTabList names={['Đăng ký','Thời gian','Xếp hạng']} value={tab} onSelect={choose}/>}
     {(!tabs || tab===0) && <><p>Điều kiện đăng ký, thời gian và phần thưởng do GameServer hiện tại quyết định.</p><Confirm label={`Đăng ký ${webCatalog.eventNames[4] || 'Thần Ma Chiến'}`} disabled={!x.online} action={() => x.joinEvent(1)} /><Confirm label={`Đăng ký ${webCatalog.eventNames[3] || 'BsV'}`} disabled={!x.online} action={() => x.joinEvent(2)} /><button onClick={() => { x.open(null); f.open('calendar'); }}>Lịch sự kiện cả ngày</button></>}
-    {(!tabs || tab===1) && <>  <button disabled={!x.online} onClick={() => x.queryEvents()}>Làm mới giờ sự kiện / boss</button>{x.eventRows ? <table><thead><tr><th>Sự kiện / Boss</th><th>Thời gian</th><th /></tr></thead><tbody>{x.eventRows.map(r => <tr key={r.index}><td>{webCatalog.eventNames[r.index] || `Sự kiện ${r.index}`}</td><td>{r.time < 0 ? 'Đã đóng' : r.time === 0 ? 'Đang diễn ra' : duration(r.time)}</td><td><Confirm label="Đến nơi" disabled={!x.online || r.time < 0 || r.time > 300} detail={`Di chuyển đến ${webCatalog.eventNames[r.index] || r.index} theo điều kiện của máy chủ?`} action={() => x.warpEvent(r.index)} /></td></tr>)}</tbody></table> : <p>Đang chờ giờ sự kiện từ GameServer.</p>}</>}
+    {(!tabs || tab===1) && <div className="quick-times" key={focus ?? 'all'}>
+      {focus!==null && <><h3>{label(focus)}</h3><button onClick={()=>choose(1)}>Tất cả sự kiện</button></>}
+      <button disabled={!x.online} onClick={() => x.queryEvents()}>Làm mới giờ sự kiện / boss</button>
+      {rows?.map(r => <article key={r.index} data-event-id={r.index}>
+        {focus===null && <strong>{label(r.index)}</strong>}
+        <span>{r.time < 0 ? 'Đã đóng' : r.time === 0 ? 'Đang diễn ra' : duration(r.time)}</span>
+        <Confirm label="Đến nơi" disabled={!x.online || r.time < 0 || r.time > 300}
+          detail={'Di chuyển đến '+label(r.index)+' theo điều kiện của máy chủ?'} action={() => x.warpEvent(r.index)} />
+      </article>)}
+      {!rows?.length && <p role="status">{!x.online ? 'Vào Sub PK để xem giờ mở và di chuyển đến sự kiện.' :
+        rows ? 'Máy chủ chưa công bố giờ mở.' : 'Đang chờ giờ sự kiện từ máy chủ.'}</p>}
+      <button onClick={() => { x.open(null); f.open('calendar'); }}>Lịch sự kiện cả ngày</button>
+    </div>}
     {(!tabs || tab===2) && <>{!x.warRanks.size && <p>Chưa có dữ liệu xếp hạng sự kiện.</p>}  {[...x.warRanks.values()].map(board => <article key={board.kind}><h3>{webCatalog.eventNames[board.kind === 'tm' ? 4 : 3] || board.kind}</h3>{board.kind === 'tm' && <p>Thiên Thần: {board.blue} | Ác Quỷ: {board.red}</p>}<table><thead><tr><th>Hạng</th><th>Nhân vật</th><th>Hạ gục</th><th>Đội</th></tr></thead><tbody>{board.rows.map((r, i) => <tr key={r.name}><td>{i + 1}</td><td>{r.name}</td><td>{r.kills}</td><td>{r.team === 1 ? 'Thiên Thần' : r.team === 2 ? 'Ác Quỷ' : ''}</td></tr>)}</tbody></table></article>)}</>}
   </>;
 });
@@ -257,7 +306,7 @@ export const ExtraWindow = observer(() => {
     {party && <div className="party-stone" aria-hidden="true"><i /><i /><b /><b /></div>}
     <header className="panel-drag">{party ? 'TỔ ĐỘI   ' + Social.partyMembers.length + '/10' : title[x.panel]}</header><div data-no-drag="true"><button className="panel-close" aria-label="Đóng chức năng" onClick={() => x.open(null)}>×</button>{pc && !rank && <button className="pc-menu" aria-label="Danh sách chức năng" onClick={()=>openExtra('menu')}>Chức năng</button>}<div key={x.panel} className="native-content">
       {rank && <button onClick={() => openExtra('menu')}>Danh sách chức năng</button>}
-      {x.panel === 'menu' ? <Menu /> : x.panel === 'bank' ? <Bank /> : x.panel === 'ranking' ? <Ranking /> : x.panel === 'party' ? <Party /> : x.panel === 'online' ? <Online /> : x.panel === 'weekly' ? <Rewards weekly /> : x.panel === 'benefits' ? <Rewards /> : x.panel === 'gacha' ? <Gacha /> : x.panel === 'swap' ? <ItemService kind="swap" /> : x.panel === 'refine' ? <ItemService kind="refine" /> : x.panel === 'account' ? <Account /> : x.panel === 'donate' ? <Donate /> : x.panel === 'loa' ? <Loa /> : x.panel === 'mix' ? <Hanzo /> : x.panel === 'events' ? <Events /> : x.panel === 'npc' ? <NpcMenu /> : x.panel === 'grade' ? <Grade /> : x.panel === 'guild' ? <GuildUpgrade /> : x.panel === 'alchemy' ? <Alchemy /> : x.panel === 'buff' ? <><p>Buff VIP tại NPC: điều kiện, thời hạn và phí do máy chủ hiện tại quyết định. Kiểm tra cấu hình sự kiện trước khi mua.</p><Confirm label="Mua Buff VIP" detail="Mua Buff VIP theo phí và điều kiện máy chủ?" disabled={x.busy} action={() => x.buyBuff()} /></> : null}
+      {x.panel === 'menu' ? <Menu /> : x.panel === 'advanced' ? <Advanced /> : x.panel === 'expansion' ? <Expansion /> : x.panel === 'bank' ? <Bank /> : x.panel === 'ranking' ? <Ranking /> : x.panel === 'party' ? <Party /> : x.panel === 'online' ? <Online /> : x.panel === 'weekly' ? <Rewards weekly /> : x.panel === 'benefits' ? <Rewards /> : x.panel === 'gacha' ? <Gacha /> : x.panel === 'swap' ? <ItemService kind="swap" /> : x.panel === 'refine' ? <ItemService kind="refine" /> : x.panel === 'account' ? <Account start={x.openLockTab ? 3 : 0} /> : x.panel === 'donate' ? <Donate /> : x.panel === 'loa' ? <Loa /> : x.panel === 'mix' ? <Hanzo /> : x.panel === 'events' ? <Events /> : x.panel === 'npc' ? <NpcMenu /> : x.panel === 'grade' ? <Grade /> : x.panel === 'guild' ? <GuildUpgrade /> : x.panel === 'alchemy' ? <Alchemy /> : x.panel === 'buff' ? <><p>Buff VIP tại NPC: điều kiện, thời hạn và phí do máy chủ hiện tại quyết định. Kiểm tra cấu hình sự kiện trước khi mua.</p><Confirm label="Mua Buff VIP" detail="Mua Buff VIP theo phí và điều kiện máy chủ?" disabled={x.busy} action={() => x.buyBuff()} /></> : null}
       {party && <button onClick={() => openExtra('menu')}>Danh sách chức năng</button>}
       {x.message && <p className="pc-feedback" role="status">{x.message}</p>}
     </div></div>
@@ -268,6 +317,6 @@ export const MenuEntry = observer(() => <button className="extra-menu-entry" onC
 export const ExtraHud = observer(() => {
   useEventBus('keyPressed', key => { if (key === 'F4' && x.online) openExtra(x.panel === 'donate' ? null : 'donate'); });
   return <><NativeShopWindow/>{x.recallActive && <button className="extra-recall-entry" onClick={() => openExtra('party')}>Lời mời triệu hồi từ {x.recall?.inviter}</button>}
-    <div className="extra-war-hud">{x.warBoards.filter(b => b.map === Ecs.world?.mapIndex && b.state > 0 && Hero.currentHP > 0).map(b => <article key={b.kind}><strong>{webCatalog.eventNames[b.kind === 'tm' ? 4 : 3] || b.kind}</strong><p>{['Đã đóng', 'Chuẩn bị', 'Chờ bắt đầu', 'Đang thi đấu', 'Kết thúc'][b.state]} | {duration(b.time)}</p>{b.kind === 'tm' && x.warRanks.get('tm') && <p>Thiên Thần: {x.warRanks.get('tm')?.blue} | Ác Quỷ: {x.warRanks.get('tm')?.red}</p>}<button onClick={() => openExtra('events')}>Xếp hạng trận</button></article>)}</div>
+    <div className="extra-war-hud">{x.warBoards.filter(b => b.map === Ecs.world?.mapIndex && b.state > 0 && Hero.currentHP > 0).map(b => <article key={b.kind}><strong>{webCatalog.eventNames[b.kind === 'tm' ? 4 : 3] || b.kind}</strong><p>{['Đã đóng', 'Chuẩn bị', 'Chờ bắt đầu', 'Đang thi đấu', 'Kết thúc'][b.state]} | {duration(b.time)}</p>{b.kind === 'tm' && x.warRanks.get('tm') && <p>Thiên Thần: {x.warRanks.get('tm')?.blue} | Ác Quỷ: {x.warRanks.get('tm')?.red}</p>}<button onClick={() => { f.open(null); x.openEvents(2); }}>Xếp hạng trận</button></article>)}</div>
     {x.panel && <ExtraWindow />}</>;
 });

@@ -1,6 +1,7 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { useLayoutEffect,useRef } from 'react';
+import { SiegeHud } from './siege';
 import { SpellPreview } from './spell_preview';
 import { PcTrim } from './pc_windows';
 import { useEffect, useState, type CSSProperties } from 'react';
@@ -11,14 +12,18 @@ import { Hero } from '@/modules/hero';
 import { NetStats } from '@/controllers/net';
 import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { nativeBoards, nativeCharacter, nativeFeatures as f, nativeExtras } from '../features/net';
-import { ExtraHud, MenuEntry } from './extras';
+import { ExtraHud, MenuEntry, openExtra } from './extras';
 import { JEWELS, VIP_PLANS } from '../features/state';
-import { TouchWalk } from './touch_walk';
+import { useIsMobile } from '@/controllers/interface/mobile';
+import { CombatPad } from './combat_pad';
 import { BossBoards, Stone } from './stone';
 import { pcPane, boardScale, calendarRows, choiceTile, resetY } from './layout';
 import './style.less';
 import './stone.less';
 import './pc_windows.less';
+import { QuickControls } from './quick_controls';
+import './quick_controls.less';
+import './combat_pad.less';
 
 const format = (n: number) => n.toLocaleString('vi-VN');
 const bonus = (rank: number) => rank ? rank + Math.floor((rank - 1) / 5) : 0;
@@ -39,6 +44,7 @@ const Fps = observer(function Fps() {
 });
 
 const Portrait = observer(() => {
+  const touch = useIsMobile();
   const cls = Math.min(4, Math.floor(Hero.charClass / 4));
   return <div className={'muss2-portrait' + (f.compact ? ' compact' : '')} onPointerDown={e => e.stopPropagation()}>
     <Atlas x={f.compact ? 688 : 0} y={0} sw={f.compact ? 272 : 680} sh={288} width={f.compact ? 136 : 340} height={144} />
@@ -46,6 +52,8 @@ const Portrait = observer(() => {
     {!f.compact && <><span className="hero-name">{Hero.name} {f.star?.rank ? `| ${stars(f.star.rank)}` : ''}</span>
       <span className="hero-level">Level: {Hero.level}</span><span className="hero-reset">Reset: {nativeCharacter.resets}</span>
       <Fps /><span className="hero-ping">MS: {NetStats.roundTripMs === null ? '--' : Math.round(NetStats.roundTripMs)}</span></>}
+    {touch && <button className="portrait-benefits" title="Phúc lợi" aria-label="Mở Phúc lợi từ chân dung"
+      onClick={() => openExtra(nativeExtras.panel === 'benefits' ? null : 'benefits')} />}
     <button className="vip-star-entry" aria-label="VIP và Nâng Sao" onClick={() => { nativeExtras.open(null); f.open(f.panel === 'star' ? null : 'star'); }}>VIP | ★</button>
     <button className="hud-fold" aria-label={f.compact ? 'Mở rộng HUD' : 'Thu gọn HUD'} onClick={() => runInAction(() => f.compact = !f.compact)} />
   </div>;
@@ -169,6 +177,7 @@ const Panel = observer(() => {
 });
 
 export const NativeHud = observer(() => {
+  const touch = useIsMobile();
   const ref=useRef<HTMLDivElement>(null);
   const factor=MuWindows.hudScale;
   useLayoutEffect(()=>{
@@ -177,8 +186,11 @@ export const NativeHud = observer(() => {
     hud?.style.setProperty('--v56-dock',String(Math.min(factor,1.25)));
     return ()=>{hud?.style.removeProperty('--v56-scale');hud?.style.removeProperty('--v56-dock');};
   },[factor]);
-  return <div ref={ref} className="muss2-native-ui" style={{'--v56-scale':factor} as CSSProperties}>
-  <TouchWalk /><SpellPreview /><Portrait /><nav className="native-shortcuts" onPointerDown={e => e.stopPropagation()}><MenuEntry /><button className="reset-emblem" aria-label="Reset" aria-pressed={f.panel==='reset'} onClick={() => { nativeExtras.open(null); f.open('reset'); }}>Reset</button><button onClick={() => { nativeExtras.open(null); f.open('calendar'); }}>Lịch sự kiện</button></nav><ExtraHud />
+  return <div ref={ref} className="muss2-native-ui" data-layout={touch ? 'mobile' : 'pc'} style={{'--v56-scale':factor} as CSSProperties}>
+  {touch && <CombatPad />}
+    <SpellPreview /><SiegeHud /><Portrait />
+    {touch && <><QuickControls /><nav className="native-shortcuts" onPointerDown={e => e.stopPropagation()}><MenuEntry /><button onClick={() => { nativeExtras.open(null); f.open('calendar'); }}>Lịch sự kiện</button></nav></>}
+    <ExtraHud />
   <BossBoards />{f.panel && <Panel />}
 </div>;
 });

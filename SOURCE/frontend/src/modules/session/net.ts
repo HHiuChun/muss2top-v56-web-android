@@ -17,7 +17,8 @@ import { Hero } from '@/modules/hero';
 import { Servers } from '@/modules/servers';
 import { Session } from './state';
 import { AppState, UIState } from '@/controllers/interface/uiState';
-import { gameServerTarget } from '../servers/serverConfig';
+import { gameVersion } from '@/version';
+import { connectServerAddress, gameServerTarget } from '../servers/serverConfig';
 import { serverSetting } from '../servers/serverManifest';
 import { DirectLogin, directChannel } from '../servers/directLogin';
 import { ServerConfig } from '../servers/serverConfig';
@@ -25,18 +26,21 @@ import { quests } from '../quests';
 import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 
-let serverListRequested = false;
+let serverListRequested: WebSocket | undefined;
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
-  EventBus.on('Hello', () => {
-    // A direct login picks from a fresh list on every connect.
-    if (serverListRequested && !DirectLogin.on) return;
-    serverListRequested = true;
+  EventBus.on('Hello', bytes => {
+    const source = packetSocket(bytes);
+    if (source && source !== Session.csSocket) return;
+    if (serverListRequested && serverListRequested === Session.csSocket && !DirectLogin.on) return;
+    serverListRequested = Session.csSocket;
     Servers.updateServerListRequest();
   });
 
   EventBus.on('GameServerEntered', bytes => {
+    const source = packetSocket(bytes);
+    if (source && source !== Session.gsSocket) return;
     const p = new GameServerEnteredPacket(bytes);
 
     // The game server answered, so the address we dialled is the right one: no
@@ -52,7 +56,7 @@ export function installNet(): void {
     // A map-server switch re-authenticates on the new server instead of
     // showing the login form (CSMServer::SendChangeMapServer); the server
     // answers with the character state and the world carries on.
-    if (Session.sendServerChangeAuthentication(Hero.name)) return;
+    if (Session.sendServerChangeAuthentication(Hero.name) || Session.transferringMap) return;
 
     // A resume sends the login itself instead of showing the form.
     if (SessionResume.onGameServerEntered()) return;
@@ -65,6 +69,8 @@ export function installNet(): void {
   });
 
   EventBus.on('ServerListResponse', bytes => {
+    const source = packetSocket(bytes);
+    if (source && source !== Session.csSocket) return;
     const p = new ServerListResponsePacket(bytes);
     const servers = p.getServers(p.ServerCount);
     runInAction(() => {
@@ -85,8 +91,10 @@ export function installNet(): void {
   // are always followed by a close, so only the close is acted on (app/App.tsx
   // already logs the error line).
   EventBus.on('wsClosed', ({ socket }) => {
-    Merchant.closeNpcShop();
-    quests.closeAll();
+    if (socket === Session.gsSocket) {
+      Merchant.closeNpcShop();
+      quests.closeAll();
+    }
     Session.onSocketLost(socket);
   });
 
@@ -96,6 +104,8 @@ export function installNet(): void {
   // microtasks resolve). Nothing below needs to await - the socket calls are
   // fire-and-forget - so none does.
   EventBus.on('ConnectionInfo', bytes => {
+    const source = packetSocket(bytes);
+    if (source && source !== Session.csSocket) return;
     const p = new ConnectionInfoPacket(bytes);
     // The server names the game server it wants us on - a separate box on any
     // real deployment. `gameServerTarget` weighs that against the connect-server
@@ -160,6 +170,8 @@ export function installNet(): void {
 
   // E7 04 (our OpenMU plugin): a new login token, kept in place of the one the world had.
   EventBus.on('LoginTokenAnswer', bytes => {
+    const source = packetSocket(bytes);
+    if (source && source !== Session.gsSocket) return;
     const p = new LoginTokenAnswerPacket(bytes);
     if (p.Status === LoginTokenAnswerLoginTokenStatusEnum.Ok) Session.keepLoginToken(new Uint8Array(p.Token.buffer));
   });
@@ -172,6 +184,8 @@ export function installNet(): void {
    * way `sessionExit` decides where we land.
    */
   EventBus.on('LogoutResponse', packet => {
+    const source = packetSocket(packet);
+    if (source && source !== Session.gsSocket) return;
     if (packet.byteLength < LogoutResponsePacket.Length!) return;
 
     SessionExit.onResponse(new LogoutResponsePacket(packet).Type);
@@ -184,11 +198,20 @@ export function installNet(): void {
    * (one game server per connection), so only split-deployment servers send it.
    */
   EventBus.on('ChangeMapServerInfo', packet => {
+    const source = packetSocket(packet);
+    if ((source && source !== Session.gsSocket) || Session.transferringMap) return;
     if (packet.byteLength < ChangeMapServerInfoPacket.MinimumSize) return;
     const p = new ChangeMapServerInfoPacket(packet);
     if (!p.Port) return;
-    console.log(`map server move: ${p.IpAddress}:${p.Port}`);
-    Session.switchToMapServer(p.IpAddress, p.Port, {
+    const policy = gameVersion.protocol.mapTransfer;
+    if (policy && (!source || packet.byteLength !== 40)) return;
+    if (policy && !policy.accepts(p.ServerCode, p.Port)) {
+      Session.failMapTransfer(policy.unavailable);
+      return;
+    }
+    Merchant.closeNpcShop();
+    quests.closeAll();
+    Session.switchToMapServer(policy ? connectServerAddress().host : p.IpAddress, p.Port, {
       authCode1: p.AuthCode1,
       authCode2: p.AuthCode2,
       authCode3: p.AuthCode3,

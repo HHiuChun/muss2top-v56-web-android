@@ -313,12 +313,14 @@ const NameTag = ({
   return (
     <div
       className="name-tag"
+      data-other-player={entity !== Ecs.world?.playerEntity && entity.npcType === undefined ? true : undefined}
       ref={TAG_SYNC ? stableRef : el => register(entity, el)}
     >
       {state.lines.map((line, i) => (
         <div
           key={i}
-          className={`line${line.bold ? ' bold' : ''}${
+          data-name={line.isName}
+            className={`line${line.bold ? ' bold' : ''}${
             state.blink && line.isName ? ' blink' : ''
           }`}
           style={{

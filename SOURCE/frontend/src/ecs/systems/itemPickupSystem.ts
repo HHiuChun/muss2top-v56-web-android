@@ -27,18 +27,25 @@ const AUTO_GET_RANGE = 3;
  * target. True when one did.
  */
 export function autoGetItem(world: World): boolean {
+  const drop = nearbyDrop(world);
+  if (!drop) return false;
+  world.pickupTarget = drop;
+  return true;
+}
+
+/** Same ordered and visible candidates for the hand button and Space. */
+export function nearbyDrop(world: World): Entity | null {
   const hero = world.playerEntity?.transform?.pos;
-  if (!hero) return false;
+  if (!hero) return null;
   for (const e of world.netObjsQuery.entities) {
     if (!e.droppedItem || e.objOutOfScope || e.visibility?.state !== 'visible') continue;
     if (e.worldIndex !== undefined && e.worldIndex !== world.mapIndex) continue;
     const p = e.transform.pos;
     if (Math.hypot(p.x - hero.x, p.y - hero.y, p.z - hero.z) < AUTO_GET_RANGE) {
-      world.pickupTarget = e;
-      return true;
+      return e;
     }
   }
-  return false;
+  return null;
 }
 
 export const ItemPickupSystem: ISystemFactory = world => {

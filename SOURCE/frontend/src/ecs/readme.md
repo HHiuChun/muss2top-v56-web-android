@@ -264,3 +264,8 @@ paint a permanent hole in the snow.
 A version HUD may provide world.touchWalk while a finger holds its control. The player controller projects it through the regular camera-relative walk, including collision, death, slide and stop handling.
 
 A world backdrop may supply a fixed loginView. It applies only to login. The character lineup still uses its own camera and restores the framing on exit.
+
+
+## Web 0.12
+
+setPlayerTargeting scopes an explicit player-targeting toggle to a world. Only canAttackPlayer uses it and retains its existing eligibility and hostility checks.

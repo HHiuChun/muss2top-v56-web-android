@@ -32,10 +32,10 @@ export function findFreeSlot(
   occupied: readonly Footprint[],
   rows: number,
   width: number,
-  height: number
+  height: number,
+  first = InventoryConstants.LastEquippableItemSlotIndex + 1
 ): number {
   const columns = InventoryConstants.RowSize;
-  const first = InventoryConstants.LastEquippableItemSlotIndex + 1;
   const used = new Uint8Array(columns * rows);
 
   for (const item of occupied) {

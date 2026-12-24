@@ -24,6 +24,7 @@ type WindowChromeOptions = {
   width: number;
   height: number;
   designScale?: number;
+  bottomBarUnits?: number;
   /** What Escape does while this is the top window. */
   onClose?: WindowCloser;
 };
@@ -51,7 +52,7 @@ export function useWindowStackEntry(
 
 export function useWindowChrome(
   id: string,
-  { width, height, designScale, onClose }: WindowChromeOptions
+  { width, height, designScale, bottomBarUnits, onClose }: WindowChromeOptions
 ): WindowChrome {
   const placement = MuWindows.placement(id);
   const dragging = useRef<{
@@ -68,12 +69,12 @@ export function useWindowChrome(
   const ref = useCallback(
     (el: HTMLElement | null) => {
       if (el) {
-        MuWindows.register(id, { width, height, designScale }, () => closerRef.current?.());
+        MuWindows.register(id, { width, height, designScale, bottomBarUnits }, () => closerRef.current?.());
       } else {
         MuWindows.unregister(id);
       }
     },
-    [id, width, height, designScale]
+    [id, width, height, designScale, bottomBarUnits]
   );
 
   const onPointerDown = (event: PointerEvent) => {

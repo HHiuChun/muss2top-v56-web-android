@@ -1,0 +1,106 @@
+// Keep the V56 art, chrome and scale. The quick list takes over the three timer links.
+.hud:has(.muss2-portrait) .event-timers { display:none; }
+.muss2-native-ui {
+  .muss2-portrait .portrait-benefits {
+    position:absolute; top:14px; left:13px; width:90px; height:90px; border:0; padding:0;
+    background:transparent;
+    &:hover, &:focus-visible { box-shadow:inset 0 0 10px #f7c2626b; }
+  }
+  .quick-list, .quick-tools, .quick-grid {
+    position:fixed; pointer-events:auto; user-select:none;
+    transform:scale(var(--v56-dock,1)); color:#f4e6c9;
+    font:600 12px/16px 'V56 UI',sans-serif; text-shadow:1px 1px 2px black;
+    button {
+      min-width:0; padding:0; box-sizing:border-box; text-shadow:inherit;
+      border:1px solid transparent; background:none; color:inherit;
+      touch-action:manipulation; overflow-wrap:anywhere;
+      &:hover, &:focus-visible { color:#fff1bb; background-color:#93682860; border-color:#c19654; }
+      &:active { box-shadow:inset 0 2px 6px black; }
+    }
+    svg { display:block; margin:auto; pointer-events:none; filter:drop-shadow(0 1px 1px black); }
+  }
+  .quick-list, .quick-grid {
+    background:linear-gradient(#191714e6,#090908c9); border:1px solid #877559;
+    box-shadow:0 0 0 1px #191612, inset 0 0 0 2px #100f0e,0 3px 8px #0006;
+    border-radius:4px; padding:3px;
+  }
+  .quick-list {
+    left:10px; top:calc(22px + 144px * var(--v56-dock,1)); width:202px;
+    transform-origin:top left; box-sizing:border-box;
+    .quick-tabs, .quick-links { display:grid; gap:2px; grid-template-columns:1fr 1fr 30px; }
+    .quick-tabs button, .quick-links button {
+      min-height:28px; background:#111 url('/muss2/party_skin.png') 83.843% 0 / 948.148% 1765.517% no-repeat;
+      &:hover, &:focus-visible { background-position-y:6.004%; }
+      &:active { background-position-y:12.008%; }
+      &[aria-pressed=true] { color:#ffda76; box-shadow:inset 0 -2px #ac803b; }
+      svg { width:16px; }
+    }
+    .quick-links { grid-template-columns:repeat(3,1fr); font-size:11px; margin-top:1px; }
+    .quick-row {
+      display:flex; width:100%; justify-content:space-between; align-items:center;
+      min-height:28px; gap:5px; padding:4px 6px; text-align:left;
+      border-bottom:1px solid #cfb3733d;
+      span { min-width:0; }
+      small { flex:none; font:inherit; font-size:11px; font-variant-numeric:tabular-nums; color:#ffda80; }
+      &[data-active=true] small { color:#90f883; }
+    }
+    p { margin:6px; font-weight:400; }
+    .quick-nearby { max-height:132px; overflow:auto; scrollbar-width:thin; scrollbar-color:#937854 #161512; overscroll-behavior:contain; }
+  }
+  .quick-tools, .quick-grid {
+    display:grid; gap:5px;
+    button {
+      position:relative; display:grid; place-content:center; align-items:center;
+      border:1px solid #ad9a72; color:#f0d293;
+      box-shadow:0 0 0 1px #100e0b, inset 0 0 0 2px #494237,inset 0 0 0 3px #16120f,0 2px 4px #0007;
+      background:radial-gradient(ellipse at top,#4b4033,#1a1714 62%,#14120f);
+      &:hover, &:focus-visible, &[aria-expanded=true] {
+        background:radial-gradient(ellipse at top,#91632d,#352111 72%); color:#fff2b2;
+        border-color:#ffda82;
+      }
+      &:active { background:#171410; }
+      i { position:absolute; top:1px; right:2px; width:7px; height:7px; background:#f44; border:1px solid #ffc676; border-radius:50%; }
+    }
+  }
+  .quick-tools {
+    top:12px; right:calc(20px + 180px * var(--v56-scale,1)); transform-origin:top right;
+    grid-template-columns:repeat(4,38px);
+    &[data-map=false] { right:12px; }
+    &[data-folded=true] { grid-template-columns:repeat(2,38px); }
+    button { border-radius:50%; height:38px; }
+    [data-tool=gift], [data-tool=shop] { color:#ffc679; }
+    [data-tool=mail], [data-tool=move] { color:#bde1ee; }
+  }
+  .quick-grid {
+    bottom:calc(72px * var(--v56-scale,1)); left:50%; z-index:35;
+    transform:translateX(-50%) scale(var(--v56-dock,1)); transform-origin:center bottom;
+    grid-template-columns:repeat(6,78px); padding:6px; background-color:#0f0e0d;
+    button { gap:4px; min-height:58px; border-radius:4px; padding:6px 3px; }
+    span { font-size:12px; color:#ffedcd; }
+  }
+  &:has(.spell-preview) .quick-tools { top:58px; }
+  &:has(.cs-battle) .quick-tools { right:calc(214px + 170px * var(--v56-dock,1)); }
+  &:has(.extra-war-hud article) .quick-list { display:none; }
+  .quick-times {
+    overflow-wrap:anywhere;
+    article { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; border-top:1px solid #685935; }
+    strong { width:100%; color:#ffd077; padding-top:3px; }
+    .extra-confirm { min-width:0; max-width:100%; margin:3px 0; }
+    [role=status] { white-space:normal; min-width:0; }
+  }
+}
+@media (max-width:850px) {
+  .muss2-native-ui .quick-grid { grid-template-columns:repeat(4,78px); bottom:calc(104px * var(--v56-scale,1)); }
+}
+.mu-mobile .muss2-native-ui {
+  .quick-tools { right:8px; top:calc(14px + 85px * var(--v56-dock,1)); }
+  .quick-list { top:calc(12px + 115px * var(--v56-dock,1)); left:5px; }
+}
+
+// The long Vietnamese level heading needs a wider gap before the price.
+.hud:has(.muss2-portrait) {
+  .move-window > .move-label:nth-child(4), .move-row > .move-label:last-child { margin-left:16px; }
+  &:has(.move-window) {
+    .muss2-portrait, .quick-list { visibility:hidden; }
+  }
+}
