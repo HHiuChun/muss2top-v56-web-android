@@ -1,3 +1,4 @@
+import { pcLoginRider } from './login';
 import { effects } from '@/controllers/fx';
 import { TEX } from '@/controllers/fx/recipes';
 import { LightSource } from '@/controllers/lighting/lightSource';
@@ -38,6 +39,16 @@ class CastleRing extends MapTileObject {
 // planes to their bind pose and leaves two bright horizontal lines in the sky.
 class SunShaft extends MapTileObject {
   static Batchable = false;
+
+  async init(world: World, entity: Entity) {
+    await super.init(world, entity);
+    // sunlights_R fades to black at one end. Repeating the opposite edge
+    // during linear filtering would project bright seams across the sky.
+    for (const mesh of this.getMeshes(true)) {
+      const texture: Texture | undefined = mesh.metadata?.diffuseTexture;
+      if (texture) texture.wrapU = texture.wrapV = Texture.CLAMP_ADDRESSMODE;
+    }
+  }
 }
 
 // ZzzObject.cpp:3276, ZzzEffect.cpp:2748,12555, ZzzEffectParticle.cpp:1168,5304.
@@ -104,12 +115,13 @@ export function createCastle(world:World) {
   // ZzzScene.cpp:1118-1130. Scenery only. The world owns its lifetime.
   const lord=spawnPlayer(world,{cls:CharacterClassNumber.DarkLord});
   world.addComponent(lord,'worldIndex',world.mapIndex);
-  lord.transform.pos.set(106.03,5.8,141.12);
+  const rider = pcLoginRider();
+  lord.transform.pos.set(...rider.position);
   lord.transform.posOffset=Vector3.ZeroReadOnly;
-  lord.transform.scale=1.6;
+  lord.transform.scale = rider.scale;
+  lord.transform.mountScale = rider.mountScale;
   lord.transform.rot.y=188*Math.PI/180;
-  lord.charAppearance.pet={group:13,num:4,lvl:0};
-  lord.charAppearance.rightHand={group:13,num:5,lvl:0};
+  Object.assign(lord.charAppearance, rider.appearance, { changed: true });
   lord.objectNameInWorld='';
 
   // ZzzScene.cpp:1242-1249, two contiguous sky halves over the top 325/480.

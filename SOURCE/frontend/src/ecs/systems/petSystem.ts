@@ -274,8 +274,9 @@ export const PetSystem: ISystemFactory = world => {
   });
 
   function spawn(owner: Entity, item: Item, spec: PetSpec) {
-    const pos = owner.transform!.pos;
-    const offset = owner.transform!.posOffset;
+    const transform = owner.transform!;
+    const pos = transform.pos;
+    const offset = transform.posOffset;
     const map = owner.worldIndex ?? world.mapIndex;
 
     // CreateMountSub seeds the angel a couple of tiles away and above its
@@ -298,7 +299,7 @@ export const PetSystem: ISystemFactory = world => {
             (spec.spawnOffset ?? 0) * MU_UNIT * (owner.transform!.scale ?? 1)
         ),
         rot: new Vector3(0, owner.transform!.rot.y, 0),
-        scale: spec.scale,
+        scale: spec.kind === 'mount' ? transform.mountScale ?? spec.scale : spec.scale,
         // The owner half-tile render offset, not a fixed one: the character
         // select line-up stands its characters on exact coordinates with no
         // offset, and a mount keeping its own put the rider off the saddle.

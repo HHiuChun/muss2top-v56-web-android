@@ -577,7 +577,13 @@ function prepareMeshes(
       // and get overdrawn by the body without this.
       const alphaTested = !bright && m.transparencyMode === 2;
 
-      const clonedMaterial = getMaterial(
+      const gain = bright ? gameVersion?.data?.classicArt?.additiveGain?.(textureName) ?? 1 : 1;
+      // Only the scroll variant multiplies bright art by the per-mesh color.
+      // Regular additive materials share a constant white diffuse color.
+      if (gain !== 1) mesh.metadata.diffuseColor = { r: gain, g: gain, b: gain, a: 1 };
+      const clonedMaterial = gain !== 1
+        ? getScrollMaterial(scene, false, 2, BlendState.ALPHA_ONEOE, true, false)
+        : getMaterial(
         scene,
         bright || alphaTested ? false : m.backFaceCulling,
         bright

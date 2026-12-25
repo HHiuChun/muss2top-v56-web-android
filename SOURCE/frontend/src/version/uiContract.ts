@@ -36,6 +36,11 @@ export type PregameBackdrop =
         readonly eye: readonly [number, number, number];
         readonly forward: readonly [number, number, number];
         readonly fov: number;
+        /** Adjust framing on resize without moving the eye or touching gameplay. */
+        readonly frameForAspect?: (aspect: number) => {
+          readonly forward: readonly [number, number, number];
+          readonly fov: number;
+        };
       };
       readonly characters: ENUM_WORLD;
     }

@@ -1,9 +1,9 @@
-﻿MUSS2.TOP V56 | WEB PC 0.22.0 | muss2v220002
+﻿Muss2.top Web PC V56 0.23.0 (muss2v230001)
 
-Bản 0.22 dùng tên Muss2.top, biểu tượng bạc của Main V56 và sửa lỗi tự điền mật khẩu trên web PC. Đọc DANG_KY_WEB_PC.txt trước khi dùng tài khoản thử. Xem DOC_CAP_NHAT.txt nếu đang nâng cấp từ 0.21. KIEM_TRA/0_22 chứa kết quả mới nhất. Thư mục 0_21 và các số liệu khác là mốc lịch sử.
+Đọc DOC_CAP_NHAT.txt và xem ảnh trong KIEM_TRA/0_23. Bản này giữ đăng ký, biểu tượng và sửa tự điền của 0.22. Các thư mục kiểm tra cũ là tài liệu lịch sử.
 
 CHẠY TRÊN WINDOWS X64
-1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb022. Không ghi đè bản cũ.
+1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb023. Không ghi đè bản cũ.
 2. Mở CHAY_WEB.cmd. Giữ cửa sổ này mở. Mặc định dùng cổng 57080.
 3. Trên chính máy chạy, mở Chrome hoặc Edge có WebGL 2 tại
    http://127.0.0.1:57080/choi.html?mobile=0

@@ -12,6 +12,7 @@ import {
   type Scene,
   type TransformNode,
 } from '../render/babylon/exports';
+import { gameVersion } from '../../version';
 import { getDataTexture } from '../assets/modelLoader';
 import { HeldSprites, type HeldLook, type HeldPoint } from '../fx/effectParticles';
 import { blobShadowsActive, getShadowMaterial } from '../render/objectShadow';
@@ -37,7 +38,11 @@ function drawMode(flags: number): DrawMode {
 /** One material per (scene, texture, mode, colour): every wearer of a cloth shares it. */
 const materials = new WeakMap<Scene, Map<string, StandardMaterial>>();
 /** The `PCT_MASK_LIGHT` materials, their colour `sin(WorldTime * 0.001) * 0.1 + 0.4` (:810-816). */
-const pulsing: StandardMaterial[] = [];
+const pulsing: { material: StandardMaterial; gain: number }[] = [];
+
+function additiveGain(texture: string): number {
+  return gameVersion?.data?.classicArt?.additiveGain?.(texture) ?? 1;
+}
 
 /** `Lum` of `Render`'s light, this frame. */
 let pulse = 0.4;
@@ -45,7 +50,10 @@ let pulse = 0.4;
 /** Every `PCT_MASK_LIGHT` face's colour, and its lights', at `ms` (the clock's WorldTime). */
 export function pulseClothLights(ms: number): void {
   pulse = Math.sin(ms * 0.001) * 0.1 + 0.4;
-  for (let i = 0; i < pulsing.length; i++) pulsing[i].emissiveColor.set(pulse, pulse, pulse);
+  for (const { material, gain } of pulsing) {
+    const intensity = pulse * gain;
+    material.emissiveColor.set(intensity, intensity, intensity);
+  }
 }
 
 /**
@@ -74,7 +82,8 @@ function clothMaterial(scene: Scene, texture: string, mode: DrawMode, light: Rgb
   material.diffuseColor = Color3.Black();
   material.specularColor = Color3.Black();
   material.ambientColor = Color3.Black();
-  material.emissiveColor = new Color3(light[0], light[1], light[2]);
+  const gain = mode === 'add' || mode === 'pulse' ? additiveGain(texture) : 1;
+  material.emissiveColor = new Color3(light[0] * gain, light[1] * gain, light[2] * gain);
   const tex = getDataTexture(scene, texture);
   material.diffuseTexture = tex;
   if (mode === 'blit') {
@@ -95,7 +104,7 @@ function clothMaterial(scene: Scene, texture: string, mode: DrawMode, light: Rgb
     material.backFaceCulling = false;
     material.fogEnabled = false;
   }
-  if (mode === 'pulse') pulsing.push(material);
+  if (mode === 'pulse') pulsing.push({ material, gain });
   else material.freeze();
   byKey.set(key, material);
   return material;
@@ -120,8 +129,8 @@ const max = new Vector3();
 
 /**
  * `CPhysicsCloth::Render` (PhysicsManager.cpp:757-886): the grid as two faces in the wearer's
- * `CloakLight`. One mesh when both faces have the same texture (its index buffer holds both, as the
- * original draws them one after the other), two otherwise. The positions are the cloth's at its last
+ * `CloakLight`. One mesh when both faces have the same texture, two otherwise.
+ * Unculled materials already render both sides of each triangle. The positions are the cloth's at its last
  * tick, in world tiles, written in place; `setWorld` carries them along until the next one.
  */
 export class ClothMesh {
@@ -159,7 +168,8 @@ export class ClothMesh {
     for (const front of same ? [true] : [true, false]) {
       const indices: number[] = [];
       faceIndices(hor, ver, front, indices);
-      if (same) faceIndices(hor, ver, false, indices);
+      // Reversing an unculled face would accumulate its alpha/light twice.
+      if (same && this.mode === 'blit') faceIndices(hor, ver, false, indices);
       const data = new VertexData();
       data.positions = this.positions;
       data.uvs = uvs;
@@ -182,7 +192,8 @@ export class ClothMesh {
         points.push({ node: { getAbsolutePosition: () => spot }, texture: 'flare01', blend: 'add' });
       }
       this.sprites = new HeldSprites(scene, points);
-      this.look = (k, out) => lightSprite(k, hor, ver, pulse, out);
+      const gain = additiveGain(spec.front);
+      this.look = (k, out) => lightSprite(k, hor, ver, pulse * gain, out);
     }
   }
 

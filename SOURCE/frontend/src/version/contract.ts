@@ -91,6 +91,8 @@ export interface VersionData {
   readonly classicArt?: {
     readonly shadow?: { readonly lift:number; readonly opacity:(world:number)=>number };
     readonly chromeGains?: readonly [number,number,number];
+    /** Display gain for overlapping additive mesh and cloth textures. */
+    readonly additiveGain?: (texture: string) => number;
     readonly maxSamples:number;
     readonly maxAnisotropy:number;
     readonly linearModel:(name:string,alpha:boolean)=>boolean;

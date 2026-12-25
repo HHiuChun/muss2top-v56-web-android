@@ -399,8 +399,9 @@ export const LoginSceneSystem: ISystemFactory = world => {
       if (fixed) {
         cameraIsOurs = true;
         eye.set(fixed.eye[0],fixed.eye[1],fixed.eye[2]);
-        lookAt.set(fixed.forward[0],fixed.forward[1],fixed.forward[2]).addInPlace(eye);
-        camera.fov = fixed.fov * Math.PI / 180;
+        const frame = fixed.frameForAspect?.(world.scene.getEngine().getAspectRatio(camera)) ?? fixed;
+        lookAt.set(...frame.forward).addInPlace(eye);
+        camera.fov = frame.fov * Math.PI / 180;
         camera.setTarget(lookAt);
         camera.setPosition(eye);
         return;

@@ -138,6 +138,8 @@ export type Entity = Partial<{
     /** Target orientation; `rot.y` is the yaw the character *wants* to face. */
     rot: IVector3Like;
     scale: number;
+    /** Optional scene override for the mount, separate from flying companions. */
+    mountScale?: number;
     posOffset?: IVector3Like;
     /** Smoothed yaw actually rendered for characters (TurnAngle2 ×0.1/tick). */
     visualRotY?: number;

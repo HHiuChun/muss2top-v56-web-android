@@ -110,8 +110,16 @@ function tick(frames = 1) {
 }
 
 describe('the cloth faces (CPhysicsCloth::RenderFace, PhysicsManager.cpp:832-886)', () => {
-  it('draws both faces from one buffer when they share a texture, the back turned the other way', () => {
-    const mesh = new ClothMesh(scene, { ...CAPE, grid: [3, 2] }, [1, 1, 1], new TransformNode('o', scene));
+  it.each([PCT_MASK_ALPHA, PCT_MASK_BLEND, PCT_MASK_LIGHT])('draws each unculled triangle once for flags %i', flags => {
+    const mesh = new ClothMesh(scene, { ...CAPE, flags, grid: [3, 2] }, [1, 1, 1], new TransformNode('o', scene));
+    expect(mesh.faces).toHaveLength(1);
+    expect(mesh.faces[0].material?.backFaceCulling).toBe(false);
+    expect(mesh.faces[0].getTotalIndices()).toBe(12);
+    mesh.dispose();
+  });
+
+  it('draws both windings for a culled opaque cloth sharing one texture', () => {
+    const mesh = new ClothMesh(scene, { ...CAPE, flags: 0, grid: [3, 2] }, [1, 1, 1], new TransformNode('o', scene));
     expect(mesh.faces).toHaveLength(1);
     expect([...(mesh.faces[0].getIndices() ?? [])]).toEqual([0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4, 0, 3, 4, 0, 4, 1, 1, 4, 5, 1, 5, 2]);
     // u across, v down, v held under 0.99.

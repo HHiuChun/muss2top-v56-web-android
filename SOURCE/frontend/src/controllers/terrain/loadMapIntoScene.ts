@@ -396,7 +396,7 @@ async function runLoad(
     // on the warp's critical path) waits for the first TAB, and the maps
     // left behind release theirs.
     evictWorldMinimaps(map);
-    prefetchWorldMinimap(map);
+    if (map !== ENUM_WORLD.WD_55LOGINSCENE) prefetchWorldMinimap(map);
 
     // A map whose ground is never drawn keeps the mesh for its height field
     // only (`MapTerrain.hidden`: Icarus).

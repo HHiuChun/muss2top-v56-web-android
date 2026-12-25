@@ -16,6 +16,9 @@ export const nativeData:VersionData={...season6Data,
     shadow:{lift:5/100,opacity:world=>world===7?.2:1},
     // ZzzObject.cpp:11065-11088. The first chrome sheet is drawn twice at +13.
     chromeGains:[.2,.6,2],
+    // The bright helmet, twin hair sheets and 30 vertex lights overlap on a
+    // small area of the browser framebuffer. Keep detail below white clipping.
+    additiveGain: name => /(?:^|[\\/])(?:(?:hq)?hair_r|iui06)(?:\.(?:webp|ozj|jpg))?$/i.test(name) ? .2 : 1,
     maxSamples:16,maxAnisotropy:32,
     linearModel:(name,alpha)=>!alpha && !opaqueTga.has(name.toLowerCase().replace(/\.(?:webp|ozt|tga)$/,'')),
     effectSampler:file=>effectSamplers[file.toLowerCase().replaceAll('\\','/')],
@@ -24,4 +27,8 @@ export const nativeData:VersionData={...season6Data,
   classicHsl: [0, .15, .03],
   terrainTiles: { 0: FULL_TILES },
   sceneArt: { loading: '/muss2/loading.png', hall: '/muss2/hall.png', characterMap: 74 },
-  assets:'./game-assets-muss2/',worlds:[...season6Data.worlds,56,87,89,90],borrows:{assets:season6Data.assets,ownAssets:new Set(nativeAssets),casePaths:nativeAssetPaths}};
+  assets:'./game-assets-muss2/',worlds:[...season6Data.worlds,56,87,89,90],borrows:{
+    assets:season6Data.assets,ownAssets:new Set(nativeAssets),casePaths:nativeAssetPaths,
+    // The login castle has two grass cards. No third card in either resource tree.
+    lacks:new Set(['world56/tilegrass03.ozt']),
+  }};
