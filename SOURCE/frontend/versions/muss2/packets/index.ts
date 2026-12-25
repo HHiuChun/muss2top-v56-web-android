@@ -237,7 +237,14 @@ class DesktopF332 extends ShortPacket {
 class DesktopF333 extends ShortPacket {
   static readonly Name='Muss2Desktop'; static readonly Code=0xf3; static readonly SubCode=0x33; static readonly Length=20;
 }
-const desktopPackets=isMobileDevice()?[]:[DesktopF332,DesktopF333,DesktopBF00,DesktopBF01,DesktopBF02,DesktopBF03,DesktopBF04,DesktopBF06,DesktopBF07,DesktopBF08,DesktopBF09,DesktopF702,DesktopF704,DesktopF706,DesktopF807,DesktopFFF6,DesktopFB60];
+// GCRegisterAccountSend, Protocol.cpp:2907. This is distinct from the login result.
+export class Muss2RegistrationPacket extends ShortPacket {
+  static readonly Name = 'Muss2Registration';
+  static readonly Code = 0xf1;
+  static readonly SubCode = 0x12;
+  static readonly Length = 5;
+}
+const desktopPackets=isMobileDevice()?[]:[Muss2RegistrationPacket,DesktopF332,DesktopF333,DesktopBF00,DesktopBF01,DesktopBF02,DesktopBF03,DesktopBF04,DesktopBF06,DesktopBF07,DesktopBF08,DesktopBF09,DesktopF702,DesktopF704,DesktopF706,DesktopF807,DesktopFFF6,DesktopFB60];
 export const ServerToClientPackets = [...desktopPackets,...base.filter(p=>
   !desktopPackets.some(d=>d.Code===Number(p.Code)&&'SubCode' in p&&d.SubCode===Number(p.SubCode)) && p.Name!=='StoreItemList' && !nativeCodes.has(p.Code) &&
   !(p.Code===185 && 'SubCode' in p && [3,5].includes(Number(p.SubCode))) &&

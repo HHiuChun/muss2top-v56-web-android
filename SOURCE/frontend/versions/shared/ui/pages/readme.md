@@ -55,3 +55,7 @@ The full-screen pages: the pre-game screens and the world page that holds every 
 LoginPage accepts optional pendingText, errorText and validateInput from version-specific login screens.
 When validation is configured, resample both inputs at submit and allow one overflow
 character so paste cannot silently submit only a prefix. Validation blocks that overflow.
+
+## Web PC 0.21
+
+LoginPage accepts an optional version-owned registrationAction and initialNotice. Without an action it keeps the existing signup API or external link.

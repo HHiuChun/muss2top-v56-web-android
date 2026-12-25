@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { Session } from '@/modules/session';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { LoginPage } from '../../shared/ui/pages/login';
+import { isMobileDevice } from '@/controllers/interface/mobile';
+import { RegisterButton, RegisterPage } from './register';
 import { loginInputError } from './login_fields';
 
 const refusal: Record<string, string> = {
@@ -25,6 +27,17 @@ export const NativeLogin = observer(function NativeLogin() {
   const [expired, setExpired] = useState(false);
   const socket = Session.gsSocket;
   const busy = Session.loginProcessing;
+  const [creating, setCreating] = useState<WebSocket | null>(null);
+  const [created, setCreated] = useState(false);
+  const closeRegistration = useCallback((id?: string) => {
+    runInAction(() => {
+      if (id) Session.username = id;
+      Session.password = '';
+      Session.loginError = undefined;
+    });
+    setCreated(!!id);
+    setCreating(null);
+  }, []);
   useEffect(() => {
     if (!busy || !socket) return;
     const timer = setTimeout(() => {
@@ -51,5 +64,18 @@ export const NativeLogin = observer(function NativeLogin() {
     </section>
   );
 
-  return <LoginPage pendingText="Đang đăng nhập…" errorText={describeError} validateInput={loginInputError} />;
+  if (creating && creating === socket && !Session.isOffline) {
+    return <RegisterPage socket={creating} close={closeRegistration}/>;
+  }
+  const registrationAction = !isMobileDevice() && !Session.isOffline && socket
+    ? <RegisterButton disabled={busy} open={() => {
+        if (Session.loginProcessing || socket !== Session.gsSocket || socket.readyState !== WebSocket.OPEN) return;
+        runInAction(() => { Session.password = ''; Session.loginError = undefined; });
+        setCreated(false);
+        setCreating(socket);
+      }}/>
+    : undefined;
+  return <LoginPage pendingText="Đang đăng nhập…" errorText={describeError} validateInput={loginInputError}
+    registrationAction={registrationAction}
+    initialNotice={created ? 'Tạo tài khoản thành công. Hãy nhập mật khẩu.' : undefined} />;
 });

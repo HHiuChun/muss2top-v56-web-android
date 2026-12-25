@@ -1,9 +1,12 @@
-﻿MUSS2.TOP V56 | WEB PC 0.20.0 | muss2v200002
+﻿MUSS2.TOP V56 | WEB PC 0.21.0 | muss2v210001
+
+Đọc DANG_KY_WEB_PC.txt trước khi tạo tài khoản. Chỉ dùng dữ liệu thử riêng vì mã JoinServer được cung cấp có ghi mật khẩu vào nhật ký. Bản này chưa sửa hoặc cài máy chủ.
+Bản 0.21 thêm Đăng ký cho web PC trực tuyến. KIEM_TRA/0_21 chứa bằng chứng mới. Dữ liệu kiểm tra cũ trong các thư mục cùng cấp thuộc 0.20.
 
 Bản thử cho đội phát triển. Cần nghiệm thu tài khoản, giao dịch và đối chiếu hình ảnh PC trước khi phát hành cho cộng đồng.
 
 CHẠY TRÊN WINDOWS X64
-1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb020. Không ghi đè bản cũ.
+1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb021. Không ghi đè bản cũ.
 2. Mở CHAY_WEB.cmd. Giữ cửa sổ này mở. Mặc định dùng cổng 57080.
 3. Trên chính máy chạy, mở Chrome hoặc Edge có WebGL 2 tại
    http://127.0.0.1:57080/choi.html?mobile=0

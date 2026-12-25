@@ -1,0 +1,62 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+.login-page {
+  .pc-register-button {
+    position: absolute;
+    pointer-events: auto;
+    top: 140px;
+    width: 54px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    color: #ffe191;
+    font: 11px Arial, sans-serif;
+    cursor: pointer;
+    &.open { left: 79px; top: 178px; }
+    &.create { left: 40px; }
+    &.cancel { left: 120px; }
+    &:enabled:hover { background-position-y: -30px; }
+    &:enabled:active { background-position-y: -60px; }
+    &:disabled { opacity: .55; cursor: default; }
+    &:focus-visible { outline: 1px solid #ffd47a; }
+  }
+  .pc-registration {
+    .mu-font();
+    position: absolute;
+    pointer-events: auto;
+    width: 213px;
+    height: 188px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    h2 {
+      position: absolute;
+      top: 10px;
+      width: 100%;
+      margin: 0;
+      font-size: 11px;
+      text-align: center;
+    }
+    .login-input { padding: 0 6px; }
+    .login-label { cursor: text; }
+    .pc-register-message {
+      position: absolute;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 4px 3px;
+      top: 100%;
+      text-align: center;
+      color: #ffe5a4;
+      font-size: 11px;
+      line-height: 14px;
+      background: rgba(0, 0, 0, .72);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      [role=alert] { color: #ffb49c; }
+      button { display: block; margin: 4px auto; color: white; cursor: pointer; border: 1px solid #aa986f; background: #1c1b19; }
+    }
+  }
+}

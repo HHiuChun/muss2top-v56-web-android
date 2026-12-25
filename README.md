@@ -1,10 +1,21 @@
-# MUSS2.TOP V56 · Web PC 0.20.0
+# MUSS2.TOP V56 · Web PC 0.21.0
 
-[**Tải bộ chạy và mã nguồn cho dev**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.20.0/MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.20.0/MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip.sha256) · [Ghi chú phát hành](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.20.0)
+Bản thử **muss2v210001** thêm nút **Đăng ký** ở màn hình đăng nhập Web PC. [Ghi chú phát hành 0.21.0](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.21.0)
 
-Bản thử **muss2v200002** có sẵn bản biên dịch, tài nguyên, gateway Windows x64, mã nguồn và bộ kiểm tra. Chọn tệp ZIP có tên **MUSS2TOP_WEB_PC_V56_0_20_CHO_DEV.zip** trong Releases. Các tệp Source code tự động của GitHub chỉ chứa mã nguồn.
+| Trường hợp | Tệp cần tải | Hướng dẫn |
+| --- | --- | --- |
+| Đang chạy 0.20, mã muss2v200002 | [Cập nhật lên 0.21 · 10,6 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CAP_NHAT_TU_0_20_PUBLIC.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CAP_NHAT_TU_0_20_PUBLIC.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| Cài mới hoặc cần đủ tài nguyên | [Bộ đầy đủ Windows x64 · 867 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-## Chạy thử
+Gói cập nhật chỉ thay **dist/assets**, **dist/index.html** và **dist/build.json** trong bộ chạy. Giữ các tài nguyên khác ở **dist**. Dev có thể cập nhật thêm 11 tệp mã nguồn trong **SOURCE/frontend**. Hai tệp Source code tự động của GitHub thiếu bộ chạy và tài nguyên game.
+
+## Đăng ký và thử chung với PC
+
+Chọn **Web PC → Vào máy chủ → Sub PK → Đăng ký**. Chỉ dùng tài khoản thử với mật khẩu và mã bí mật riêng. Đội vận hành cần rà soát nhật ký máy chủ trước khi mở cho cộng đồng. Bản công khai chỉ cập nhật web. Bản sửa nhật ký máy chủ được bàn giao riêng.
+
+Đã mở được form trên Sub PK thật. Các phản hồi đăng ký và hiển thị một người chơi khác đã thử bằng mô phỏng. Cần kiểm tra việc lưu tài khoản, đăng nhập chéo và gặp người chơi PC theo [hướng dẫn nghiệm thu](DANG_KY_WEB_PC.txt).
+
+## Chạy thử bộ đầy đủ
 
 1. Giải nén vào thư mục trống, đường dẫn ngắn. Mở **CHAY_WEB.cmd** và giữ cửa sổ này mở.
 2. Mở [Web PC trên máy chạy](http://127.0.0.1:57080/choi.html?mobile=0) bằng Chrome hoặc Edge. Chọn **Thử Lorencia** hoặc **Vào máy chủ → Sub PK**.
@@ -18,7 +29,7 @@ Bản thử **muss2v200002** có sẵn bản biên dịch, tài nguyên, gateway
 - **Giao dịch** hiện Zen và thời gian chờ 6 giây. **Công Thành Mini** có bốn cổng vào và bản đồ trạng thái khi máy chủ mở sự kiện.
 - **Trang bị** có cảnh báo độ bền, hai nửa nhẫn và bộ đếm tên. Cảnh báo tự dời khi vướng bản đồ góc.
 
-Đã kiểm tra tới màn hình đăng nhập Sub PK. Giao dịch giữa tài khoản thật, phần thưởng, Công Thành trên VPS và đối chiếu toàn bộ hình ảnh PC vẫn cần [nghiệm thu](DOI_CHIEU_CHUC_NANG.txt). Bản này chưa xác nhận tương đương 100% PC.
+Giao dịch giữa tài khoản thật, phần thưởng, Công Thành trên VPS và đối chiếu toàn bộ hình ảnh PC vẫn cần [nghiệm thu](DOI_CHIEU_CHUC_NANG.txt). Bản này chưa xác nhận tương đương 100% PC.
 
 ## Mã nguồn và vận hành
 

@@ -1,4 +1,6 @@
-﻿NGHIỆM THU WEB PC 0.20.0
+﻿NGHIỆM THU WEB PC 0.21.0
+
+Thực hiện mục 3 trong DANG_KY_WEB_PC.txt trước khi thử các chức năng nhân vật bên dưới.
 
 Ghi mã build, trình duyệt, thời gian, sub, thao tác, kết quả trên PC V56 và web. Dùng tài khoản thử riêng, không dùng tài khoản quản trị. Che thông tin định danh và không thu mật khẩu trong log.
 

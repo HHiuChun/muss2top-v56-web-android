@@ -77,3 +77,7 @@ A new offline session starts in a clearing with three static targets, a sample c
 and six spells. Cast visuals follow accepted casts. No account, monster damage,
 inventory rewards or database transactions are simulated. Ordinary offline play
 still starts in town.
+
+## Web PC 0.21
+
+PC signup keeps the shared login screen and replaces its optional registration action. The three native fields and 213x188 frame follow RegisterWin.cpp. Sign-up is online only, on HTTPS or a secure local context. A success fills the ID only. Do not log or persist signup fields.

@@ -68,3 +68,7 @@ adventure.ts validates the packed F6 quest family, aligned A3 and A4, and disamb
 ## Web 0.13
 
 siege.ts reads packed and padded x86 packets for siege, guilds, forts, artillery and Lucky Coin. It retains exact 64-bit treasury values, correlates pending operations and waits for a fresh server response. HP tiers follow the supplied Sub PK CastleSiege.xml.
+
+## Web PC 0.21
+
+Registration follows SendRequestCreate (wsclientinline.h:247). Pad the three fields independently. Bind one request to the current game socket. A timeout requires channel selection, with no automatic replay or login.

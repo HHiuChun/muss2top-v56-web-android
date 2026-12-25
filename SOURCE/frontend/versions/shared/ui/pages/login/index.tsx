@@ -1,5 +1,5 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
@@ -58,24 +58,27 @@ const SERVER_LINE = { x: 111, y: 80 };
 const onCancelClicked = () => Session.cancelLogin();
 
 type LoginMessages = {
+  /** Optional replacement for either external signup path, supplied by the active version. */
+  registrationAction?: ReactNode;
+  initialNotice?: string;
   pendingText?: string;
   errorText?: (message: string) => string;
   validateInput?: (username: string, password: string) => string | undefined;
 };
 
-export const LoginPage = observer(({ pendingText, errorText, validateInput }: LoginMessages) => {
+export const LoginPage = observer(({ pendingText, errorText, validateInput, registrationAction, initialNotice }: LoginMessages) => {
   const idInput = useRef<HTMLInputElement>(null);
   const passInput = useRef<HTMLInputElement>(null);
   const [registering, setRegistering] = useState(false);
   /** "Account created" - shown where the login error would be, in green. */
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(initialNotice ?? '');
 
   // The world being logged into, not the build: a client plays any world, and
   // each one has its own signup service.
-  const signupApi = registerApiUrl();
+  const signupApi = registrationAction ? '' : registerApiUrl();
   // Only for a build that named a page but no endpoint. Then this window
   // cannot create the account itself and links out, as it always did.
-  const signupPage = signupApi ? '' : registerUrl();
+  const signupPage = registrationAction || signupApi ? '' : registerUrl();
 
   const openRegister = () => {
     setNotice('');
@@ -128,6 +131,7 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput }: Lo
       if (MsgBox.msgWin || MuWindows.isOpen('options')) return;
       // A focused link keeps its own Enter.
       if (e.target instanceof HTMLAnchorElement) return;
+      if (e.key === 'Enter' && e.target instanceof HTMLButtonElement && e.target.type === 'button') return;
 
       // Also stops the form's implicit submit, which would log in twice.
       e.preventDefault();
@@ -283,6 +287,7 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput }: Lo
             {t('login.rememberMe')}
           </span>
 
+          {registrationAction}
           <MuButton
             file="message_ok_b_all.OZT"
             width={BUTTON_WIDTH}
@@ -292,7 +297,7 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput }: Lo
             activeColor={TEXT_COLOR.white}
             disabled={Session.loginProcessing}
             onClick={onLoginClicked}
-            style={{ position: 'absolute', left: OK_X, top: BUTTON_Y }}
+            style={{ position: 'absolute', left: registrationAction ? 140 : OK_X, top: BUTTON_Y }}
           />
           <MuButton
             file="loding_cancel_b_all.OZT"
@@ -302,7 +307,7 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput }: Lo
             color={TEXT_COLOR.brightGray}
             activeColor={TEXT_COLOR.white}
             onClick={onCancelClicked}
-            style={{ position: 'absolute', left: CANCEL_X, top: BUTTON_Y }}
+            style={{ position: 'absolute', left: registrationAction ? 201 : CANCEL_X, top: BUTTON_Y }}
           />
 
           {/* Swaps this window for the register one. Nothing navigates: the

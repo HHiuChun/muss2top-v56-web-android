@@ -15,3 +15,7 @@ The short quest and match frames use the version-owned dispatch names Muss2Quest
 ## Web 0.13
 
 Native siege routing keeps the B2 1A shop tax handler. Unrelated BF and B9 replies are left in the base packet set. Ordinary 30 responses continue through NpcWindowResponse.
+
+## Web PC 0.21
+
+The PC packet list maps C1 F1 12 of length 5 to Muss2Registration, separate from F1 01 login. Only the current socket may resolve a pending creation.

@@ -1,0 +1,12 @@
+﻿MUSS2.TOP | Cập nhật web PC 0.20 lên 0.21 | Bản web công khai
+
+Gói cập nhật dùng khi đã có bộ web 0.20 với mã muss2v200002. Nếu cài mới, dùng ZIP đầy đủ 0.21 và đọc DOC_TRUOC_CHO_DEV.txt trong bộ đầy đủ. Hướng dẫn đăng ký, kiểm thử chung máy chủ, giới hạn nghiệm thu và cảnh báo về nhật ký nằm trong DANG_KY_WEB_PC.txt.
+
+Cập nhật
+1. Giải nén riêng, ở ngoài thư mục đang phục vụ. Ghi lại cấu hình và sao lưu bản 0.20 để quay về khi cần. Kiểm tra mã băm SHA256_MANIFEST.json của gói cập nhật, đây chỉ là danh sách tệp trong gói này.
+2. Chuẩn bị một bản sao bộ chạy 0.20 ở thư mục mới, giữ nguyên tệp cấu hình tên miền, client-reference, runtime, các tài nguyên khác trong dist và IIS. Trong bản sao, thay riêng thư mục dist\assets bằng toàn bộ dist\assets của gói này, sau đó thay dist\index.html và dist\build.json. Không thay toàn bộ dist. Cập nhật 11 tệp tương ứng trong SOURCE\frontend của bản sao mã nguồn. Giữ nguyên LICENSE và cửa sổ Ctrl+F8. Khi dựng lại, đặt GITHUB_SHA thành muss2v210001.
+3. Không chép mã nguồn, tài liệu, danh sách mã băm hay ZIP vào dist, IIS\site hoặc thư mục công khai khác. Tệp kê khai cũ của bộ đầy đủ 0.20 chỉ còn dùng để xác nhận bản gốc trước khi cập nhật. Dùng bộ đầy đủ 0.21 nếu cần kiểm tra toàn bộ bằng KIEM_TRA_2012R2.ps1 -Full.
+4. Chạy bản sao riêng trên cổng nội bộ trống. Thử qua IIS HTTPS có WebSocket và đúng miền trong cấu hình. Sau khi đạt nghiệm thu, chọn thời gian phù hợp để chuyển proxy. Giữ bản cũ cho các phiên đang chạy nếu có. Làm mới bộ nhớ đệm HTML và build.json trên proxy và trình duyệt. Kiểm tra build.json ghi muss2v210001 và mở /choi.html?mobile=0. Khi cần quay lui, chuyển proxy về nguyên bộ 0.20 đã sao lưu, làm mới cache và kiểm tra lại mã bản.
+5. Không cần sửa SQL hoặc cài dịch vụ tài khoản riêng. Không tự chuyển endpoint game sang một server khác.
+
+Gói công khai chỉ cập nhật web. Bản sửa nhật ký JoinServer được bàn giao riêng cho đội vận hành. Chỉ dùng tài khoản thử với mật khẩu và mã bí mật riêng. Rà soát nhật ký máy chủ trước khi mở cho cộng đồng.
