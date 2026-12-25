@@ -1,5 +1,6 @@
 import { isMobileDevice } from '@/controllers/interface/mobile';
 import { rewardWingModel } from './mini_wings';
+import { installDesktopLighting } from './pc_lighting';
 import { installPcSpells } from './pc_fx';
 import { items } from '../../shared/items/all';
 import { registerMonsters,monsterRegistry } from '@/controllers/monsters';
@@ -34,6 +35,7 @@ export function installNativeContent(){
  registerWingItems([6294,6295,6296,6299,6300],[6299,6300],Object.fromEntries(data.overrides.flatMap(r=>r.model?[[r.index,r.model]]:[])),sprites);
  registerAppearanceWingDecoder(nativeWingFromAppearance);
  installCEffects();
- installPcSpells();
+ installPcSpells(!mobile);
+ if(!mobile) installDesktopLighting();
  registerMonsters(data.monsters.map(r=>({...monsterRegistry.def(r.index),Numb:r.index,Name:r.name,model:{type:Number(r.file.replace(/^Monster/i,''))-1,scale:r.scale}})));
 }

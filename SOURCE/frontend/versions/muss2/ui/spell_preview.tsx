@@ -1,3 +1,4 @@
+import { isMobileDevice } from '@/controllers/interface/mobile';
 import { siege } from '../features/net';
 import { runInAction } from 'mobx';
 import { artillery, statueAura } from '../content/siege_fx';
@@ -14,17 +15,19 @@ import { Session } from '@/modules/session';
 import { Ecs } from '@/ecs/current';
 import { playAreaSkillVisual, playTargetedSkillVisual } from '@/controllers/skills/visuals';
 
+const extraSkills = [[17,'Energy Ball'],[11,'Power Wave']] as const;
 const pages = [
   [[10,'Hellfire'],[3,'Lightning'],[8,'Twister'],[9,'Evil Spirit'],[5,'Flame'],[14,'Inferno']],
   [[2,'Meteorite'],[4,'Fire Ball'],[7,'Ice'],[12,'Aqua Beam'],[38,'Decay'],[39,'Ice Storm']],
   [[19,'Falling Slash'],[22,'Cyclone'],[23,'Slash'],[41,'Twisting Slash'],[42,'Rageful Blow'],[43,'Death Stab']],
   [[24,'Triple Shot'],[26,'Heal'],[27,'Defense'],[28,'Damage'],[51,'Ice Arrow'],[52,'Penetration']],
   [[55,'Fire Slash'],[56,'Power Slash'],[60,'Force'],[61,'Fire Burst'],[62,'Earthshake'],[78,'Fire Scream']],
+  ...(isMobileDevice() ? [] : [extraSkills]),
   [[-312,'Quản thành'],[-313,'Lính gác'],[-332,'Delgado'],[-337,'Julia'],[-338,'David'],[-402,'Bãi Săn']],
   [[-221,'Máy bắn đá công'],[-222,'Máy bắn đá thủ'],[-283,'Tượng khi hòa bình'],[-284,'Tượng khi giao chiến']],
   [[-200,'Điểm thưởng'],[-201,'Chuyển nghề II'],[-202,'Anh hùng'],[-203,'Combo'],[-204,'Chuyển nghề III']],
 ] as const;
-const targeted = new Set([2,3,4,7,12,19,22,23,24,43,51,52,55,56,60,61,78]);
+const targeted = new Set([2,3,4,7,11,12,17,19,22,23,24,43,51,52,55,56,60,61,78]);
 
 // Offline visual inspection. No learned skills, combat state, packets or inventory changes.
 function show(id:number) {

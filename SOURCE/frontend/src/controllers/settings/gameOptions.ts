@@ -807,6 +807,7 @@ export function optionsFrom(parsed: Record<string, unknown>): GameOptions {
 function initialVisuals(): GameOptions {
   return gameVersion?.data?.classicVisuals
     ? { ...DEFAULTS, lightingQuality: 0, fidelity: FIDELITY_CLASSIC,
+        cameraFov: gameVersion.data.desktopView?.fov ?? DEFAULTS.cameraFov,
       ...(gameVersion.data.classicArt && {materialQuality:0,msaa:3,sharpness:0,itemEffects:1}) }
     : { ...DEFAULTS };
 }
@@ -845,6 +846,7 @@ export function applyInitialVisuals() {
   if (!gameVersion?.data?.classicVisuals || LocalStorage.load(OPTIONS_KEY)) return;
   const initial = initialVisuals();
   runInAction(()=>{
+    if (gameVersion.data.desktopView) GameOptions.cameraFov = initial.cameraFov;
     GameOptions.lightingQuality = initial.lightingQuality;
     GameOptions.fidelity = initial.fidelity;
     if (gameVersion.data.classicArt) {

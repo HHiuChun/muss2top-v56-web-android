@@ -1,3 +1,4 @@
+import { stormPuff } from './pc_lighting';
 import { iceStormTrail } from '../../shared/skills/dark_wizard/ice_storm';
 import { createInferno } from '../../shared/skills/dark_wizard/inferno';
 import { BODY_SMOKE } from '@/controllers/fx/recipes';
@@ -102,7 +103,34 @@ const stormSmoke:ParticleRecipe={
   size:.61,sizeJitter:.16,dir1:[-1,-.7,-1],dir2:[1,.7,1],power:1.75,
   gravity:0,endScale:2,spin:1,blend:'add',
 };
-const twister:Step=dw2AtAttackTime((_at,c)=>{
+// MODEL_STORM sub0 emits one puff per game tick, for a maximum of ten
+// simultaneous cards. Draw the tail after the storm mesh has disappeared.
+function nativeStorm(path: PointSource, scene: Parameters<Step>[1]['scene'], at: Vector3) {
+  const smoke: { start:Vector3; dx:number; dy:number; dz:number; size:number; speed:number; age:number }[] = [];
+  let elapsed = 0;
+  effects.spawn('ticked',scene,at,{
+    tick(fx) {
+      if (elapsed++ < 59) {
+        const pitch = (Math.floor(Math.random()*90)-45)*Math.PI/180;
+        const yaw = Math.floor(Math.random()*360)*Math.PI/180;
+        const pos = new Vector3();
+        path(pos);
+        smoke.push({start:pos, dx:Math.sin(yaw)*Math.cos(pitch), dy:Math.sin(pitch), dz:Math.cos(yaw)*Math.cos(pitch),
+          size:(80+Math.floor(Math.random()*32))*.01, speed:(40+Math.floor(Math.random()*8))*.01, age:0});
+      }
+      if (!smoke.length) return false;
+      for (const puff of smoke) {
+        const {travel,width,light}=stormPuff(puff.age++,puff.size,puff.speed);
+        const p=puff.start;
+        fx.sprite(TEX.smoke,[.8,.8,1],p.x+puff.dx*travel,p.y+puff.dy*travel,p.z+puff.dz*travel,width,width,0,light);
+      }
+      if (smoke[0].age>=10) smoke.shift();
+      return true;
+    },
+  });
+}
+
+const twister=(desktop:boolean):Step=>dw2AtAttackTime((_at,c)=>{
   const start=entityPos(c.caster,0,new Vector3()), dir=facing(c), born=fxNow();
   const path:PointSource=out=>{
     const d=ageTicks(fxNow()-born)*.1;
@@ -113,8 +141,11 @@ const twister:Step=dw2AtAttackTime((_at,c)=>{
   const aim:PointSource=out=>{path(out);out.y+=.8;return out;};
   const p=path(new Vector3());
   effects.spawn('model',c.scene,p,heroSkillEffect({model:MODEL.storm,blendMesh:0,scale:.9,seconds:ticks(59),
-    colour:RGBS.white,follow:path,yaw:-entityYaw(c.caster),fadeTail:10/59,uvStart:stormPhase(0),uvScroll:.1},c.caster));
-  effects.spawn('particles',c.scene,p,{recipe:stormSmoke,rate:25,seconds:ticks(59),follow:path});
+    // The double-sided funnel overlaps itself in the additive browser pass.
+    // Keep the texture visible under the lightning. Never tint the smoke or bolts.
+    colour:desktop?[.4,.4,.4]:RGBS.white,follow:path,yaw:-entityYaw(c.caster),fadeTail:10/59,uvStart:stormPhase(0),uvScroll:.1},c.caster));
+  if (desktop) nativeStorm(path,c.scene,p);
+  else effects.spawn('particles',c.scene,p,{recipe:stormSmoke,rate:25,seconds:ticks(59),follow:path});
   lighting.skillSpot(c.scene,8,'storm',lightFollow(path));
   dw2Sfx('Sound/sTornado',p);
   repeat(59,TICK,(here,ctx)=>{
@@ -162,11 +193,11 @@ const iceStorm=dw2AtAttackTime(iceStormTrail((shard,count,c,chips,fire)=>{
   delay(TICK,emit);
 }));
 
-export function installPcSpells() {
+export function installPcSpells(desktop: boolean) {
   SKILL_VISUALS[14]={...SKILL_VISUALS[14],area:inferno};
   SKILL_VISUALS[39]={...SKILL_VISUALS[39],area:iceStorm};
   SKILL_VISUALS[5] = {...SKILL_VISUALS[5],area:flame,enhanced:SKILL_VISUALS[5]?.enhanced ?? {area:SKILL_VISUALS[5]?.area}};
-  SKILL_VISUALS[8] = {...SKILL_VISUALS[8],area:twister};
+  SKILL_VISUALS[8] = {...SKILL_VISUALS[8],area:twister(desktop)};
 
   // Assign replacement rows, never change the shared skill definitions in place.
   SKILL_VISUALS[10] = {...SKILL_VISUALS[10],cast:ignite,area:land};

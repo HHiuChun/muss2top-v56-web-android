@@ -49,3 +49,9 @@ attribute files. These worlds have no shipped mini_map.ozt. Both the corner
 panel and Tab use the same drawing. Tile Y runs across the image and tile X
 runs down. The HUD applies camera rotation once. The positions in maps.ts
 are for offline previews only. The selection scene uses its own class scales.
+
+## Desktop display and skill lighting
+
+The desktop profile reads the boom, height backoff, angle and field of view from the supplied CGMCameraWorld and MoveMainCamera defaults. The main view uses 432 of 480 logical lines. The camera maps this rectangle onto the full drawing buffer, preserving the area behind the HUD. Existing saved field-of-view and rendering preferences still apply. Additional display samples stop at 2x or 3840 by 2160 pixels. The original HUD and map title are positioned independently of the 3D render scale.
+
+pc_lighting.ts follows the 25 Hz light samples in MoveEffect. Energy Ball uses its remaining lifetime. Ice uses the native negative ground contribution. Twister emits one smoke puff per tick, braking it to 40 percent of its previous speed. The funnel intensity of 0.4 is a browser compensation for overlapping additive faces. The mobile profile retains its former lighting, projection, controls and preview pages.

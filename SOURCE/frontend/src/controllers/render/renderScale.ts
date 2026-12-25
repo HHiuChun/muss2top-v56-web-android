@@ -66,6 +66,20 @@ export function applyRenderScale(engine: AbstractEngine, scale: number): void {
   applied = want;
 }
 
+// Extra display samples only. Never shrink a native buffer or change the
+// player's render-scale setting. Bound HiDPI overhead to a UHD target.
+export function displayDensity(width: number, height: number, ratio: number, limit: number): number {
+  const area = Math.max(1, width * height);
+  return Math.max(1, Math.min(ratio || 1, limit, Math.sqrt((3840 * 2160) / area)));
+}
+
+export function fitDisplay(engine: AbstractEngine, canvas: HTMLCanvasElement, limit: number): void {
+  const dpr = displayDensity(canvas.clientWidth, canvas.clientHeight, window.devicePixelRatio, limit);
+  const desired = 1 / (dpr * applied);
+  if (Math.abs(engine.getHardwareScalingLevel() - desired) > .000001) engine.setHardwareScalingLevel(desired);
+  else engine.resize();
+}
+
 /** Test seam: forget what was applied, without touching an engine. */
 export function resetRenderScale(): void {
   applied = 1;

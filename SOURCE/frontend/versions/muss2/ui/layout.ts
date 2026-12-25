@@ -54,6 +54,10 @@ export function pcPane(kind:keyof typeof pcWindows,w:number,h:number) {
 }
 
 // 960x540 is the landscape test viewport. Keep the 640x480 art square.
+export function snapCssPixel(offset: number, ratio: number): number {
+  return Math.round(offset * ratio) / ratio;
+}
+
 export function screenFactor(width:number,height:number):number {
   return Math.max(.7,Math.min(1,width/960,height/540));
 }

@@ -244,6 +244,12 @@
   .buff-bar, .map-name-banner { scale:min(1,var(--v56-scale,1)); }
   .muss2-native-ui {
     .muss2-portrait { transform:scale(var(--v56-dock,1)); transform-origin:top left; }
+    &[data-layout="pc"] .spell-preview {
+      top:auto; bottom:max(64px,calc(65px * var(--v56-scale,1))); transform-origin:bottom center;
+    }
+    &[data-layout="pc"] .muss2-portrait {
+      top:var(--hud-top,17px); left:var(--hud-left,8px);
+    }
     .native-shortcuts { transform-origin:right bottom; transform:scale(var(--v56-dock,1)); bottom:calc(68px * var(--v56-scale,1)); }
     .spell-preview { transform:translateX(-50%) scale(min(1,var(--v56-scale,1))); transform-origin:top center; }
     .extra-war-hud, .extra-recall-entry { transform:scale(var(--v56-dock,1)); transform-origin:left top; }

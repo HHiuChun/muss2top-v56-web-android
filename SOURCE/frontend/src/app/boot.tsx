@@ -31,6 +31,7 @@ import { createEngine } from '../controllers/render/babylon/utils';
 import { devQuery } from '../core/devSeams';
 import {
   applyRenderScale,
+  fitDisplay,
   renderScaleForStep,
   renderScaleSeam,
 } from '../controllers/render/renderScale';
@@ -360,7 +361,9 @@ installBackgroundTick(now => {
   engine.endFrame();
 });
 
-const onResize = () => engine.resize();
+const display = gameVersion.data.desktopView;
+if (display) engine.adaptToDeviceRatio = false;
+const onResize = () => display ? fitDisplay(engine, canvas, display.maxRatio) : engine.resize();
 
 window.addEventListener('resize', onResize);
 

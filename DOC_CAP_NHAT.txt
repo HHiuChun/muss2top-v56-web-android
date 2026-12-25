@@ -1,23 +1,27 @@
-﻿Muss2.top | Web PC 0.24.0 | muss2v240002
+﻿Muss2.top | Web PC 0.25.0 | muss2v250001
 
 1. Chọn bộ triển khai
-Gói cập nhật nhỏ chỉ áp dụng cho Web PC 0.23.0 (muss2v230001). Nếu /build.json còn là muss2v220002, muss2v210001 hoặc cũ hơn, hoặc cài mới, hãy dùng bộ đầy đủ 0.24.0. Kiểm tra SHA-256 của ZIP trước khi giải nén vào thư mục mới ngoài thư mục public. Mỗi gói có tệp SHA256_MANIFEST.json riêng.
+- Gói nâng cấp chỉ dành cho 0.24.0 (muss2v240002).
+- Từ 0.23 trở về trước, cài mới hoặc khi không xác định được bản cũ, dùng bộ đầy đủ. Đọc /build.json trên máy đang chạy trước khi chọn gói.
+- Kiểm tra SHA-256 trước khi giải nén. Giải nén vào thư mục riêng ngoài thư mục public. Không ghi đè thẳng lên hệ thống đang phục vụ.
 
-2. Triển khai và quay lui
-- Sao lưu bộ đang chạy và cấu hình riêng của VPS. Nếu nâng từ 0.23.0, hãy làm trên bản sao. Thay cả thư mục dist\assets trong bản sao bằng dist\assets của gói cập nhật. Chép đè dist\index.html và dist\build.json. Giữ nguyên các tài nguyên khác, client-reference, runtime và cấu hình.
-- Nếu dùng bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt và chuyển có chọn lọc cấu hình riêng của VPS. Giữ cấu hình riêng và khóa bí mật ngoài thư mục public. Chỉ trỏ IIS vào IIS\site đã cấu hình.
-- Mã nguồn trong SOURCE\frontend. Khi dựng lại đặt GITHUB_SHA=muss2v240002. Giữ giấy phép và ghi công Ctrl+F8.
-- Chạy thử ở cổng nội bộ, kiểm tra /build.json trả muss2v240002 trước khi chuyển proxy. Làm mới cache HTML và build.json. Nếu có lỗi, trỏ proxy về bản cũ, làm mới cache và kiểm tra lại mã bản dựng.
+2. Cài và khôi phục
+- Giữ một bản sao gồm cả cấu hình riêng của VPS. Nếu nâng từ 0.24, tạo thư mục thử từ bản sao đó. Thay toàn bộ dist\assets bằng dist\assets trong gói cập nhật. Chép đè dist\index.html và dist\build.json. Giữ các tài nguyên khác, client-reference, runtime và thiết lập riêng.
+- Với bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt. Chuyển các thiết lập riêng của máy đang chạy vào bản mới. Chỉ trỏ IIS vào IIS\site đã cấu hình. Không công khai mã nguồn, tệp ZIP, nhật ký, thông tin tài khoản hoặc cấu hình riêng qua IIS.
+- Nguồn cập nhật nằm tại SOURCE\frontend. Nếu dựng lại đặt GITHUB_SHA=muss2v250001. Giữ giấy phép và phần ghi công Ctrl+F8.
+- Thử bằng cổng nội bộ, xác minh /build.json trả muss2v250001, sau đó chuyển proxy. Làm mới cache HTML và build.json. Khi cần khôi phục, chuyển proxy về bản cũ và kiểm tra lại.
 
-3. Kiểm tra trên trình duyệt PC
-- Mở lần lượt từng đường dẫn dưới đây trên máy triển khai. Đây là cảnh ngoại tuyến để kiểm tra đồ họa. Tọa độ trên máy chủ thật vẫn do máy chủ quyết định.
+3. Đối chiếu hình ảnh
+- Dùng cửa sổ mới, trình duyệt ở mức thu phóng 100%, cùng độ phân giải với client Windows. Thử thêm tỷ lệ màn hình 125%, 150%, 200% và kéo cửa sổ qua màn hình khác. Kiểm tra khung chân dung, thanh dưới, chữ, viền ảnh, vị trí bấm và cả chế độ HUD thu gọn.
+- Với thiết lập mặc định trên desktop, camera trong game lấy góc nhìn 35 độ, góc nghiêng 48,5 độ, khoảng cách ngang 1.000 và độ cao 900 đơn vị. Vùng chính chiếm 432 trên 480 dòng của client. Giữ hệ số riêng của từng lớp nhân vật. Tùy chọn camera và độ phân giải người chơi đã lưu vẫn có hiệu lực.
+- Web PC tăng độ phân giải dựng hình theo mật độ điểm ảnh, tối đa 2 lần và giới hạn phần tăng thêm ở mức 3840 × 2160. Bộ đệm lớn có thể làm giảm FPS trên máy yếu. Ảnh tên map dùng vùng 166 × 90 nguyên bản. Tài nguyên gốc có độ phân giải thấp vẫn có giới hạn chi tiết.
+- Mở đường dẫn sau để xem thanh thử skill ngoại tuyến. Chuyển trang bằng hai nút mũi tên. Không gửi lệnh đánh hay thay đổi nhân vật trên máy chủ.
+/offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1
+- Bản này chỉnh nhịp ánh sáng của các skill dùng bốn mức sáng gốc, độ sáng Energy Ball theo thời gian bay, ánh sáng Ice, khói và độ sáng Twister. Hệ số 0,4 cho các mặt xoáy là hiệu chỉnh khi ghép ảnh trên trình duyệt. Hai trang bị hoặc góc nhìn khác nhau có thể cho kết quả khác.
+- Kiểm tra bản đồ góc, Tab và di chuyển trên các cảnh ngoại tuyến sau.
 /offline?version=MUSS2&list=off&mobile=0&map=86&class=darklord
 /offline?version=MUSS2&list=off&mobile=0&map=88&class=summoner
 /offline?version=MUSS2&list=off&mobile=0&map=89&class=ragefighter
-- Kiểm tra bản đồ góc phải, nhấn Tab để xem bản lớn, Esc để trở lại. Di chuyển, đổi kích thước cửa sổ, chuyển bản đồ rồi quay lại. Kiểm tra mũi tên ở đúng tọa độ. Map 86 bắt đầu trên đảo nhỏ tại 229,225. Khu đấu chính ở vùng khác.
-- Khi chọn nhân vật, kiểm tra kích thước theo lớp và vị trí chân nhân vật trên sân. Tỷ lệ ở màn hình chọn là 1,2 và riêng Thiết Binh là 1,35. Trong game giữ tỷ lệ riêng từng lớp. Với các lớp ngoài năm ảnh có sẵn, so sánh ảnh chân dung dự phòng đầu tiên của HUD V56 ở cả hai chế độ thu gọn và mở rộng. Đối chiếu khi mặc trang bị và cưỡi thú với client V56.
-- Mở /choi.html, chọn Web PC và Sub PK. Dev dùng tài khoản thử riêng để kiểm tra vào nhân vật, đổi map, gặp người chơi PC, đối chiếu giao diện và kỹ năng. Kiểm tra thêm giao diện cảm ứng trên điện thoại.
 
-4. Phạm vi
-Không tìm thấy mini_map.OZT riêng cho World87, World89 và World90 trong bộ V56. Web PC dựng bản đồ nhỏ từ địa hình, độ cao và thuộc tính ô của client. Hình và màu sắc có thể khác bản vẽ gốc. Bản này không thay điều khiển web di động, APK hay cấu hình máy chủ.
-Xem ảnh chụp, báo cáo tài nguyên và kết quả kiểm tra trong KIEM_TRA/0_24. Đã kiểm tra tự động dữ liệu ảnh và mô hình, dựng bảy map ngoại tuyến cùng các cảnh chọn máy chủ và chọn nhân vật ở nhiều kích thước. Chưa xác nhận mọi khung hình, trang bị, hiệu ứng và giao dịch trên VPS. Một số bản đồ thường dùng tên tiếng Anh dự phòng khi thiếu ảnh tiếng Việt hoặc thiếu lớp cỏ tùy chọn. Đã tới màn hình đăng nhập và đăng ký Sub PK, chưa gửi thông tin tài khoản thật.
+4. Phạm vi kiểm thử
+Xem ảnh và kết quả trong KIEM_TRA/0_25. Kiểm tra tự động gồm tài nguyên, camera, 32 lựa chọn skill ngoại tuyến, vị trí HUD và một số kích thước màn hình. Trên Sub PK chỉ thử đến đăng nhập và đăng ký. Dev dùng tài khoản thử riêng để nghiệm thu nhân vật, trang bị, hiệu ứng chiến đấu và giao dịch trên máy chủ thật. Chưa xác nhận mọi hình ảnh trùng từng điểm ảnh với V56. Web mobi giữ thiết lập cũ. APK và máy chủ không thay đổi.

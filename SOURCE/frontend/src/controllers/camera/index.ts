@@ -4,6 +4,7 @@
  */
 
 import { observable, runInAction } from 'mobx';
+import type { VersionData } from '../../version/contract';
 import type { ENUM_WORLD } from '../../core/types';
 import type { ArcRotateCamera, TransformNode } from '../render/babylon/exports';
 import { GameOptions } from '@/controllers/settings';
@@ -23,7 +24,7 @@ import {
   BOB_RISE_MU,
   BOB_STRIDE_MU,
   BOB_WALK_MIN,
-  CAMERA_PITCH_DEG,
+  viewGeometry,
   CLOSE_BAND_MU,
   DEFAULT_CAMERA_LEVEL,
   DEFAULT_HEADING_DEG,
@@ -34,7 +35,6 @@ import {
   FIRST_PERSON_NEAR_MU,
   FIRST_PERSON_PITCH_LIMIT_DEG,
   FIRST_PERSON_WIDEN_DEG,
-  HEIGHT_BACKOFF,
   HERO_HIDE_MU,
   MAX_CAMERA_LEVEL,
   MIN_RADIUS_MU,
@@ -78,6 +78,7 @@ let distance = DISTANCE_BY_LEVEL[DEFAULT_CAMERA_LEVEL];
 
 /** The level the current map opened on, which a reset goes back to. */
 let openingLevel = DEFAULT_CAMERA_LEVEL;
+let framing: VersionData['desktopView'];
 
 /** `cameraKeepsView`: the view is zoomed, turned or tilted off the map's opening frame. */
 export const cameraView = observable({ moved: false });
@@ -160,7 +161,7 @@ let classic: {
  * step is that frame, not an approximation of it.
  */
 function openingLevelFor(world: ENUM_WORLD): number {
-  const pinned = byWorld.get(world)?.distance;
+  const pinned = byWorld.get(world)?.distance ?? framing?.distance;
 
   if (pinned === undefined) return DEFAULT_CAMERA_LEVEL;
 
@@ -230,8 +231,23 @@ function applyLook(
  */
 export function installCameraControl(
   camera: ArcRotateCamera,
-  isActive: () => boolean
+  isActive: () => boolean,
+  frame?: VersionData['desktopView']
 ): void {
+  framing = frame;
+  if (frame) {
+    // Native OpenGL places the world in the upper part of the window. Map
+    // its NDC into the full canvas, preserving the pixels behind the bar.
+    // The same matrix is used for meshes, picking, nameplates and skill FX.
+    camera.onProjectionMatrixChangedObservable.add(() => {
+      if (!isActive() || !GameOptions.cameraControl) return;
+      const matrix = camera.getProjectionMatrix();
+      const fraction = frame.sceneHeight;
+      matrix.multiplyAtIndex(0, fraction).multiplyAtIndex(5, fraction);
+      const m = matrix.m;
+      matrix.setRowFromFloats(2, m[8], m[11] * (1 - fraction), m[10], m[11]);
+    });
+  }
   classic = {
     alpha: camera.alpha,
     beta: camera.beta,
@@ -430,18 +446,9 @@ export function updateGameCamera(
   // CalculateCameraPosition: back off distance*cos(pitch) horizontally and
   // sit distance-150 above the base height (the hero's ground, unless the
   // map pins it).
-  const horizontal = distance * Math.cos(CAMERA_PITCH_DEG * RAD);
-  let vertical = Math.max(0, distance - HEIGHT_BACKOFF);
-
-  if (layer?.groundHeight !== undefined) {
-    vertical += layer.groundHeight - camera.target.y * MU_SCALE;
-  }
-
-  // Closing in drops the camera to the target's own height while the target
-  // rises from the hero's feet to their eyes, so the shot ends up looking
-  // out of the head instead of down at it.
-  vertical *= 1 - close;
-  camera.target.y += (EYE_HEIGHT_MU * close + headBob(camera, close, dt)) / MU_SCALE;
+  const groundOffset = layer?.groundHeight === undefined ? 0 : layer.groundHeight - camera.target.y * MU_SCALE;
+  const view = viewGeometry(distance, close, framing, groundOffset);
+  camera.target.y += (view.lift + EYE_HEIGHT_MU * close + headBob(camera, close, dt)) / MU_SCALE;
 
   // The drag pitch orbits the ported frame around the target: same radius,
   // tilt added to beta, so offset 0 is the original's camera exactly. At the
@@ -456,8 +463,8 @@ export function updateGameCamera(
   const pitch = Math.max(pitchMin, Math.min(pitchMax, pitchOffsetDeg));
 
   camera.radius =
-    Math.max(MIN_RADIUS_MU, Math.hypot(horizontal, vertical)) / MU_SCALE;
-  camera.beta = Math.atan2(horizontal, vertical) + pitch * RAD;
+    Math.max(MIN_RADIUS_MU, view.radius) / MU_SCALE;
+  camera.beta = view.beta + pitch * RAD;
   camera.alpha = headingDeg * RAD;
   // The slider sets the frame the player picked and the eye widens over it,
   // so first person moves with the slider and the default still lands on

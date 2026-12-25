@@ -5,6 +5,7 @@ import {
   RENDER_SCALE_STEPS,
   RENDER_SCALE_STEP_MAX,
   applyRenderScale,
+  displayDensity,
   clampRenderScale,
   renderScale,
   renderScaleForStep,
@@ -28,6 +29,15 @@ function fakeEngine(level = 1) {
 }
 
 beforeEach(() => resetRenderScale());
+
+it('resolves native desktop pixels independently of the game resolution slider', () => {
+  expect(displayDensity(1280,720,1,2)).toBe(1);
+  expect(displayDensity(1280,720,1.5,2)).toBe(1.5);
+  expect(displayDensity(1280,720,3,2)).toBe(2);
+  expect(displayDensity(2560,1440,2,2)).toBe(1.5);
+  expect(displayDensity(5120,2880,2,2)).toBe(1);
+  expect(displayDensity(0,0,0,2)).toBe(1);
+});
 
 describe('the slider stops', () => {
   it('starts at native', () => {

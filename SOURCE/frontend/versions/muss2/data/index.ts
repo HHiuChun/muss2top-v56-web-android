@@ -2,6 +2,7 @@ import type {VersionData} from '@/version/contract';
 import { previewSpawns } from '../content/maps';
 import { FULL_TILES } from '../../shared/maps/recipes';
 import {season6Data} from '../../season6/data';
+import { isMobileDevice } from '@/controllers/interface/mobile';
 import {nativeAssets,nativeAssetPaths} from './assets';
 import samplers from './effect_samplers.json';
 
@@ -11,6 +12,11 @@ const opaqueTga = new Set(['volcano_of_stone','angelscroll01','sub_jerent_body',
   'deasuler_hear2','big_magiction_cloth','big_magiction_accessories','tuls_bug','dkfurop']);
 const effectSamplers:Readonly<Record<string,string>> = samplers;
 export const nativeData:VersionData={...season6Data,
+  // CGMCameraWorld.cpp:53-56, ZzzScene.cpp:1371-1397,1474,1532,1668,1900.
+  // ZzzOpenglUtil.cpp:608-618 applies the view tilt after positioning the camera.
+  desktopView: isMobileDevice() ? undefined : {
+    distance:1000, backoff:100, tilt:48.5, fov:35, sceneHeight:432/480, maxRatio:2, mapTitleTop:220/480,
+  },
   desktopPreviews: previewSpawns,
   classicVisuals: true,
   classicArt: {

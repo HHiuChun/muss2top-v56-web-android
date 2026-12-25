@@ -1,5 +1,15 @@
 import { it, expect } from 'vitest';
-import { bossNumber, calendarRows, choiceTile, resetY, boardScale, portraitIndex } from './layout';
+import { bossNumber, calendarRows, choiceTile, resetY, boardScale, snapCssPixel, portraitIndex } from './layout';
+
+it('snaps the original PC HUD anchors and the 640-wide frame to physical pixels', () => {
+ for (const ratio of [1,1.25,1.5,2]) {
+  for (const x of [8,17,(1365-640)/2,(961-640*.85)/2]) {
+   const actual = snapCssPixel(x,ratio);
+   expect(actual*ratio).toBeCloseTo(Math.round(x*ratio));
+   expect(Math.abs(actual-x)*ratio).toBeLessThanOrEqual(.500001);
+  }
+ }
+});
 
 it('uses the V56 first portrait fallback on PC, retaining the touch layout for every promotion', () => {
   for (const stage of [0, 1, 2, 3]) {

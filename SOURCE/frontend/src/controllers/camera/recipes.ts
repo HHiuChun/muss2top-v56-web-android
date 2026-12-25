@@ -143,6 +143,22 @@ export const FIRST_PERSON_PITCH_LIMIT_DEG = 60;
 export const HEIGHT_BACKOFF = 150;
 
 /**
+ * A fixed optical tilt is independent of the boom. Aim through the vertical
+ * axis above the feet to keep both the original eye position and its angle.
+ * Gradually meet the first-person eye only below the closest classic level.
+ */
+export function viewGeometry(distance: number, close: number,
+  frame?: { tilt: number; backoff: number }, groundOffset = 0) {
+  const tilt = (frame?.tilt ?? CAMERA_PITCH_DEG) * Math.PI / 180;
+  const horizontal = frame ? distance : distance * Math.cos(tilt);
+  const vertical = (Math.max(0, distance - (frame?.backoff ?? HEIGHT_BACKOFF)) + groundOffset) * (1 - close);
+  const axis = frame ? horizontal / Math.tan(tilt) * (1 - close) : vertical;
+  return {
+    radius: Math.hypot(horizontal, axis), beta: Math.atan2(horizontal, axis), lift: vertical - axis,
+  };
+}
+
+/**
  * Distance at which the frame starts blending out of the ported geometry
  * toward the eye. Equal to the ported band's floor, so every ported level
  * keeps its exact framing.

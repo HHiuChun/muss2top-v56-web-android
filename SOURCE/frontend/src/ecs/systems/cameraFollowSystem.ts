@@ -1,3 +1,4 @@
+import { gameVersion } from '../../version';
 import { Vector3, type ArcRotateCamera } from '../../controllers/render/babylon/exports';
 import type { ISystemFactory } from '../world';
 import { AppState, UIState } from '../../controllers/interface/uiState';
@@ -17,11 +18,19 @@ export const CameraFollowSystem: ISystemFactory = world => {
   // the module captures is the constructor's.
   installCameraControl(
     scene.defaultCamera,
-    () => AppState.uiState === UIState.World
+    () => AppState.uiState === UIState.World,
+    gameVersion.data.desktopView
   );
 
+  // Login and the game can have equal FOV and aspect ratios. Refresh the
+  // cached projection even then, including when the player was just removed.
+  let inWorld = false;
   return {
     update: dt => {
+      if (gameVersion?.data?.desktopView && inWorld !== (AppState.uiState === UIState.World)) {
+        inWorld = !inWorld;
+        scene.defaultCamera.getProjectionMatrix(true);
+      }
       const camera = scene.activeCamera as ArcRotateCamera;
 
       if (!camera) return;

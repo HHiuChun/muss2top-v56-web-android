@@ -43,6 +43,8 @@ type LightColorFn = (out: TerrainLightColor) => TerrainLightColor;
  * recipe can be as short as `{ color: [1, 0.6, 0.3], range: 3 }`.
  */
 export type LightRecipe = {
+  /** Per-source brightness at elapsed seconds, shared by terrain and point light. */
+  readonly intensityAt?: (seconds: number) => number;
   /** Peak colour, linear RGB, or a callback that writes it. The envelope scales it. */
   readonly color: readonly [number, number, number] | LightColorFn;
   /** Terrain footprint radius in tiles - MU's `AddTerrainLight` range. */
@@ -297,7 +299,7 @@ export class LightSource {
 
   #write(e: number): void {
     const { color } = this.recipe;
-    const k = e * this.#lumi;
+    const k = e * this.#lumi * (this.recipe.intensityAt?.(this.#age) ?? 1);
 
     if (typeof color === 'function') {
       const c = color(this.#color);

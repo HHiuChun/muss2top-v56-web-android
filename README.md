@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web PC 0.24.0
+# Muss2.top V56 · Client PC và Web PC 0.25.0
 
-[**Bản thử 0.24.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.24.0) · **muss2v240002**
+[**Bản thử 0.25.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.25.0) · **muss2v250001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.23.0 | [Gói cập nhật · 11.8 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CAP_NHAT_TU_0_23.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CAP_NHAT_TU_0_23.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.22 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 881 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.24.0 | [Gói cập nhật · 24.2 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CAP_NHAT_TU_0_24.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CAP_NHAT_TU_0_24.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.23 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 902 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Web PC 0.24 hiển thị bản đồ nhỏ và bản đồ Tab cho map 86, 88, 89. Mở đường dẫn trong [hướng dẫn xem thử](DOC_CAP_NHAT.txt) để kiểm tra từng map ngoại tuyến. Khi chọn nhân vật, kích thước theo lớp khớp với hệ số trong mã PC. Ảnh chân dung dự phòng theo HUD V56. Tỷ lệ trong game, điều khiển web di động và APK giữ nguyên.
+Web PC 0.25 hiệu chỉnh góc nhìn và tỷ lệ nhân vật trong game theo thông số V56. Màn hình mật độ điểm ảnh cao có bộ đệm 3D lớn hơn. Khung chân dung và thanh công cụ căn theo điểm ảnh. Ảnh tên bản đồ giữ vùng gốc 166 × 90.
 
-Bộ V56 thiếu ảnh bản đồ nhỏ riêng cho cả ba map. Web dựng chúng từ địa hình, độ cao và thuộc tính ô của client. Xem ảnh và kết quả kiểm tra trong KIEM_TRA/0_24 ở cả hai gói ZIP. Đã kiểm tra màn hình đăng nhập và đăng ký Sub PK. Chưa đăng nhập tài khoản thật hoặc đối chiếu từng khung hình.
+Đã chỉnh ánh sáng Energy Ball và Ice, hiệu ứng Twister và nhịp sáng của các skill dùng bốn mức sáng gốc. Xem [hướng dẫn thử 32 skill ngoại tuyến](DOC_CAP_NHAT.txt) và KIEM_TRA/0_25 trong ZIP. Các tùy chọn thu phóng đã lưu có thể ảnh hưởng hình ảnh. Đã thử đăng nhập và đăng ký đến bước nhập thông tin trên Sub PK, chưa sử dụng tài khoản thật.
 
 ## Đăng ký và thử chung với PC
 

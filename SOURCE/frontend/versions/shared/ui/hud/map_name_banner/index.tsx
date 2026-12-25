@@ -4,7 +4,8 @@ import { i18n } from '@/i18n';
 import { Loading } from '@/controllers/loading';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
-import { useUiStageScale } from '@/controllers/interface/components/ui_stage';
+import { gameVersion } from '@/version';
+import { useUiViewport, useUiStageScale } from '@/controllers/interface/components/ui_stage';
 
 /**
  * `CUIMapName` (UIMapName.cpp): entering a map fades in that map's name
@@ -93,7 +94,12 @@ type Shown = { map: number; at: number };
 export const MapNameBanner = () => {
   const [shown, setShown] = useState<Shown | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const scale = useUiStageScale();
+  const stage = useUiStageScale();
+  const {width, height} = useUiViewport();
+  const title = gameVersion.data.desktopView?.mapTitleTop;
+  // RenderBitmap(...,false,false) uses the original 166x90 crop at native scale.
+  const scale = title === undefined ? stage : 1;
+  const left = title === undefined ? undefined : Math.round((width-IMG_WIDTH)/2);
 
   useEventBus('warpCompleted', ({ map }) => {
     // `ShowMapName` restarts the fade on every entry, same map included.
@@ -153,8 +159,9 @@ export const MapNameBanner = () => {
       style={{
         width: IMG_WIDTH * scale,
         height: IMG_HEIGHT * scale,
-        marginLeft: (-IMG_WIDTH * scale) / 2,
-        top: IMG_TOP * scale,
+        left,
+        marginLeft: left === undefined ? (-IMG_WIDTH * scale) / 2 : 0,
+        top: title === undefined ? IMG_TOP * scale : Math.round(height*title),
         // The original draws the 166x90 top-left corner of a 256x128 texture;
         // this Data folder ships the images already cropped to 166x90. Sizing
         // by the decoded picture keeps both layouts right.

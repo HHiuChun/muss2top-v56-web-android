@@ -3,7 +3,7 @@ import type { ArcRotateCamera } from '../render/babylon/exports';
 import { ENUM_WORLD } from '../../core/types';
 import { EventBus } from '../../core/eventBus';
 import { FIDELITY_CLASSIC, FIDELITY_DEFAULT, setFidelityChoice } from '@/controllers/fidelity';
-import { DEFAULT_HEADING_DEG, ROTATE_STEP_DEG } from './recipes';
+import { viewGeometry, DEFAULT_HEADING_DEG, ROTATE_STEP_DEG } from './recipes';
 
 // The wheel listener goes on `window`; no canvas, so no drag or pointer lock.
 vi.stubGlobal('window', { addEventListener: () => {} });
@@ -26,6 +26,15 @@ installCameraControl(camera, () => true);
 const frame = (keys: string[] = []) => updateGameCamera(camera, ENUM_WORLD.WD_0LORENCIA, new Set(keys), null, 1 / 25);
 /** Insert held for a frame turns the heading one step. */
 const TURNED = (DEFAULT_HEADING_DEG + ROTATE_STEP_DEG) * RAD;
+
+it('separates horizontal distance and optical tilt for a fixed PC camera', () => {
+  const v = viewGeometry(1000, 0, { tilt:48.5, backoff:100 });
+  expect(v.radius * Math.sin(v.beta)).toBeCloseTo(1000, 5);
+  expect(v.radius * Math.cos(v.beta) + v.lift).toBeCloseTo(900, 5);
+  expect(v.beta * 180 / Math.PI).toBeCloseTo(48.5);
+  expect(viewGeometry(1200, 0).radius).toBeCloseTo(Math.hypot(1200 * Math.cos(48.5 * RAD),1050));
+  expect(viewGeometry(0, 1, { tilt:48.5, backoff:100 }).lift).toBe(0);
+});
 
 describe('the camera view across a warp', () => {
   afterEach(() => {

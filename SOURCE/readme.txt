@@ -1,7 +1,7 @@
-﻿Muss2.top 0.24.0 (muss2v240002)
+﻿Muss2.top 0.25.0 (muss2v250001)
 Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra phần hình ảnh. Hướng dẫn gốc tiếp theo vẫn áp dụng.
 
-MUSS2.TOP WEB PC 0.24.0 | MÃ NGUỒN
+MUSS2.TOP WEB PC 0.25.0 | MÃ NGUỒN
 
 Dùng bản ZIP phát hành đầy đủ. Mã nguồn nền Ignies/OpenMu-Client-Babylon tại 39bced3e44f2c1232501c71abf0b18d318d390ad. Giữ LICENSE, cửa sổ ghi công gốc và Ctrl+F8.
 Frontend ở SOURCE\frontend. Giao diện riêng ở versions\muss2\ui, gói tin và trạng thái ở versions\muss2\features và packets. Sửa trên bản sao để giữ nguyên bản chạy và mã kiểm tra.
@@ -10,7 +10,7 @@ Trên máy phát triển Windows hiện đại, dùng Bun 1.5.0 và bun.lock có
   .\SOURCE\PREPARER_SOURCE.ps1 -BunPath $bun
   Set-Location .\SOURCE\frontend
   $env:APP_ENV = 'prod'
-  $env:GITHUB_SHA = 'muss2v240002'
+  $env:GITHUB_SHA = 'muss2v250001'
   & $bun run vite build --outDir ..\..\dist-rebuilt
 Script chuẩn bị sao chép tài nguyên công khai từ dist và dùng tệp khóa khi cài phụ thuộc. Chọn thư mục đầu ra trống. Đặt mã build mới cho mỗi lần phát hành sau này, 12 ký tự đầu phải phân biệt được phiên bản.
 Để thử bản mới, dùng một bản sao bộ chạy, đổi tên dist cũ để dự phòng và đặt trọn dist-rebuilt vào đúng vị trí dist. Không trộn các tệp assets của hai lần build. Kiểm tra giao diện và endpoint trên máy thử trước khi chuyển proxy. Mã SHA của bản gốc chỉ áp dụng trước khi thay đổi.

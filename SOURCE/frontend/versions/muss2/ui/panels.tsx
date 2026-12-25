@@ -17,7 +17,7 @@ import { JEWELS, VIP_PLANS } from '../features/state';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { CombatPad } from './combat_pad';
 import { BossBoards, Stone } from './stone';
-import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex } from './layout';
+import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex, snapCssPixel } from './layout';
 import './style.less';
 import './stone.less';
 import './pc_windows.less';
@@ -180,6 +180,26 @@ export const NativeHud = observer(() => {
   const touch = useIsMobile();
   const ref=useRef<HTMLDivElement>(null);
   const factor=MuWindows.hudScale;
+  const {width}=useUiViewport();
+  const bar=MuWindows.scaleOf('bottom-bar');
+  useLayoutEffect(()=>{
+    if(touch) return;
+    const hud=ref.current?.closest<HTMLElement>('.hud');
+    if(!hud) return;
+    const align=()=>{
+      const ratio=window.devicePixelRatio || 1;
+      const edge=(width-640*bar)/2;
+      hud.style.setProperty('--frame-offset',(snapCssPixel(edge,ratio)-edge)+'px');
+      hud.style.setProperty('--hud-left',snapCssPixel(8,ratio)+'px');
+      hud.style.setProperty('--hud-top',snapCssPixel(17,ratio)+'px');
+    };
+    align();
+    window.addEventListener('resize',align);
+    return ()=>{
+      window.removeEventListener('resize',align);
+      for(const key of ['--frame-offset','--hud-left','--hud-top']) hud.style.removeProperty(key);
+    };
+  },[touch,width,bar]);
   useLayoutEffect(()=>{
     const hud=ref.current?.closest<HTMLElement>('.hud');
     hud?.style.setProperty('--v56-scale',String(factor));

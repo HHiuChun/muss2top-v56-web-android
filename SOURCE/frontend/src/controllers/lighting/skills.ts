@@ -264,12 +264,21 @@ function fireTimed(scene: Scene, light: TimedLight, caster: Entity): void {
   });
 }
 
+type SkillLightTransform = (recipe: LightRecipe) => LightRecipe;
+let classicLight: SkillLightTransform | undefined;
+
+/** Adapt an individual cast without changing definitions shared by other profiles. */
+export function configureClassicSkillLight(transform: SkillLightTransform): void {
+  classicLight = transform;
+}
+
 function attach(
   scene: Scene,
   recipe: LightRecipe,
   anchor: Parameters<typeof LightSource.attach>[2]
 ): LightSource {
-  const source = LightSource.attach(scene, recipe, anchor);
+  const effect = classicLight && tierIndex() === 0 ? classicLight(recipe) : recipe;
+  const source = LightSource.attach(scene, effect, anchor);
   sources.add(source);
   return source;
 }
