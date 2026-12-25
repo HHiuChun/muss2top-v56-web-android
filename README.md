@@ -1,6 +1,14 @@
-# Muss2.top V56 · Web PC 0.23.0
+# Muss2.top V56 · Client PC và Web PC 0.23.0
 
 [**Bản thử 0.23.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.23.0) · **muss2v230001**
+
+## Client PC Windows V56
+
+[**Tải client PC đầy đủ · 610 MB**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/client-v56/MUSS2TOP_CLIENT_DAY_DU_V56.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/client-v56/MUSS2TOP_CLIENT_DAY_DU_V56.zip.sha256) · [Hướng dẫn](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/client-v56)
+
+Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi chọn **VÀO GAME**. Giữ Main.exe, VaoGame.exe và Data cùng cấp. Bản Windows có HUD V56 và Nâng Sao V2.1.
+
+## Web PC dành cho dev
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
