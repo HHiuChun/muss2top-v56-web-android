@@ -10,7 +10,8 @@ export * as packets from './packets';
 export const gameVersion: GameVersion = {
   ...season6,
   id: 'muss2',
-  label: 'MUSS2.TOP Web',
+  label: 'Muss2.top',
+  useLabelAsPageTitle: true,
   listTag: 'MUSS2',
   clientVersionBytes: asciiBytes('40001'),
   serialBytes: asciiBytes('MuKiUCT6'.padEnd(16, '\0')),

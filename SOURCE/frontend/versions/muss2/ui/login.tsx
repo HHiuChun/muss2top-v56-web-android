@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { Session } from '@/modules/session';
+import { gameVersion } from '@/version';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { LoginPage } from '../../shared/ui/pages/login';
 import { isMobileDevice } from '@/controllers/interface/mobile';
@@ -75,7 +76,8 @@ export const NativeLogin = observer(function NativeLogin() {
         setCreating(socket);
       }}/>
     : undefined;
-  return <LoginPage pendingText="Đang đăng nhập…" errorText={describeError} validateInput={loginInputError}
+  return <LoginPage readInputsOnSubmit={!isMobileDevice()} serverLabel={isMobileDevice() ? undefined : gameVersion.label}
+    pendingText="Đang đăng nhập…" errorText={describeError} validateInput={loginInputError}
     registrationAction={registrationAction}
     initialNotice={created ? 'Tạo tài khoản thành công. Hãy nhập mật khẩu.' : undefined} />;
 });

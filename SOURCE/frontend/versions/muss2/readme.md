@@ -1,5 +1,7 @@
 # MUSS2.TOP browser profile
 
+The tab and installed web app use Muss2.top. The project icon files in public/icons match the seven PNG resources in the V56 Main executable.
+
 Reuses the standard protocol and renderer while declaring the version and serial from the
 supplied MainInfo.ini. The encoded version field is `40001`, as the supplied GameServer reads
 it in MapServerManager.cpp:73-78. The relay applies the existing outer transport routines only

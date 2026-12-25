@@ -1,4 +1,5 @@
 import { reaction } from 'mobx';
+import { gameVersion } from '../../version';
 import { AppState, UIState } from '../../controllers/interface/uiState';
 import { ServerConfig } from './serverConfig';
 
@@ -11,7 +12,7 @@ import { ServerConfig } from './serverConfig';
  * The one writer of `document.title`.
  */
 
-/** Also the installed app's name, in `public/manifest.webmanifest`. */
+/** Fallback for profiles with no fixed title. */
 const CLIENT_NAME = 'OpenMUCB';
 
 /** A published name is capped at 60 chars; a typed one is not. */
@@ -32,6 +33,10 @@ function titleFor(state: UIState, serverName: string): string {
 
 /** Call once from boot. */
 export function watchPageTitle(): void {
+  if (gameVersion.useLabelAsPageTitle) {
+    document.title = gameVersion.label;
+    return;
+  }
   reaction(
     () =>
       titleFor(

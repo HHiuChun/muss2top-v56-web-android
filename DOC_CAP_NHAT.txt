@@ -1,12 +1,23 @@
-﻿MUSS2.TOP | Cập nhật web PC 0.20 lên 0.21 | Bản web công khai
+﻿Muss2.top | Web PC 0.22.0 | muss2v220002
+Cập nhật bộ 0.21.0 đang chạy muss2v210001
 
-Gói cập nhật dùng khi đã có bộ web 0.20 với mã muss2v200002. Nếu cài mới, dùng ZIP đầy đủ 0.21 và đọc DOC_TRUOC_CHO_DEV.txt trong bộ đầy đủ. Hướng dẫn đăng ký, kiểm thử chung máy chủ, giới hạn nghiệm thu và cảnh báo về nhật ký nằm trong DANG_KY_WEB_PC.txt.
+1. Chuẩn bị
+Giải nén gói ở thư mục riêng, ngoài web. Giữ bản 0.21 và cấu hình cũ để quay lại. SHA256_MANIFEST.json của ZIP cập nhật chỉ áp dụng cho các tệp trong gói này. Đối chiếu tệp .zip.sha256 trước khi triển khai.
 
-Cập nhật
-1. Giải nén riêng, ở ngoài thư mục đang phục vụ. Ghi lại cấu hình và sao lưu bản 0.20 để quay về khi cần. Kiểm tra mã băm SHA256_MANIFEST.json của gói cập nhật, đây chỉ là danh sách tệp trong gói này.
-2. Chuẩn bị một bản sao bộ chạy 0.20 ở thư mục mới, giữ nguyên tệp cấu hình tên miền, client-reference, runtime, các tài nguyên khác trong dist và IIS. Trong bản sao, thay riêng thư mục dist\assets bằng toàn bộ dist\assets của gói này, sau đó thay dist\index.html và dist\build.json. Không thay toàn bộ dist. Cập nhật 11 tệp tương ứng trong SOURCE\frontend của bản sao mã nguồn. Giữ nguyên LICENSE và cửa sổ Ctrl+F8. Khi dựng lại, đặt GITHUB_SHA thành muss2v210001.
-3. Không chép mã nguồn, tài liệu, danh sách mã băm hay ZIP vào dist, IIS\site hoặc thư mục công khai khác. Tệp kê khai cũ của bộ đầy đủ 0.20 chỉ còn dùng để xác nhận bản gốc trước khi cập nhật. Dùng bộ đầy đủ 0.21 nếu cần kiểm tra toàn bộ bằng KIEM_TRA_2012R2.ps1 -Full.
-4. Chạy bản sao riêng trên cổng nội bộ trống. Thử qua IIS HTTPS có WebSocket và đúng miền trong cấu hình. Sau khi đạt nghiệm thu, chọn thời gian phù hợp để chuyển proxy. Giữ bản cũ cho các phiên đang chạy nếu có. Làm mới bộ nhớ đệm HTML và build.json trên proxy và trình duyệt. Kiểm tra build.json ghi muss2v210001 và mở /choi.html?mobile=0. Khi cần quay lui, chuyển proxy về nguyên bộ 0.20 đã sao lưu, làm mới cache và kiểm tra lại mã bản.
-5. Không cần sửa SQL hoặc cài dịch vụ tài khoản riêng. Không tự chuyển endpoint game sang một server khác.
+2. Cập nhật web
+- Dùng bản sao bộ chạy 0.21. Thay thư mục dist\assets trong bản sao bằng thư mục cùng tên của gói mới. Chép thêm đúng ba tệp muss2-v56* mới vào dist\icons, giữ các tệp khác. Chép dist\manifest.webmanifest, dist\choi.html, dist\index.html và dist\build.json vào đúng vị trí.
+- Phải giữ nguyên những tệp khác trong dist và toàn bộ client-reference, runtime, cấu hình máy chủ, tài nguyên, giấy phép và ghi công Ctrl+F8. Mã nguồn trong SOURCE\frontend dành cho dev. Nếu dựng lại, đặt GITHUB_SHA thành muss2v220002. Giữ các tệp public mới khi chuẩn bị tài nguyên.
+- Chạy thử ở cổng nội bộ trống. Chỉ trỏ IIS vào IIS\site đã cấu hình. Không chép tài liệu, mã nguồn, tệp cấu hình, công cụ kiểm tra hoặc bộ ZIP vào thư mục web công khai. Khi đã xác nhận hoạt động, chuyển proxy sang bản sao. Xóa cache HTML, build.json và manifest trên proxy và tải lại trình duyệt bằng Ctrl+F5. Nếu cần quay lui, chuyển proxy về nguyên bộ cũ.
+- Kiểm tra /build.json trả về muss2v220002. Mở /choi.html?mobile=0, chọn Vào máy chủ rồi Sub PK. Kiểm tra tab ghi Muss2.top và logo bạc của Main V56. Game giữ các tài nguyên và giao diện điều khiển cũ. Không thay APK hoặc cài máy chủ game từ gói này.
 
-Gói công khai chỉ cập nhật web. Bản sửa nhật ký JoinServer được bàn giao riêng cho đội vận hành. Chỉ dùng tài khoản thử với mật khẩu và mã bí mật riêng. Rà soát nhật ký máy chủ trước khi mở cho cộng đồng.
+3. Tài khoản và cơ sở dữ liệu
+- Web chuyển đăng ký và đăng nhập đến GameServer bằng phiên chơi hiện tại. Sub PK dùng mã 20 và cổng 55901. JoinServer kiểm tra tài khoản, DataServer phục vụ dữ liệu nhân vật. Không tạo tài khoản thứ hai để thay thế tài khoản PC. Không đưa mật khẩu SQL vào trình duyệt. Không có bước nhập, sao chép hoặc ghi đè bảng người chơi.
+- Mã JoinServer được cung cấp trả 00 khi tìm thấy tài khoản nhưng mật khẩu không khớp, 02 khi không xác thực được tài khoản. Có nhánh ghi mật khẩu vào nhật ký. Dùng tài khoản thử riêng và xử lý nhật ký trên server trước khi mở rộng. Bản web không sửa nhật ký máy chủ.
+- Công cụ KIEM_TRA_KET_NOI.ps1 chỉ đọc cấu hình. Chạy tại máy đặt các dịch vụ, từ PowerShell, thay bốn đường dẫn ví dụ bằng bản đang chạy.
+  .\KIEM_TRA_KET_NOI.ps1 -WebConfig '.\Web\muss2.web.config.json' -SubConfig '.\Sub PK\GameServer\DATA\GameServerInfo - Common.dat' -JoinConfig '.\JoinServer\JoinServer.ini' -DataConfig '.\DataServer\DataServer.ini'
+- WebSubPK, JoinServerPortMatches, DataServerPortMatches đối chiếu kênh và cổng. SameDsnName chỉ so tên DSN. SAME_CONFIGURED_TARGET cho biết hai System DSN 32-bit cùng khai báo máy SQL và tên database khi các dịch vụ nằm trên cùng máy. UNVERIFIED cần đối chiếu trên máy dịch vụ thật. Khi dịch vụ tách máy, kiểm tra từng cấu hình tại nơi chạy. Không đổi DSN chỉ vì tên khác nhau. Công cụ không kết nối SQL, không đọc dòng tài khoản, không hiển thị chuỗi kết nối và không khẳng định các tiến trình đang dùng đúng bản cấu hình đã chọn.
+
+4. Kiểm thử bản sửa
+- Thoát hẳn tài khoản trên PC trước khi đăng nhập web. Với tài khoản thử, so sánh đăng nhập nhập tay trên PC và web. Sau khi trình duyệt tự điền, bấm Ghi nhớ hoặc sửa ID trước khi bấm OK. Kiểm tra cùng danh sách nhân vật và cấp độ. Nếu gặp 00, ô mật khẩu phải được xóa và nhận con trỏ. Không tự động thử lại.
+- Trên trình duyệt cô lập, đã tái hiện hai trường hợp mật khẩu tự điền bị giá trị cũ ghi đè. Bản sửa giữ đúng cả bốn trường hợp nhập tay, tự điền rồi đổi Ghi nhớ, phím Enter và tự điền rồi sửa ID. Đã đối chiếu với bộ đọc GameServer bằng dữ liệu giả lập. Không dùng tài khoản thật. 47 kiểm thử tự động liên quan đã qua. Chưa chạy lại toàn bộ bộ kiểm thử game.
+- Để nghiệm thu chơi chung, dùng hai tài khoản thử khác nhau, một trên web và một trên PC, cùng Sub PK, cùng bản đồ và đứng gần nhau. Xác minh hai chiều. Nếu còn lỗi, ghi giờ, mã build, tên kênh và mã lỗi. Không gửi ID, mật khẩu, mã bí mật, gói tin đăng nhập hoặc bản sao dữ liệu.

@@ -28,6 +28,12 @@ muss2.web.config.json
 /SOURCE/frontend/openmu/plugins/obj/
 /SOURCE/frontend/public/*
 !/SOURCE/frontend/public/muss2/
+!/SOURCE/frontend/public/manifest.webmanifest
+!/SOURCE/frontend/public/icons/
+/SOURCE/frontend/public/icons/*
+!/SOURCE/frontend/public/icons/muss2-v56.ico
+!/SOURCE/frontend/public/icons/muss2-v56-128.png
+!/SOURCE/frontend/public/icons/muss2-v56-256.png
 !/SOURCE/frontend/public/choi.html
 !/SOURCE/frontend/public/muss2-serverlist.txt
 /SOURCE/frontend/public/**/*.gz

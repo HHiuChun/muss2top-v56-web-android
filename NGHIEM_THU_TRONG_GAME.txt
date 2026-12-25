@@ -1,4 +1,6 @@
-﻿NGHIỆM THU WEB PC 0.21.0
+﻿NGHIỆM THU WEB PC 0.22.0
+
+Làm theo mục 3 và 4 của DOC_CAP_NHAT.txt để kiểm tra cấu hình và nhập mật khẩu trên web PC.
 
 Thực hiện mục 3 trong DANG_KY_WEB_PC.txt trước khi thử các chức năng nhân vật bên dưới.
 

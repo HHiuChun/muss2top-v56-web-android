@@ -30,7 +30,7 @@ connect server's own list (`Servers.serverList`) is filled by `session/net.ts`.
 - `validateSignup(signup)` and the length limits (`registerRules.ts`); `isReservedName(name)`.
 - `liteAssetsAllowed()`, `liteAssetsReady()` (`liteAssets.ts`): the lighter-assets gate.
 - `watchPageTitle()` (`pageTitle.ts`, was `controllers/interface/`): the one writer of `document.title`,
-  the world's name from the character list on; `boot.tsx` starts it.
+  the profile label when requested, otherwise the world's name from the character list on; `boot.tsx` starts it.
 
 ## How it works
 - A profile is a proxy address (`wsUrl`) plus the connect server as the proxy reaches it

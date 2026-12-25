@@ -1,13 +1,17 @@
-# MUSS2.TOP V56 · Web PC 0.21.0
+# Muss2.top V56 · Web PC 0.22.0
 
-Bản thử **muss2v210001** thêm nút **Đăng ký** ở màn hình đăng nhập Web PC. [Ghi chú phát hành 0.21.0](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.21.0)
+[**Bản thử 0.22.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.22.0) · **muss2v220002**
 
-| Trường hợp | Tệp cần tải | Hướng dẫn |
+| Trường hợp | Tải về | Hướng dẫn |
 | --- | --- | --- |
-| Đang chạy 0.20, mã muss2v200002 | [Cập nhật lên 0.21 · 10,6 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CAP_NHAT_TU_0_20_PUBLIC.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CAP_NHAT_TU_0_20_PUBLIC.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| Cài mới hoặc cần đủ tài nguyên | [Bộ đầy đủ Windows x64 · 867 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.21.0/MUSS2TOP_WEB_PC_V56_0_21_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| Đang chạy Web PC 0.21 | [Cập nhật lên 0.22 · 5,86 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.22.0/MUSS2TOP_WEB_PC_V56_0_22_CAP_NHAT_TU_0_21.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.22.0/MUSS2TOP_WEB_PC_V56_0_22_CAP_NHAT_TU_0_21.zip.sha256) | [Nâng cấp và quay lại 0.21](DOC_CAP_NHAT.txt) |
+| Cài mới trên Windows x64 | [Bộ chạy, tài nguyên và mã nguồn · 869 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.22.0/MUSS2TOP_WEB_PC_V56_0_22_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.22.0/MUSS2TOP_WEB_PC_V56_0_22_CHO_DEV.zip.sha256) | [Cài đặt bản đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Gói cập nhật chỉ thay **dist/assets**, **dist/index.html** và **dist/build.json** trong bộ chạy. Giữ các tài nguyên khác ở **dist**. Dev có thể cập nhật thêm 11 tệp mã nguồn trong **SOURCE/frontend**. Hai tệp Source code tự động của GitHub thiếu bộ chạy và tài nguyên game.
+**Bản 0.22** dùng tên Muss2.top và biểu tượng bạc từ client V56 trên tab trình duyệt. Đã sửa lỗi mật khẩu tự điền bị ghi đè khi người chơi đổi ID hoặc bấm Ghi nhớ. Khi máy chủ trả mã 00, web PC xóa mật khẩu bị từ chối và đưa con trỏ về ô mật khẩu.
+
+**Dev cập nhật từ 0.21** cần thay dist/assets, bổ sung ba tệp vào dist/icons và cập nhật dist/choi.html, dist/index.html, dist/build.json, dist/manifest.webmanifest. Giữ nguyên các tài nguyên khác. Hai ZIP Source code do GitHub tạo tự động thiếu bộ chạy và dữ liệu game.
+
+[Kiểm tra kết nối](KIEM_TRA_KET_NOI.ps1) đối chiếu các tệp cấu hình và đích ODBC trên máy đặt dịch vụ. Công cụ chỉ đọc, không đăng nhập SQL hay truy cập dữ liệu tài khoản. Xem cách chạy ở [mục 3](DOC_CAP_NHAT.txt).
 
 ## Đăng ký và thử chung với PC
 

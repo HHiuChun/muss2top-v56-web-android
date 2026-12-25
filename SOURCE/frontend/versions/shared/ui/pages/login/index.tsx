@@ -60,16 +60,27 @@ const onCancelClicked = () => Session.cancelLogin();
 type LoginMessages = {
   /** Optional replacement for either external signup path, supplied by the active version. */
   registrationAction?: ReactNode;
+  /** Let the browser own both inputs until OK. Autofill may skip change events. */
+  readInputsOnSubmit?: boolean;
+  serverLabel?: string;
   initialNotice?: string;
   pendingText?: string;
   errorText?: (message: string) => string;
   validateInput?: (username: string, password: string) => string | undefined;
 };
 
-export const LoginPage = observer(({ pendingText, errorText, validateInput, registrationAction, initialNotice }: LoginMessages) => {
+export const LoginPage = observer(({ pendingText, errorText, validateInput, registrationAction, initialNotice, readInputsOnSubmit, serverLabel }: LoginMessages) => {
   const idInput = useRef<HTMLInputElement>(null);
   const passInput = useRef<HTMLInputElement>(null);
   const [registering, setRegistering] = useState(false);
+  const browserFields = !!readInputsOnSubmit && !!validateInput;
+  const passwordRejected = browserFields && Session.loginError === 'Error: InvalidPassword';
+  useEffect(() => {
+    if (!passwordRejected || !passInput.current) return;
+    passInput.current.value = '';
+    runInAction(() => { Session.password = ''; });
+    passInput.current.focus();
+  }, [passwordRejected]);
   /** "Account created" - shown where the login error would be, in green. */
   const [notice, setNotice] = useState(initialNotice ?? '');
 
@@ -99,7 +110,7 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput, regi
       const error = validateInput(username, password);
       runInAction(() => {
         Session.username = username;
-        Session.password = password;
+        Session.password = browserFields && error ? '' : password;
         Session.loginError = error;
       });
       if (error) return;
@@ -191,8 +202,8 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput, regi
             style={{ left: SERVER_LINE.x, top: SERVER_LINE.y }}
             text={
               Servers.selectedServer.channelName
-                ? `${Servers.selectedServer.name} - ${Servers.selectedServer.channelName}`
-                : `${Servers.selectedServer.name} Ch. ${Servers.selectedServer.channel}`
+                ? `${serverLabel ?? Servers.selectedServer.name} - ${Servers.selectedServer.channelName}`
+                : `${serverLabel ?? Servers.selectedServer.name} Ch. ${Servers.selectedServer.channel}`
             }
           />
         )}
@@ -228,9 +239,9 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput, regi
               autoCorrect="off"
               spellCheck={false}
               autoFocus={!Session.username}
-              value={Session.username}
+              {...(browserFields ? { defaultValue: Session.username } : { value: Session.username })}
               onChange={e => {
-                Session.username = e.target.value;
+                if (!browserFields) Session.username = e.target.value;
               }}
               maxLength={validateInput ? MAX_USERNAME_LENGTH + 1 : MAX_USERNAME_LENGTH}
               style={{ paddingLeft: TEXT_INSET_X, paddingTop: TEXT_INSET_Y }}
@@ -255,9 +266,9 @@ export const LoginPage = observer(({ pendingText, errorText, validateInput, regi
               spellCheck={false}
               autoFocus={!!Session.username}
               placeholder={Session.savedToken ? t('login.savedLogin') : undefined}
-              value={Session.password}
+              {...(browserFields ? {} : { value: Session.password })}
               onChange={e => {
-                Session.password = e.target.value;
+                if (!browserFields) Session.password = e.target.value;
               }}
               maxLength={validateInput ? MAX_PASSWORD_LENGTH + 1 : MAX_PASSWORD_LENGTH}
               style={{ paddingLeft: TEXT_INSET_X, paddingTop: TEXT_INSET_Y }}

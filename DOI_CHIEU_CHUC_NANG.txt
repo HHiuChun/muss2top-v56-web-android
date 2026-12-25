@@ -1,4 +1,6 @@
-﻿MUSS2.TOP 0.21.0 | BẢN THỬ CHƯA NGHIỆM THU 100%
+﻿MUSS2.TOP 0.22.0 | BẢN THỬ CHƯA NGHIỆM THU 100%
+
+Bản 0.22 sửa mật khẩu tự điền bị thay đổi khi sửa ID hoặc bấm Ghi nhớ. Đã thử bằng dữ liệu giả lập, chưa đăng nhập tài khoản thật.
 
 Đăng ký web PC đi qua GameServer và JoinServer hiện có. Đã tới form trên Sub PK thật, các phản hồi và người chơi thứ hai mới được kiểm tra bằng mô phỏng. Xem DANG_KY_WEB_PC.txt.
 

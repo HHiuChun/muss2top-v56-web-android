@@ -231,6 +231,8 @@ export interface GameVersion {
   readonly id: GameVersionId;
   /** Human label for the title bar / login page. */
   readonly label: string;
+  /** Keep this label on the browser tab even when the world changes. */
+  readonly useLabelAsPageTitle?: boolean;
   /**
    * The token a published server line puts first to say which client it wants
    * (`[S6EP3:Name:…](…)`) - see `modules/servers/serverList.ts`. A field rather than

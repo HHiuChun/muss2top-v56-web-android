@@ -1,0 +1,28 @@
+{
+  "name": "Muss2.top",
+  "short_name": "Muss2.top",
+  "description": "Muss2.top | Season 2 Cổ Xưa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050404",
+  "theme_color": "#0d0b0a",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./icons/muss2-v56-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/muss2-v56-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

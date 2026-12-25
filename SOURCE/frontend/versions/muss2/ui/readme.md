@@ -1,5 +1,7 @@
 # MUSS2 V56 browser interface
 
+Desktop login reads ID and password together on submission like LoginWin.cpp. A rerender after autofill must preserve both fields, including on remember toggles and ID edits. Login response 00 clears the rejected password and focuses the input for manual re-entry.
+
 Keeps the standard browser screens and adds version-owned windows. The portrait uses the
 unchanged official V56 atlas in both expanded and compact modes, with one `VIP | ★` cartouche.
 Star uses the unchanged native Star atlas. Reset, VIP and Calendar are browser panels driven

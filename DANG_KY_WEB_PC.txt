@@ -1,4 +1,4 @@
-﻿MUSS2.TOP V56 | Web PC 0.21.0 | muss2v210001
+﻿MUSS2.TOP V56 | Web PC 0.22.0 | muss2v220002
 Tài liệu cho nhóm vận hành và kiểm thử
 
 1. Phạm vi
@@ -8,10 +8,10 @@ Giao thức tạo tài khoản là F1/12. Phần yêu cầu 59 byte trước l�
 
 2. Cảnh báo trước khi thử
 Chỉ dùng tài khoản thử và mật khẩu, mã bí mật riêng. Mã JoinServer được cung cấp có lệnh ghi mật khẩu rõ khi tạo tài khoản hoặc nhập ID không tồn tại. Chưa xác nhận VPS chạy đúng bản này. Trước khi mở rộng, kiểm tra và xử lý nhật ký trên máy chủ. Không chia sẻ thông tin đăng nhập, ảnh có dữ liệu thật hoặc gói tin chứa thông tin tài khoản.
-Bản sửa nhật ký ứng viên nằm riêng trong gói cập nhật dành cho dev. Chưa cài trên VPS. Tệp này tuyệt đối không được đưa vào thư mục phục vụ web. Kiểm tra giới hạn tạo tài khoản trên server và cách xử lý nhiều kết nối từ cùng IP của gateway. Không vô hiệu hóa kiểm tra máy chủ.
+Bản sửa nhật ký máy chủ được bàn giao riêng cho đội vận hành. Chưa cài trên VPS. Tệp này tuyệt đối không được đưa vào thư mục phục vụ web. Kiểm tra giới hạn tạo tài khoản trên server và cách xử lý nhiều kết nối từ cùng IP của gateway. Không vô hiệu hóa kiểm tra máy chủ.
 
 3. Nghiệm thu trên server thật
-- Mở trang bằng HTTPS, chọn Web PC → Vào máy chủ → Sub PK. Đối chiếu /build.json với muss2v210001. Nếu cần, dùng Ctrl+F5. Web yêu cầu WebGL 2.
+- Mở trang bằng HTTPS, chọn Web PC → Vào máy chủ → Sub PK. Đối chiếu /build.json với muss2v220002. Nếu cần, dùng Ctrl+F5. Web yêu cầu WebGL 2.
 - Chọn Đăng ký. ID có 4–10 chữ cái không dấu hoặc chữ số, mật khẩu có 1–10 ký tự ASCII hiển thị không gồm khoảng trắng, mã bí mật có đúng 7 chữ số và giữ cả số 0 ở đầu. Lưu thông tin thử ở nơi riêng. Nhấn Đăng ký một lần.
 - Mã 1 đưa về đăng nhập với ID đã điền. Tự nhập lại mật khẩu. Mã 0 là tạo không thành công, có thể ID đã tồn tại. Mã 2 là từ chối đăng ký. Nếu bị từ chối phiên bản hoặc thông tin đăng nhập mã 6, chọn lại máy chủ và kiểm tra cấu hình phiên bản với đội vận hành.
 - Nếu sau 15 giây chưa rõ kết quả, chọn lại kênh và thử đăng nhập trước. Tránh bấm đăng ký liên tục. Nếu đăng nhập vẫn thất bại, đối chiếu trạng thái GameServer và JoinServer theo thời điểm, không lưu nội dung gói tin hoặc thông tin bí mật.
@@ -20,6 +20,4 @@ Bản sửa nhật ký ứng viên nằm riêng trong gói cập nhật dành ch
 - Chỉ xác nhận dùng chung tài khoản, lưu nhân vật và chơi chéo sau khi thử xong các bước thật. Khi báo lỗi ghi thời điểm, phiên bản, kênh, bước và thông báo đã che dữ liệu.
 
 4. Đã kiểm tra và giới hạn
-Trên HTTPS thử, Edge mở được Sub PK thật, hiện đủ ba ô Đăng ký rồi quay lại đăng nhập, không gửi tài khoản. Lần mở đầu có lỗi tải CSS qua đường truyền thử, lần kiểm tra lại thành công. Chưa thử đăng ký, đăng nhập thật, ghi SQL, đồng bộ hai người chơi thật, tải đồng thời hoặc triển khai IIS trên VPS.
-Thử cục bộ với phản hồi mô phỏng đã kiểm tra đầu vào, từ chối, hết thời gian, thành công, đăng nhập, nhân vật mẫu và hiển thị người chơi khác đến rồi rời đi. Ảnh peer.png dùng dữ liệu mô phỏng. Không có thao tác trên tài khoản thật.
-TypeScript, quy tắc cấu trúc, lint, build và 82 kiểm thử dịch vụ qua. Bộ chọn lọc có 212 kiểm thử qua và 1 lỗi ở src/app/listenerOrder.golden.test.ts. Đối chiếu bản 0.20 cho cùng kết quả băm sai mốc. Bản 0.21 không sửa mốc này. 336 kiểm tra bố cục dữ liệu C++ qua. Chưa kiểm tra lại toàn bộ chức năng game trên VPS. Không dùng báo cáo này để xác nhận tương đương hoàn toàn với PC.
+Đã mở tới đăng nhập và đăng ký trên Sub PK thật. Xem mục 4 trong DOC_CAP_NHAT.txt và KIEM_TRA/0_22. Chưa đăng nhập bằng tài khoản người chơi hoặc kiểm tra dữ liệu trên SQL thật. Các báo cáo 0.21 mô tả lần thử trước khi sửa mật khẩu tự điền.

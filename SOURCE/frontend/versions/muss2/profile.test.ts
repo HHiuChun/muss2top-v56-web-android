@@ -4,6 +4,8 @@ import { gameVersion } from './index';
 describe('MUSS2 supplied client profile', () => {
   it('uses the configured Windows client version and padded serial', () => {
     expect(gameVersion.id).toBe('muss2');
+    expect(gameVersion.label).toBe('Muss2.top');
+    expect(gameVersion.useLabelAsPageTitle).toBe(true);
     expect(gameVersion.listTag).toBe('MUSS2');
     expect([...gameVersion.clientVersionBytes]).toEqual([...new TextEncoder().encode('40001')]);
     expect(gameVersion.serialBytes.length).toBe(16);

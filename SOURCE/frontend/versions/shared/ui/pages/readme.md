@@ -1,5 +1,7 @@
 # pages
 
+In validated forms, readInputsOnSubmit keeps the input elements in charge of autofill until OK. A password refusal clears the rejected field without changing the ID. Other forms keep their original bindings.
+
 The full-screen pages: the pre-game screens and the world page that holds every window.
 
 ## Public API
