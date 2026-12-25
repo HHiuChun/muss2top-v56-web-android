@@ -1,4 +1,5 @@
 import type {VersionData} from '@/version/contract';
+import { previewSpawns } from '../content/maps';
 import { FULL_TILES } from '../../shared/maps/recipes';
 import {season6Data} from '../../season6/data';
 import {nativeAssets,nativeAssetPaths} from './assets';
@@ -10,6 +11,7 @@ const opaqueTga = new Set(['volcano_of_stone','angelscroll01','sub_jerent_body',
   'deasuler_hear2','big_magiction_cloth','big_magiction_accessories','tuls_bug','dkfurop']);
 const effectSamplers:Readonly<Record<string,string>> = samplers;
 export const nativeData:VersionData={...season6Data,
+  desktopPreviews: previewSpawns,
   classicVisuals: true,
   classicArt: {
     // ZzzBMD.cpp:2308-2366. RenderPartObjectEffect:10128 reduces the shadow in Atlans.

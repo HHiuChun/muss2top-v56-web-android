@@ -17,7 +17,7 @@ import { JEWELS, VIP_PLANS } from '../features/state';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { CombatPad } from './combat_pad';
 import { BossBoards, Stone } from './stone';
-import { pcPane, boardScale, calendarRows, choiceTile, resetY } from './layout';
+import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex } from './layout';
 import './style.less';
 import './stone.less';
 import './pc_windows.less';
@@ -45,7 +45,7 @@ const Fps = observer(function Fps() {
 
 const Portrait = observer(() => {
   const touch = useIsMobile();
-  const cls = Math.min(4, Math.floor(Hero.charClass / 4));
+  const cls = portraitIndex(Hero.charClass, touch);
   return <div className={'muss2-portrait' + (f.compact ? ' compact' : '')} onPointerDown={e => e.stopPropagation()}>
     <Atlas x={f.compact ? 688 : 0} y={0} sw={f.compact ? 272 : 680} sh={288} width={f.compact ? 136 : 340} height={144} />
     <Atlas x={192 * cls} y={368} sw={192} sh={192} width={90} height={90} style={{ left: 13, top: 14 }} />

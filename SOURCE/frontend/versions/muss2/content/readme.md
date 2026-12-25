@@ -43,3 +43,9 @@ quest_fx.ts maps WSclient.cpp 9907-10047 to the reward-specific paired flare pat
 ## Web 0.13
 
 siege_fx.ts follows the native 25 tick catapult velocity, lift and gravity update. A shortened demonstration arc is used only with offline preview. The two stone meshes, crater and shockwave come from the supplied PC assets.
+
+Desktop Muss2 draws maps 86, 88 and 89 from the native height, mapping and
+attribute files. These worlds have no shipped mini_map.ozt. Both the corner
+panel and Tab use the same drawing. Tile Y runs across the image and tile X
+runs down. The HUD applies camera rotation once. The positions in maps.ts
+are for offline previews only. The selection scene uses its own class scales.

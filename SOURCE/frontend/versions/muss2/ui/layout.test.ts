@@ -1,5 +1,13 @@
 import { it, expect } from 'vitest';
-import { bossNumber, calendarRows, choiceTile, resetY, boardScale } from './layout';
+import { bossNumber, calendarRows, choiceTile, resetY, boardScale, portraitIndex } from './layout';
+
+it('uses the V56 first portrait fallback on PC, retaining the touch layout for every promotion', () => {
+  for (const stage of [0, 1, 2, 3]) {
+    const classes = Array.from({ length: 7 }, (_, group) => group * 4 + stage);
+    expect(classes.map(c => portraitIndex(c, false))).toEqual([0, 1, 2, 3, 4, 0, 0]);
+    expect(classes.map(c => portraitIndex(c, true))).toEqual([0, 1, 2, 3, 4, 4, 4]);
+  }
+});
 
 it('preserves native clock groups and draws six valid times on each row', () => {
  const row = { index:0, revision:1,total:2, name:'Blood Castle', rule:'Mỗi ngày', hours:'00:00 03:00 06:00 09:00 12:00 15:00 18:00 24:00' };

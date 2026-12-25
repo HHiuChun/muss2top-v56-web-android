@@ -2,21 +2,24 @@ export { watchTerrainLight } from '../content/war_light';
 export * from '../../season6/ui';
 import { pregame as basePregame } from '../../season6/ui';
 import { ENUM_WORLD } from '@/core/types';
-import { pcLoginCamera } from '../content/login';
+import { pcLoginCamera, lineupScale } from '../content/login';
+import { installDesktopMinimaps } from '../content/minimaps';
+import { isMobileDevice } from '@/controllers/interface/mobile';
 import { NativeStart } from './start';
 import { NativeLogin } from './login';
 export const pregame = { ...basePregame,
-  backdrop: { kind:'world',login:ENUM_WORLD.WD_55LOGINSCENE,characters:ENUM_WORLD.WD_74NEW_CHARACTER_SCENE,loginView:pcLoginCamera } as const,
+  backdrop: { kind:'world',login:ENUM_WORLD.WD_55LOGINSCENE,characters:ENUM_WORLD.WD_74NEW_CHARACTER_SCENE,loginView:pcLoginCamera,
+    lineupScale: isMobileDevice() ? undefined : lineupScale } as const,
   StartPage: NativeStart, LoginPage: NativeLogin };
 import { installNativeFeatures,nativeFeatures } from '../features/net';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { configureDefaultKeys } from '@/controllers/interface/keyBindings';
-import { isMobileDevice } from '@/controllers/interface/mobile';
 import { enableEquipmentIndicators } from '@/modules/hero/stateWarnings';
 import { DesktopMenu } from './desktop';
 import { screenFactor } from './layout';
 export function install(){
   if (!isMobileDevice()) {
+    installDesktopMinimaps();
     enableEquipmentIndicators();
     configureDefaultKeys({ hideUi: 'Backslash', muHelperConfig: 'KeyZ' });
   }

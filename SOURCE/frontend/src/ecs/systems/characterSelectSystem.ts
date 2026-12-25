@@ -14,6 +14,7 @@ import type { Entity, ISystemFactory } from '../world';
 import { CharSelect } from '../../modules/character_select';
 import { AppState, UIState } from '../../controllers/interface/uiState';
 import { ENUM_WORLD } from '@/core/types';
+import { versionUi } from '../../version';
 import { spawnPlayer } from '../../modules/scope/net';
 import { deserializeAppearance } from '../../controllers/actors/deserializeAppearance';
 import { runInAction } from 'mobx';
@@ -397,6 +398,8 @@ export const CharacterSelectSystem: ISystemFactory = world => {
     // not reload and flash black; torn down when the screen is left.
     backdrop ??= createCharacterSelectBackdrop(world.scene);
 
+    const plan = versionUi()?.pregame.backdrop;
+    const lineupScale = plan?.kind === 'world' ? plan.lineupScale : undefined;
     for (const character of CharSelect.charactersList) {
       const position = characterSlotPosition(character.SlotIndex);
 
@@ -411,6 +414,7 @@ export const CharacterSelectSystem: ISystemFactory = world => {
         ENUM_WORLD.WD_74NEW_CHARACTER_SCENE
       );
 
+      if (lineupScale) entity.transform.scale = lineupScale(appearance.cls);
       entity.transform.pos.x = position.x;
       entity.transform.pos.y = position.y;
       entity.transform.pos.z = position.z;

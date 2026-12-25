@@ -1,5 +1,12 @@
 import type { CalendarChunk } from '../features/boards';
 
+// NoriaHUD V56 portraitDraw uses slot zero past the last of five portraits.
+// Browser classes group the base and promotions in consecutive blocks of four.
+export function portraitIndex(charClass: number, touch: boolean): number {
+  const group = Math.floor(charClass / 4);
+  return touch ? Math.min(4, group) : (group >= 0 && group <= 4 ? group : 0);
+}
+
 // NoriaHUD V56 resetChoiceTop and calendar_approved.h:24-42, 211-219.
 export const resetY = (index: number) => index < 2 ? 51 + index * 17 : 101 + (index - 2) * 15;
 

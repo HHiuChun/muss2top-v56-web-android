@@ -1,20 +1,23 @@
-﻿Muss2.top | Web PC 0.23.0 | muss2v230001
+﻿Muss2.top | Web PC 0.24.0 | muss2v240002
 
 1. Chọn bộ triển khai
-Gói cập nhật nhỏ chỉ áp dụng cho Web PC 0.22.0 (muss2v220002). Nếu /build.json vẫn là muss2v210001 hoặc cũ hơn, dùng bộ đầy đủ 0.23 và giữ riêng cấu hình VPS đang chạy. Kiểm tra SHA-256 của ZIP trước khi giải nén vào thư mục mới ngoài thư mục public. Tệp SHA256_MANIFEST.json liệt kê các tệp thuộc đúng gói đã tải.
+Gói cập nhật nhỏ chỉ áp dụng cho Web PC 0.23.0 (muss2v230001). Nếu /build.json còn là muss2v220002, muss2v210001 hoặc cũ hơn, hoặc cài mới, hãy dùng bộ đầy đủ 0.24.0. Kiểm tra SHA-256 của ZIP trước khi giải nén vào thư mục mới ngoài thư mục public. Mỗi gói có tệp SHA256_MANIFEST.json riêng.
 
 2. Triển khai và quay lui
-- Tạo bản sao bộ 0.22. Thay thư mục dist\assets trong bản sao bằng thư mục dist\assets của gói nhỏ. Chép đè dist\index.html và dist\build.json. Giữ nguyên các mục khác trong dist, client-reference, runtime và cấu hình. Nếu dùng bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt và chuyển có chọn lọc các thiết lập riêng của VPS.
-- Mã nguồn cập nhật ở SOURCE\frontend. Khi dựng lại đặt GITHUB_SHA=muss2v230001. Giữ giấy phép và ghi công Ctrl+F8. Không đặt mã nguồn, công cụ, tệp ZIP, tài liệu hoặc cấu hình ở thư mục public. Chỉ trỏ IIS vào IIS\site đã cấu hình.
-- Chạy thử bản mới tại cổng nội bộ, kiểm tra /build.json trả muss2v230001 trước khi chuyển proxy. Làm mới cache HTML và build.json. Nếu có lỗi, trỏ proxy về bản sao cũ và xóa cache HTML. Bản này không có thay đổi SQL, GameServer, DataServer hoặc APK.
+- Sao lưu bộ đang chạy và cấu hình riêng của VPS. Nếu nâng từ 0.23.0, hãy làm trên bản sao. Thay cả thư mục dist\assets trong bản sao bằng dist\assets của gói cập nhật. Chép đè dist\index.html và dist\build.json. Giữ nguyên các tài nguyên khác, client-reference, runtime và cấu hình.
+- Nếu dùng bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt và chuyển có chọn lọc cấu hình riêng của VPS. Giữ cấu hình riêng và khóa bí mật ngoài thư mục public. Chỉ trỏ IIS vào IIS\site đã cấu hình.
+- Mã nguồn trong SOURCE\frontend. Khi dựng lại đặt GITHUB_SHA=muss2v240002. Giữ giấy phép và ghi công Ctrl+F8.
+- Chạy thử ở cổng nội bộ, kiểm tra /build.json trả muss2v240002 trước khi chuyển proxy. Làm mới cache HTML và build.json. Nếu có lỗi, trỏ proxy về bản cũ, làm mới cache và kiểm tra lại mã bản dựng.
 
-3. Kiểm tra hiển thị
-Mở /choi.html?mobile=0 rồi vào danh sách máy chủ. Thử đổi cửa sổ giữa 1365×831, 1024×768 và 1920×1080. Người và ngựa cùng tỷ lệ 1,6, chân ở hai bên yên. Kiểm tra giáp, mũ, quyền trượng, áo choàng, quạ và ánh sáng tóc. Bầu trời không được có hai đường vàng chạy ngang. Đối chiếu ảnh trước và sau trong KIEM_TRA/0_23.
-Vào Sub PK, kiểm tra màn hình đăng nhập và mở rồi đóng đăng ký. Sau khi dev đăng nhập bằng tài khoản thử, kiểm tra áo choàng khi đứng và di chuyển, thay mũ và cưỡi thú. Kiểm tra lại bố cục HUD, đăng ký và tự điền theo tài liệu 0.22. Thử web và PC bằng hai tài khoản thử riêng ở cùng kênh, cùng bản đồ và tọa độ gần nhau.
-Nếu thấy lệch, ghi phiên bản, độ phân giải cửa sổ, tỷ lệ zoom, bản đồ, lớp nhân vật và tên món đồ. Che ID, mật khẩu, mã bí mật và thông tin liên hệ trên ảnh.
+3. Kiểm tra trên trình duyệt PC
+- Mở lần lượt từng đường dẫn dưới đây trên máy triển khai. Đây là cảnh ngoại tuyến để kiểm tra đồ họa. Tọa độ trên máy chủ thật vẫn do máy chủ quyết định.
+/offline?version=MUSS2&list=off&mobile=0&map=86&class=darklord
+/offline?version=MUSS2&list=off&mobile=0&map=88&class=summoner
+/offline?version=MUSS2&list=off&mobile=0&map=89&class=ragefighter
+- Kiểm tra bản đồ góc phải, nhấn Tab để xem bản lớn, Esc để trở lại. Di chuyển, đổi kích thước cửa sổ, chuyển bản đồ rồi quay lại. Kiểm tra mũi tên ở đúng tọa độ. Map 86 bắt đầu trên đảo nhỏ tại 229,225. Khu đấu chính ở vùng khác.
+- Khi chọn nhân vật, kiểm tra kích thước theo lớp và vị trí chân nhân vật trên sân. Tỷ lệ ở màn hình chọn là 1,2 và riêng Thiết Binh là 1,35. Trong game giữ tỷ lệ riêng từng lớp. Với các lớp ngoài năm ảnh có sẵn, so sánh ảnh chân dung dự phòng đầu tiên của HUD V56 ở cả hai chế độ thu gọn và mở rộng. Đối chiếu khi mặc trang bị và cưỡi thú với client V56.
+- Mở /choi.html, chọn Web PC và Sub PK. Dev dùng tài khoản thử riêng để kiểm tra vào nhân vật, đổi map, gặp người chơi PC, đối chiếu giao diện và kỹ năng. Kiểm tra thêm giao diện cảm ứng trên điện thoại.
 
-4. Phạm vi đã kiểm tra
-Đã kiểm tra tệp ảnh rời, ảnh nhúng trong mô hình, các tham chiếu đã liệt kê và một số cảnh dựng bằng Edge. Đã thử chọn Sub PK thật đến màn hình đăng nhập và đăng ký, chưa gửi thông tin tài khoản. Đã thử giao diện trong game và luồng tự điền bằng dữ liệu giả lập. Chưa xác nhận mọi khung hình, trang bị và hiệu ứng giống client PC hoặc nghiệm thu tài khoản thật trên VPS. Tên bản đồ có thể lấy ảnh tiếng Anh dự phòng khi thiếu ảnh tiếng Việt. Một số bản đồ không có đủ ba lớp cỏ tùy chọn.
-
-
-Đã dựng ngoại tuyến Lorencia, Devias, Noria, Atlans và ba bản đồ 86, 88, 89. Ba bản đồ cuối dùng lệnh chuyển bản đồ nội bộ trong bộ thử, vì đường dẫn chạy ngoại tuyến theo số tự về Lorencia. Ba ảnh mini_map.OZT ở World87, World89 và World90 không có trong bộ tài nguyên phục vụ web. Xem KIEM_TRA/0_23/ban_do.json để đối chiếu các yêu cầu tải ảnh tùy chọn.
+4. Phạm vi
+Không tìm thấy mini_map.OZT riêng cho World87, World89 và World90 trong bộ V56. Web PC dựng bản đồ nhỏ từ địa hình, độ cao và thuộc tính ô của client. Hình và màu sắc có thể khác bản vẽ gốc. Bản này không thay điều khiển web di động, APK hay cấu hình máy chủ.
+Xem ảnh chụp, báo cáo tài nguyên và kết quả kiểm tra trong KIEM_TRA/0_24. Đã kiểm tra tự động dữ liệu ảnh và mô hình, dựng bảy map ngoại tuyến cùng các cảnh chọn máy chủ và chọn nhân vật ở nhiều kích thước. Chưa xác nhận mọi khung hình, trang bị, hiệu ứng và giao dịch trên VPS. Một số bản đồ thường dùng tên tiếng Anh dự phòng khi thiếu ảnh tiếng Việt hoặc thiếu lớp cỏ tùy chọn. Đã tới màn hình đăng nhập và đăng ký Sub PK, chưa gửi thông tin tài khoản thật.

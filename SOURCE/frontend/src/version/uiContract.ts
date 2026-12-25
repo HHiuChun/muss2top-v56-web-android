@@ -12,7 +12,7 @@
  * screen exists at all.
  */
 import type { ComponentType } from 'react';
-import type { ENUM_WORLD } from '../core/types';
+import type { CharacterClassNumber, ENUM_WORLD } from '../core/types';
 import type { World } from '../ecs/world';
 import type { WindowDef } from '../controllers/interface/windows';
 
@@ -43,6 +43,8 @@ export type PregameBackdrop =
         };
       };
       readonly characters: ENUM_WORLD;
+      /** Scale only the standing line-up. Ordinary players use their class scale. */
+      readonly lineupScale?: (cls: CharacterClassNumber) => number;
     }
   | {
       readonly kind: 'scene';

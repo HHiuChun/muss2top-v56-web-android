@@ -1,6 +1,11 @@
 import type { MapLayer } from '@/controllers/maps';
-import { ENUM_WORLD } from '@/core/types';
+import { BaseClass, ENUM_WORLD, getBaseClass, type CharacterClassNumber } from '@/core/types';
 import { FULL_TILES } from '../../shared/maps/recipes';
+
+// ZzzCharacter.cpp:12601, SELECT_SERVER_S3. Both skin branches agree.
+export function lineupScale(cls: CharacterClassNumber): number {
+  return getBaseClass(cls) === BaseClass.RageFighter ? 1.35 : 1.2;
+}
 
 // ZzzScene.cpp:1093-1095,1393,1598-1604. The installed camera is the S3 pair.
 const pitch = -96.5 * Math.PI / 180;

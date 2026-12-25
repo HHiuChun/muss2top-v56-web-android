@@ -82,6 +82,8 @@ export interface VersionProtocol {
 export type LoginPacketFields = { username: Uint8Array; password: Uint8Array; version: readonly number[]; serial: readonly number[]; tick: number };
 
 export interface VersionData {
+  /** Desktop offline preview positions for extra worlds outside ENUM_WORLD. */
+  readonly desktopPreviews?: Readonly<Record<number, { x: number; y: number }>>;
   /** Version-specific tile slots for maps that use different terrain files. */
   readonly terrainTiles?: Readonly<Record<number, readonly string[]>>;
   /** Fresh profiles start with original baked lighting and effects. */

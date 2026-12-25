@@ -25,7 +25,7 @@ vi.mock('../assets/compressedAssets', () => ({
 
 // The setup file's maps already loaded the minimap against the real loaders.
 vi.resetModules();
-const { loadWorldMinimap, prefetchWorldMinimap } = await import('./minimap');
+const { loadWorldMinimap, prefetchWorldMinimap, registerWorldMinimap, evictWorldMinimaps } = await import('./minimap');
 
 describe('the minimap of a world', () => {
   it('is none, without a request, when the version has no picture for it', async () => {
@@ -33,6 +33,22 @@ describe('the minimap of a world', () => {
     prefetchWorldMinimap(ENUM_WORLD.WD_2DEVIAS);
 
     expect(await loadWorldMinimap(ENUM_WORLD.WD_2DEVIAS)).toBeNull();
+    expect(asked).toEqual([]);
+  });
+
+  it('shares one custom drawing between corner and sheet, then evicts it on warp', async () => {
+    const map = 86 as ENUM_WORLD;
+    const draw = vi.fn(async () => ({ image: { url: 'data:image/png;base64,x', width: 1024, height: 1024 }, markers: [] }));
+    asked.length = 0;
+    registerWorldMinimap(map, draw);
+    prefetchWorldMinimap(map);
+    const [a,b] = await Promise.all([loadWorldMinimap(map), loadWorldMinimap(map)]);
+    expect(a).toBe(b);
+    expect(a?.image.width).toBe(1024);
+    expect(draw).toHaveBeenCalledTimes(1);
+    evictWorldMinimaps(ENUM_WORLD.WD_0LORENCIA);
+    await loadWorldMinimap(map);
+    expect(draw).toHaveBeenCalledTimes(2);
     expect(asked).toEqual([]);
   });
 

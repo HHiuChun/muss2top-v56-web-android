@@ -35,6 +35,14 @@ export type WorldMinimap = {
 };
 
 const cache = new Map<ENUM_WORLD, Promise<WorldMinimap | null>>();
+type MinimapSource = () => Promise<WorldMinimap>;
+const sources = new Map<ENUM_WORLD, MinimapSource>();
+
+/** A version can draw a map from its terrain when there is no mini_map.ozt. */
+export function registerWorldMinimap(map: ENUM_WORLD, draw: MinimapSource): void {
+  sources.set(map, draw);
+  cache.delete(map);
+}
 
 /**
  * The marker files to try for one world, best first: the active language's
@@ -88,7 +96,7 @@ export function loadWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> 
 
 /** Warm the HTTP cache for the picture; the TGA decode waits for the first TAB. */
 export function prefetchWorldMinimap(map: ENUM_WORLD): void {
-  if (cache.has(map) || !hasDataFile(minimapImagePath(map))) return;
+  if (sources.has(map) || cache.has(map) || !hasDataFile(minimapImagePath(map))) return;
   void prefetchAsset(resolveDataUrl(minimapImagePath(map)));
 }
 
@@ -114,7 +122,10 @@ async function fetchDataBytes(path: string): Promise<Uint8Array | null> {
 }
 
 async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
+  const draw = sources.get(map);
+  if (draw) return draw();
   const worldNum = assetWorldNum(map);
+
   // A tree without the picture has no minimap: the sprite loader would hand back an empty pixel.
   if (!hasDataFile(minimapImagePath(map))) return null;
 

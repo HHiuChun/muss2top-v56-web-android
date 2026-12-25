@@ -7,6 +7,8 @@ import { InventoryConstants } from '@/core/inventoryConstants';
 import { ItemGroups } from '@versions/shared/objects/enum';
 import { devQuery, devVitalPercent } from '../core/devSeams';
 import { Ecs } from '../ecs/current';
+import { isMobileDevice } from '../controllers/interface/mobile';
+import { gameVersion, loadVersionUi, versionUi } from '../version';
 import { AppState, UIState } from '../controllers/interface/uiState';
 import { Session } from '../modules/session';
 import { Hero } from '../modules/hero';
@@ -29,6 +31,7 @@ function offlineMapFromUrl(): ENUM_WORLD {
 
   if (/^\d+$/.test(raw)) {
     const n = Number(raw) as ENUM_WORLD;
+    if (!isMobileDevice() && gameVersion.data.desktopPreviews?.[n]) return n;
     return ENUM_WORLD[n] !== undefined ? n : ENUM_WORLD.WD_0LORENCIA;
   }
 
@@ -242,10 +245,22 @@ function setTestItems(): void {
  * The offline test scene (`/offline`, or the preloader's Play Offline): no server, a test hero
  * spawned on the map `?map=` names, with the test loadout unless `?bare`.
  */
-export const playOffline = action('playOffline', (): void => {
-  if (!Ecs.world) return;
-
+export function playOffline(): void {
   const map = offlineMapFromUrl();
+  // A direct link can arrive before the version installs its terrain and HUD.
+  // Loading this map without its tiles would compile a shader with zero textures.
+  if (!isMobileDevice() && gameVersion.data.desktopPreviews?.[map] && !versionUi()) {
+    const world = Ecs.world;
+    void loadVersionUi().then(() => {
+      if (world && Ecs.world === world && Session.isOffline) enterOffline(map);
+    });
+    return;
+  }
+  enterOffline(map);
+}
+
+const enterOffline = action('playOffline', (map: ENUM_WORLD): void => {
+  if (!Ecs.world) return;
   const cls = offlineClassFromUrl() ?? CharacterClassNumber.DarkKnight;
 
   // Keep the query: a dev-server reload must land on the same map.
@@ -284,7 +299,8 @@ export const playOffline = action('playOffline', (): void => {
   Hero.charClass = cls;
   Hero.syncPlayerAppearance();
   applyOfflineVitals();
-  EventBus.emit('requestWarp', { map });
+  const pos = !isMobileDevice() && gameVersion.data.desktopPreviews?.[map];
+  EventBus.emit('requestWarp', pos ? { map, pos: { ...pos } } : { map });
 
   // `?bench` (dev build only): the repeatable frame-time run (bench.ts), loaded only when asked for.
   if (devQuery('bench') !== null) void import('./bench').then(m => m.startBench());

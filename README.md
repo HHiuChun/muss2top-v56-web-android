@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web PC 0.23.0
+# Muss2.top V56 · Client PC và Web PC 0.24.0
 
-[**Bản thử 0.23.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.23.0) · **muss2v230001**
+[**Bản thử 0.24.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.24.0) · **muss2v240002**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.22.0 | [Gói cập nhật khoảng 9 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.23.0/MUSS2TOP_WEB_PC_V56_0_23_CAP_NHAT_TU_0_22.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.23.0/MUSS2TOP_WEB_PC_V56_0_23_CAP_NHAT_TU_0_22.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.21 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 874 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.23.0/MUSS2TOP_WEB_PC_V56_0_23_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.23.0/MUSS2TOP_WEB_PC_V56_0_23_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.23.0 | [Gói cập nhật · 11.8 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CAP_NHAT_TU_0_23.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CAP_NHAT_TU_0_23.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.22 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 881 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.24.0/MUSS2TOP_WEB_PC_V56_0_24_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Phiên bản 0.23 sửa vị trí người cưỡi ngựa ở màn hình chọn máy chủ, bổ sung giáp và quyền trượng, giảm chói tóc và sửa hai vệt sáng ngang bầu trời. Khung cảnh tự điều chỉnh khi cửa sổ hẹp. Giữ giao diện điều khiển web di động, APK và cấu hình máy chủ hiện có.
+Web PC 0.24 hiển thị bản đồ nhỏ và bản đồ Tab cho map 86, 88, 89. Mở đường dẫn trong [hướng dẫn xem thử](DOC_CAP_NHAT.txt) để kiểm tra từng map ngoại tuyến. Khi chọn nhân vật, kích thước theo lớp khớp với hệ số trong mã PC. Ảnh chân dung dự phòng theo HUD V56. Tỷ lệ trong game, điều khiển web di động và APK giữ nguyên.
 
-Đã thử cảnh chọn máy chủ ở bảy kích thước, kiểm tra kết nối Sub PK tới đăng nhập và đăng ký, dựng bảy bản đồ ngoại tuyến. Chưa dùng tài khoản thật. Các bản đồ 86, 88 và 89 còn thiếu ảnh bản đồ nhỏ. Xem ảnh đối chiếu và kết quả trong KIEM_TRA/0_23 của cả hai gói ZIP.
+Bộ V56 thiếu ảnh bản đồ nhỏ riêng cho cả ba map. Web dựng chúng từ địa hình, độ cao và thuộc tính ô của client. Xem ảnh và kết quả kiểm tra trong KIEM_TRA/0_24 ở cả hai gói ZIP. Đã kiểm tra màn hình đăng nhập và đăng ký Sub PK. Chưa đăng nhập tài khoản thật hoặc đối chiếu từng khung hình.
 
 ## Đăng ký và thử chung với PC
 

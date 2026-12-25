@@ -1,7 +1,7 @@
-﻿Muss2.top 0.23.0 (muss2v230001)
-Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra phần hình ảnh. Phần dưới tiếp tục áp dụng từ bản 0.22.
+﻿Muss2.top 0.24.0 (muss2v240002)
+Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra phần hình ảnh. Hướng dẫn gốc tiếp theo vẫn áp dụng.
 
-MUSS2.TOP V56 | Web PC 0.22.0 | muss2v230001
+MUSS2.TOP V56 | Web PC 0.24.0 | muss2v240002
 Tài liệu cho nhóm vận hành và kiểm thử
 
 1. Phạm vi
@@ -14,7 +14,7 @@ Chỉ dùng tài khoản thử và mật khẩu, mã bí mật riêng. Mã JoinS
 Bản sửa nhật ký máy chủ được bàn giao riêng cho đội vận hành. Chưa cài trên VPS. Tệp này tuyệt đối không được đưa vào thư mục phục vụ web. Kiểm tra giới hạn tạo tài khoản trên server và cách xử lý nhiều kết nối từ cùng IP của gateway. Không vô hiệu hóa kiểm tra máy chủ.
 
 3. Nghiệm thu trên server thật
-- Mở trang bằng HTTPS, chọn Web PC → Vào máy chủ → Sub PK. Đối chiếu /build.json với muss2v230001. Nếu cần, dùng Ctrl+F5. Web yêu cầu WebGL 2.
+- Mở trang bằng HTTPS, chọn Web PC → Vào máy chủ → Sub PK. Đối chiếu /build.json với muss2v240002. Nếu cần, dùng Ctrl+F5. Web yêu cầu WebGL 2.
 - Chọn Đăng ký. ID có 4–10 chữ cái không dấu hoặc chữ số, mật khẩu có 1–10 ký tự ASCII hiển thị không gồm khoảng trắng, mã bí mật có đúng 7 chữ số và giữ cả số 0 ở đầu. Lưu thông tin thử ở nơi riêng. Nhấn Đăng ký một lần.
 - Mã 1 đưa về đăng nhập với ID đã điền. Tự nhập lại mật khẩu. Mã 0 là tạo không thành công, có thể ID đã tồn tại. Mã 2 là từ chối đăng ký. Nếu bị từ chối phiên bản hoặc thông tin đăng nhập mã 6, chọn lại máy chủ và kiểm tra cấu hình phiên bản với đội vận hành.
 - Nếu sau 15 giây chưa rõ kết quả, chọn lại kênh và thử đăng nhập trước. Tránh bấm đăng ký liên tục. Nếu đăng nhập vẫn thất bại, đối chiếu trạng thái GameServer và JoinServer theo thời điểm, không lưu nội dung gói tin hoặc thông tin bí mật.
@@ -23,4 +23,4 @@ Bản sửa nhật ký máy chủ được bàn giao riêng cho đội vận hà
 - Chỉ xác nhận dùng chung tài khoản, lưu nhân vật và chơi chéo sau khi thử xong các bước thật. Khi báo lỗi ghi thời điểm, phiên bản, kênh, bước và thông báo đã che dữ liệu.
 
 4. Đã kiểm tra và giới hạn
-Đã mở tới đăng nhập và đăng ký trên Sub PK thật. Xem mục 4 trong DOC_CAP_NHAT.txt và KIEM_TRA/0_22. Chưa đăng nhập bằng tài khoản người chơi hoặc kiểm tra dữ liệu trên SQL thật. Các báo cáo 0.21 mô tả lần thử trước khi sửa mật khẩu tự điền.
+Đã mở tới đăng nhập và đăng ký trên Sub PK thật. Xem mục 4 trong DOC_CAP_NHAT.txt và KIEM_TRA/0_24. Chưa đăng nhập bằng tài khoản người chơi hoặc kiểm tra dữ liệu trên SQL thật. Các báo cáo 0.21 mô tả lần thử trước khi sửa mật khẩu tự điền.
