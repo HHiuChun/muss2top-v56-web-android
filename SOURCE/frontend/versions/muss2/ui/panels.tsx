@@ -19,6 +19,8 @@ import { nativeBoards, nativeCharacter, nativeFeatures as f, nativeExtras } from
 import { ExtraHud, MenuEntry, openExtra } from './extras';
 import { JEWELS, VIP_PLANS } from '../features/state';
 import { useIsMobile } from '@/controllers/interface/mobile';
+import { mobileDock } from './touch_layout';
+import { TouchMetals } from './touch_art';
 import { CombatPad } from './combat_pad';
 import { BossBoards, Stone } from './stone';
 import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex, snapCssPixel, pcRightColumns, portraitScale } from './layout';
@@ -191,7 +193,7 @@ export const NativeHud = observer(() => {
   const touch = useIsMobile();
   const ref=useRef<HTMLDivElement>(null);
   const factor=MuWindows.hudScale;
-  const {width}=useUiViewport();
+  const {width,height}=useUiViewport();
   const portrait = touch ? 1 : portraitScale(factor, f.compact);
   const inset = touch ? 0 : pcRightColumns(MuWindows.isOpen('inventory'),MuWindows.isOpen('character_info'),
     !!Merchant.npcShop || Economy.vaultOpen || Economy.mixOpen || Economy.tradeOpen || Economy.myShopOpen);
@@ -225,11 +227,22 @@ export const NativeHud = observer(() => {
   useLayoutEffect(()=>{
     const hud=ref.current?.closest<HTMLElement>('.hud');
     hud?.style.setProperty('--v56-scale',String(factor));
-    hud?.style.setProperty('--v56-dock',String(Math.min(factor,1.25)));
-    return ()=>{hud?.style.removeProperty('--v56-scale');hud?.style.removeProperty('--v56-dock');};
-  },[factor]);
+    const css=touch && hud ? getComputedStyle(hud) : null;
+    const inset=(edge:string)=>parseFloat(css?.getPropertyValue('--safe-'+edge) ?? '') || 0;
+    const dock=touch ? mobileDock(width-inset('l')-inset('r'),height,factor,10+54*bar+inset('t')+inset('b')) : null;
+    hud?.style.setProperty('--v56-dock',String(dock?.chrome ?? Math.min(factor,1.25)));
+    if(dock){
+      hud?.style.setProperty('--list-height',dock.listHeight+'px');
+      hud?.style.setProperty('--touch-bar',String(bar));
+      hud?.style.setProperty('--touch-pad',String(dock.pad));
+      hud?.style.setProperty('--stick-size',dock.stick+'px');
+    }
+    return ()=>{
+      for(const key of ['--v56-scale','--v56-dock','--touch-bar','--touch-pad','--list-height','--stick-size']) hud?.style.removeProperty(key);
+    };
+  },[factor,touch,width,height,bar]);
   return <div ref={ref} className="muss2-native-ui" data-layout={touch ? 'mobile' : 'pc'} style={{'--v56-scale':factor} as CSSProperties}>
-  {touch && <CombatPad />}
+    {touch && <><TouchMetals /><CombatPad /></>}
     <SpellPreview /><SiegeHud /><Portrait />
     {touch && <><QuickControls /><nav className="native-shortcuts" onPointerDown={e => e.stopPropagation()}><MenuEntry /><button onClick={() => { nativeExtras.open(null); f.open('calendar'); }}>Lịch sự kiện</button></nav></>}
     <ExtraHud />

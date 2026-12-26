@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web PC 0.27.0
+# Muss2.top V56 · Client PC và Web Mobi 0.30.0
 
-[**Bản thử 0.27.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.27.0) · **muss2v270001**
+[**Bản thử 0.30.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.30.0) · **muss2v300001**
 
 ## Client PC Windows V56
 
@@ -8,16 +8,16 @@
 
 Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi chọn **VÀO GAME**. Giữ Main.exe, VaoGame.exe và Data cùng cấp. Bản Windows có HUD V56 và Nâng Sao V2.1.
 
-## Web PC dành cho dev
+## Web Mobi và Web PC dành cho dev
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.26.0 | [Gói cập nhật · 35.0 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CAP_NHAT_TU_0_26.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CAP_NHAT_TU_0_26.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.25 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 963 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.27.0, 0.28.0 hoặc 0.29.0 | [Gói cập nhật · 12.1 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CAP_NHAT_TU_0_27.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CAP_NHAT_TU_0_27.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.26 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 971 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Bản 0.27 chỉnh chữ và chân dung theo HUD V56, sửa bộ lọc tóc Dark Lord, căn nhịp hiệu ứng và ánh sáng Classic trên Web PC. Giữ bố cục và điều khiển web mobi.
+Web mobi dùng cần tám hướng và các nút bạc cổ theo logo Muss2.top. Giữ Đánh một giây để đánh tiếp, chạm Nhặt khi ở gần vật phẩm, giữ ô kỹ năng để gán lại. Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong KIEM_TRA/0_30 của gói tải.
 
-[Hướng dẫn thử 116 skill và cập nhật](DOC_CAP_NHAT.txt). Xem ảnh và kết quả trong KIEM_TRA/0_27 của gói tải. Đã thử đến màn hình đăng nhập và đăng ký Sub PK. Dev cần nghiệm thu bằng nhân vật thật. Chưa đối chiếu từng khung hình với V56 trên Windows.
+Đã đồng bộ tên phiên bản, kiểm tra tên đường dẫn của ba mẫu cánh và đối chiếu lại thứ tự xử lý gói tin. Giữ bố cục và cách điều khiển Web PC. Đã thử đến màn hình đăng nhập Sub PK trên trình duyệt. Dev cần nghiệm thu bằng tài khoản thử và điện thoại thật.
 
 ## Đăng ký và thử chung với PC
 
@@ -28,7 +28,7 @@ Chọn **Web PC → Vào máy chủ → Sub PK → Đăng ký**. Chỉ dùng tà
 ## Chạy thử bộ đầy đủ
 
 1. Giải nén vào thư mục trống, đường dẫn ngắn. Mở **CHAY_WEB.cmd** và giữ cửa sổ này mở.
-2. Mở [Web PC trên máy chạy](http://127.0.0.1:57080/choi.html?mobile=0) bằng Chrome hoặc Edge. Chọn **Thử Lorencia** hoặc **Vào máy chủ → Sub PK**.
+2. Mở [Web Mobi](http://127.0.0.1:57080/choi.html?mobile=1) hoặc [Web PC trên máy chạy](http://127.0.0.1:57080/choi.html?mobile=0) bằng Chrome hoặc Edge. Chọn **Thử Lorencia** hoặc **Vào máy chủ → Sub PK**.
 3. Trong game, mở **U → Cấu hình → Auto VIP và sự kiện** để xem Moss, Tích nạp và Công Thành Mini. Các ảnh dùng nhân vật mẫu nằm trong thư mục **KIEM_TRA** của ZIP.
 4. Xem [hướng dẫn triển khai và quay lại bản cũ](HUONG_DAN_CHO_DEV.txt), [chuẩn bị mã nguồn](SOURCE/readme.txt) và [danh sách nghiệm thu](NGHIEM_THU_TRONG_GAME.txt).
 

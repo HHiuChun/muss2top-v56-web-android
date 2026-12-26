@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { Minimap } from '@versions/shared/ui/hud/minimap';
 import { GameOptions } from '@/controllers/settings';
@@ -15,10 +16,14 @@ import { openExtra } from './extras';
 import { openNativeShop } from './shops';
 import { QuickIcon, type SymbolName } from './quick_icons';
 
-function useFolded(key: string) {
-  const [folded, set] = useState(() => {
-    try { return localStorage.getItem(key) === '1'; } catch { return false; }
+function useFolded(key: string, compact=false) {
+  const [preference, set] = useState<boolean|null>(() => {
+    try {
+      const saved=localStorage.getItem(key);
+      return saved===null ? null : saved==='1';
+    } catch { return null; }
   });
+  const folded=preference ?? compact;
   return [folded, () => {
     try { localStorage.setItem(key, folded ? '0' : '1'); } catch { /* session only */ }
     set(!folded);
@@ -86,7 +91,8 @@ const NpcButtons = observer(() => {
 
 const QuickList = observer(() => {
   const [npc, choose] = useState(false);
-  const [folded, toggle] = useFolded('muss2.quickListFolded');
+  const {height}=useUiViewport();
+  const [folded, toggle] = useFolded('muss2.quickListFolded',height<390);
   const show = (value: boolean) => { choose(value); if (folded) toggle(); };
   return <nav className="quick-list" aria-label="Sự kiện và NPC" onPointerDown={e => e.stopPropagation()}>
     <div className="quick-tabs">
@@ -96,7 +102,7 @@ const QuickList = observer(() => {
         <QuickIcon name={folded ? 'down' : 'up'} />
       </button>
     </div>
-    {!folded && (npc ? <NpcButtons /> : <EventButtons />)}
+    {!folded && <div key={npc?1:0} className="quick-body">{npc ? <NpcButtons /> : <EventButtons />}</div>}
   </nav>;
 });
 
@@ -135,7 +141,8 @@ const features: Tool[] = [
 ];
 
 const QuickMenu = observer(() => {
-  const [folded, toggle] = useFolded('muss2.toolsFolded');
+  const {width,height}=useUiViewport();
+  const [folded, toggle] = useFolded('muss2.toolsFolded',height<350 || width<380);
   const [opened, set] = useState(false);
   useEffect(() => {
     if (!opened) return;

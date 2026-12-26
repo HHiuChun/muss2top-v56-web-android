@@ -52,7 +52,7 @@ export const DEFAULT_VERSION_ID: GameVersionId = 'season6';
 export const VERSION_REGISTRY: readonly VersionEntry[] = [
   {
     id: 'muss2',
-    label: 'MUSS2.TOP Web',
+    label: 'Muss2.top',
     listTag: 'MUSS2',
     load: () => import('./muss2'),
     loadUi: () => import('./muss2/ui'),

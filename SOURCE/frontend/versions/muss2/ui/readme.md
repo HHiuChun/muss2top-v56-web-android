@@ -25,7 +25,7 @@ displaying up to ten native party rows. Server-triggered refine, Loa and Buff pa
 the same store; no incoming open instruction automatically performs a purchase or craft.
 Native configuration text catalogs are under `public/muss2`; donation defaults to disabled
 until the operator supplies verified bank details. Credits remain the original window.
-On touch screens, touch_walk.tsx scales the Takumi pad (android_main.cpp:2267) and owns one pointer until release or suspension. The active world receives its direction through touchWalk. The same path and stop rules apply to both keyboard and touch. Desktop controls are unchanged.
+On Web Mobi, touch_walk.tsx owns one pointer until release or suspension. The eight directions use the 27 degree boundary in Takumi's android_main.cpp SnapVirtualJoystickOctant. Touch can start on the arrows or the centre and move past the rim. A second finger can still use the battle controls. A tap completed before the first rendered frame survives until the next frame. Cancel, rotation, blur and page suspension always clear movement immediately. The active world receives its direction through touchWalk. The same path and stop rules apply to both keyboard and touch. Desktop controls are unchanged.
 
 The login view displays pending and refusal messages. If the same login socket is
 unanswered for 15 seconds the view closes it and offers channel selection. It never replays
@@ -72,10 +72,12 @@ The two collapse preferences are local to the browser, independent of the HUD sc
 
 ## In-world controls
 
-The lower-left joystick uses the existing eight-way movement path. A tap on Attack
+The touch HUD mounts one set of SVG definitions from touch_art.tsx. The control rims, compass and quick_icons.tsx use the dark recesses, warm grey highlights and polished silver studs of the Muss2.top logo over the V56 Party stone. Skill pictures, unread mail and event status keep their own colours. Keep decorations out of hit testing. The existing buttons own the touch bounds, accessibility labels, hotkeys and active state. The joystick translates only the small centre boss. Check inactive, held, assigned and cooldown states at physical phone size.
+
+The lower-left joystick uses the existing eight-way movement path. The joystick, loot, target and attack controls scale together with a minimum size on phones. The mobile belt, event list and top buttons reserve the safe insets. On short screens the list starts folded unless the player chose a state. Test both orientations with portrait widths down to 320 and landscape heights down to 320. A tap on Attack
 commits one regular swing. Holding it for one second continues against that monster.
 Tap again or walk to release. The target button cycles monsters within ten tiles.
-The hand appears for a visible drop in the same range and order as Space.
+The coin pouch appears for a visible drop in the same range and order as Space.
 Three per-character slots use the existing mobile skill storage. Tap an empty slot
 or hold a filled one to assign learned skills. Digit bindings are independent.
 Auto and its gear use MU Helper, including its server status and safe-zone rules.

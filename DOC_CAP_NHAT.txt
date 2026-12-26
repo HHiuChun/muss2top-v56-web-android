@@ -1,31 +1,35 @@
-﻿Muss2.top | Web PC 0.27.0 | muss2v270001
+﻿Muss2.top | Web Mobi 0.30.0 | muss2v300001
 
-1. Triển khai và quay lui
+Gói cập nhật dùng cho bản web 0.27.0, 0.28.0 hoặc 0.29.0. Với bản cũ hơn hoặc máy mới, dùng bộ đầy đủ 0.30.0. Chỉ giao diện cảm ứng nhận bộ nút bạc cổ. Bản PC giữ giao diện V56. Ảnh before trong KIEM_TRA là 0.29, ảnh live là 0.30.
 
-- Kiểm tra /build.json trước khi chọn gói. Từ 0.26.0 (muss2v260001), dùng gói CAP_NHAT_TU_0_26. Các bản cũ hơn, kể cả 0.23.0, hoặc cài mới dùng bộ CHO_DEV đầy đủ.
-- Đối chiếu SHA-256 trước khi giải nén. Giữ bản đang chạy và cấu hình riêng của VPS. Giải nén ra thư mục riêng ngoài thư mục public.
-- Nếu nâng từ 0.26, trên bản sao thử nghiệm thay cả thư mục dist\assets. Chép đè dist\index.html và dist\build.json. Giữ nguyên các tài nguyên còn lại, client-reference, runtime và cấu hình riêng.
-- Với bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt. Chuyển thiết lập riêng của máy đang chạy vào bản mới. Chỉ trỏ IIS vào IIS\site đã cấu hình. Tránh để lộ cấu hình, thư mục source, bản sao lưu, log, tài khoản và ZIP qua IIS.
-- Dựng lại từ SOURCE\frontend với GITHUB_SHA=muss2v270001 nếu cần. Giữ giấy phép và phần ghi công Ctrl+F8. Dùng cổng nội bộ để kiểm tra trước, xác nhận /build.json trả về muss2v270001, rồi chuyển proxy và làm mới cache HTML. Quay lui bằng cách chuyển về thư mục cũ và xác nhận mã bản dựng.
-- Bản đồ, dữ liệu SQL và thiết lập máy chủ giữ nguyên. Web mobi giữ luồng hiển thị và điều khiển cũ. Không có bản APK mới.
+1. Cách chơi
 
-2. Kiểm tra hình ảnh Web PC
+Chọn Web Mobi trên /choi.html?mobile=1. Chạm một trong tám hướng hoặc giữ rồi kéo cần bên trái. Rê về tâm hoặc nhấc tay để dừng. Có thể dùng ngón còn lại để chọn quái. Hướng thực tế đi theo camera và đường đi hợp lệ. Nút bốn hướng cạnh cần bật hoặc ẩn các nút.
+Chạm Đánh để ra một đòn, giữ một giây để đánh tiếp. Chạm lại hoặc di chuyển để ngừng. Chạm ô trống hoặc giữ ô đã có skill để gán lại. Nút Nhặt xuất hiện khi có vật phẩm ở gần. Auto giữ quy tắc của MU Helper.
+Ở màn hình thấp, danh sách có thể tự thu gọn nếu chưa lưu tùy chọn. Chạm Sự kiện hoặc NPC để mở và vuốt dọc bên dưới hàng tab. Mục Chức năng điều chỉnh kích thước giao diện. Nếu đã thu gọn điều khiển, chạm nút bốn hướng để mở lại.
 
-Đặt mức thu phóng của trình duyệt ở 100%, kiểm tra cả màn hình 125%, 150% và 200%. Dùng cùng độ phân giải, lớp, trang bị, vị trí, góc nhìn và thiết lập Classic khi đối chiếu V56. Tùy chọn thu phóng đã lưu của người chơi vẫn được áp dụng.
+2. Cảnh thử ngoại tuyến
 
-- Xem tên dài có sao, Level, Reset, FPS, MS ở góc trái. Tên co ngang khi thiếu chỗ. Thử các mức thu phóng HUD và chuyển màn hình. So sánh nét tóc trắng của chân dung với ảnh V56 trong thư mục kiểm tra. Dùng máy có Segoe UI để hạn chế sai khác phông.
-- Xem hai lớp tóc của Dark Lord khi xoay hoặc chạy. Có thể dùng /offline?version=MUSS2&list=off&mobile=0&map=86&class=darklord
-- Dùng Lightning trên mục tiêu đang chạy để kiểm tra tâm sáng. So sánh thời gian phai màu, xoay, chuyển khung ở trình duyệt 60 Hz và 144 Hz. Phần mô phỏng Classic theo nhịp 25 Hz, camera và điểm bám xương tiếp tục theo khung hình trình duyệt.
-- Trong game, bấm I, C lần lượt để mở hai bảng, rồi bấm I, C để đóng. Tâm cảnh chuyển sang phần còn trống. Kích thước nhân vật và giới hạn vùng bấm phải giữ ổn định.
-- Dùng mũi tên gập chân dung. Ở tỷ lệ mặc định, khung 340 × 144 chuyển thành 136 × 144, giữ mặt 90 × 90. Nút VIP | ★ mở cùng một bảng ở cả hai chế độ. Các cửa sổ khác vẫn co theo tùy chọn giao diện.
-- Mở các đường dẫn dưới tên miền thử để xem hiệu ứng ngoại tuyến. Dùng nút mũi tên để chuyển trang. Tham số skill chỉ chọn trang, bấm tên skill để xem. Dùng đúng lớp khi đối chiếu tư thế và vũ khí.
+/offline?version=MUSS2&list=off&mobile=1&class=darkwizard&practice=1
 
-/offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=1
-/offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=3
-/offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=11
-/offline?version=MUSS2&list=off&mobile=0&map=0&class=summoner&fxpreview=1&skill=215
-/offline?version=MUSS2&list=off&mobile=0&map=0&class=ragefighter&fxpreview=1&skill=260
+Cảnh thử gồm ba mục tiêu, vật phẩm mẫu và sáu skill. Không cộng vật phẩm, sát thương hoặc phần thưởng vào tài khoản.
 
-3. Phạm vi
+3. Cập nhật cho dev
 
-Xem KIEM_TRA/0_27. Thanh thử gồm 116 mục từ bảy lớp nhân vật và nhóm dùng chung. Chế độ thử chỉ gọi phần hiển thị, không cấp skill, đổi trang bị hay gửi lệnh chiến đấu. Một số hiệu ứng cần mục tiêu, thú cưỡi hoặc sự kiện máy chủ tương ứng. Thử đăng nhập và đăng ký chỉ đến màn hình nhập thông tin trên Sub PK. Dev cần kiểm tra bằng nhân vật thật trước khi vận hành chính thức. Chưa có kết quả đối chiếu trùng từng điểm ảnh với Windows.
+Kiểm tra SHA-256 trước khi giải nén. Với bộ đầy đủ, xem DOC_TRUOC_CHO_DEV.txt. Các bước thay tệp sau chỉ dùng cho gói cập nhật. Giữ bộ đang chạy để quay lui. Trên bản sao 0.27.0, 0.28.0 hoặc 0.29.0, thay thư mục dist\assets bằng thư mục trong ZIP rồi cập nhật dist\index.html và dist\build.json. Các tệp SOURCE\frontend dùng để đồng bộ mã nguồn. Giữ nguyên tài nguyên game, client-reference, cấu hình riêng và runtime. Chỉ trỏ IIS đến thư mục site đã cấu hình. Giữ phần ghi công Ctrl+F8.
+Dùng /build.json xác nhận muss2v300001. Mở cả /choi.html?mobile=1 và /choi.html?mobile=0, kiểm tra cache HTML và thử máy thật trước khi đổi proxy. Quay lui bằng cách chuyển về bộ cũ. Bản này không đổi APK, SQL, GS hoặc DS.
+
+4. Phạm vi kiểm tra
+
+Xem KIEM_TRA/0_30. Kiểm tra bố cục, xoay máy, cả tám hướng, chạm hai ngón, hủy thao tác, chiến đấu và Auto bằng trình duyệt Edge giả lập cảm ứng. Đã kiểm tra đến màn hình đăng nhập Sub PK. Chưa sử dụng tài khoản thật hay thử trên điện thoại vật lý.
+
+
+5. Ba lỗi đã xử lý
+
+- Cánh mini dùng tên Item/Ingameshop trong kho chung. Bộ phân giải đường dẫn vẫn chọn đúng Item/ingameshop trong kho riêng Muss2.top. Tệp hình và mẫu cánh của PC giữ nguyên.
+- Nhãn đăng ký phiên bản trùng tên hiển thị Muss2.top. Mã danh sách máy chủ vẫn là MUSS2.
+- Kiểm tra 268 hàm xử lý của 225 loại sự kiện, đối chiếu 28 hàm đã thay đổi tại đúng vị trí và kiểm tra lại cả hai mốc cũ. Không sửa trình xử lý mạng khi chạy game.
+
+Xem KIEM_TRA/0_30/verification.json để biết phạm vi kiểm tra. Các gói trên GitHub không cần dùng địa chỉ đường hầm thử. Khi cập nhật cần kiểm tra HTTPS, WebSocket và dung lượng tải trên máy chủ triển khai.
+
+So sánh HUD ở 1280 x 720 trên web PC 0.27, 0.29 và 0.30 cho kết quả trùng khớp 7 lớp khi mở rộng và 3 lớp khi thu gọn. Số FPS và nền cảnh thay đổi theo thời gian không thuộc phần so sánh. Xem KIEM_TRA/0_30/pc-compare.json.

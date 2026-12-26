@@ -8,19 +8,19 @@
   }
   .quick-list, .quick-tools, .quick-grid {
     position:fixed; pointer-events:auto; user-select:none;
-    transform:scale(var(--v56-dock,1)); color:#f4e6c9;
+    transform:scale(var(--v56-dock,1)); color:#eeebe9;
     font:600 12px/16px 'V56 UI',sans-serif; text-shadow:1px 1px 2px black;
     button {
       min-width:0; padding:0; box-sizing:border-box; text-shadow:inherit;
       border:1px solid transparent; background:none; color:inherit;
       touch-action:manipulation; overflow-wrap:anywhere;
-      &:hover, &:focus-visible { color:#fff1bb; background-color:#93682860; border-color:#c19654; }
+      &:hover, &:focus-visible { color:#fffefd; background-color:#88848460; border-color:#bbb6b1; }
       &:active { box-shadow:inset 0 2px 6px black; }
     }
     svg { display:block; margin:auto; pointer-events:none; filter:drop-shadow(0 1px 1px black); }
   }
   .quick-list, .quick-grid {
-    background:linear-gradient(#191714e6,#090908c9); border:1px solid #877559;
+    background:linear-gradient(#191714e6,#090908c9); border:1px solid #847f7b;
     box-shadow:0 0 0 1px #191612, inset 0 0 0 2px #100f0e,0 3px 8px #0006;
     border-radius:4px; padding:3px;
   }
@@ -32,7 +32,7 @@
       min-height:28px; background:#111 url('/muss2/party_skin.png') 83.843% 0 / 948.148% 1765.517% no-repeat;
       &:hover, &:focus-visible { background-position-y:6.004%; }
       &:active { background-position-y:12.008%; }
-      &[aria-pressed=true] { color:#ffda76; box-shadow:inset 0 -2px #ac803b; }
+      &[aria-pressed=true] { color:#fffaf4; box-shadow:inset 0 -2px #c3bdb9; }
       svg { width:16px; }
     }
     .quick-links { grid-template-columns:repeat(3,1fr); font-size:11px; margin-top:1px; }
@@ -45,21 +45,29 @@
       &[data-active=true] small { color:#90f883; }
     }
     p { margin:6px; font-weight:400; }
-    .quick-nearby { max-height:132px; overflow:auto; scrollbar-width:thin; scrollbar-color:#937854 #161512; overscroll-behavior:contain; }
+    .quick-nearby { max-height:132px; overflow:auto; scrollbar-width:thin; scrollbar-color:#98918d #161512; overscroll-behavior:contain; }
   }
   .quick-tools, .quick-grid {
     display:grid; gap:5px;
     button {
       position:relative; display:grid; place-content:center; align-items:center;
-      border:1px solid #ad9a72; color:#f0d293;
-      box-shadow:0 0 0 1px #100e0b, inset 0 0 0 2px #494237,inset 0 0 0 3px #16120f,0 2px 4px #0007;
-      background:radial-gradient(ellipse at top,#4b4033,#1a1714 62%,#14120f);
-      &:hover, &:focus-visible, &[aria-expanded=true] {
-        background:radial-gradient(ellipse at top,#91632d,#352111 72%); color:#fff2b2;
-        border-color:#ffda82;
+      border:1px solid #0a0908; border-radius:3px;
+      background:linear-gradient(135deg,#6e6967,#f4f3ef 12%,#777575 23%,#272627 43%,#a29e9b 76%,#474444 86%,#d6d3cf);
+      box-shadow:0 1px 3px #000b;
+      &::before {
+        content:''; position:absolute; inset:1px; pointer-events:none; border:1px solid #100e0e; border-radius:2px;
+        background:linear-gradient(145deg,#15131352,#070605b0),
+          #171513 url('/muss2/party_skin.png') 0 70% / 415% auto;
+        box-shadow:inset 0 0 0 1px #7e7b79,inset 0 0 7px 3px #000;
       }
-      &:active { background:#171410; }
-      i { position:absolute; top:1px; right:2px; width:7px; height:7px; background:#f44; border:1px solid #ffc676; border-radius:50%; }
+      &:nth-child(even)::before { background-position:0 0,0 13%; }
+      .touch-icon, span { position:relative; pointer-events:none; }
+      .touch-icon { width:26px; height:26px; filter:drop-shadow(0 1px 1px #000); }
+      &:focus-visible, &[aria-expanded=true] { border-color:#eeeae9; filter:brightness(1.28); }
+      @media(hover:hover) { &:hover { border-color:#cbc8c5; filter:brightness(1.22); } }
+      &:active { filter:brightness(1.45); }
+      &:active .touch-icon { transform:translateY(1px); }
+      i { position:absolute; top:1px; right:2px; width:7px; height:7px; background:#f44; border:1px solid #eee8e1; border-radius:50%; }
     }
   }
   .quick-tools {
@@ -67,16 +75,15 @@
     grid-template-columns:repeat(4,38px);
     &[data-map=false] { right:12px; }
     &[data-folded=true] { grid-template-columns:repeat(2,38px); }
-    button { border-radius:50%; height:38px; }
-    [data-tool=gift], [data-tool=shop] { color:#ffc679; }
-    [data-tool=mail], [data-tool=move] { color:#bde1ee; }
+    button { height:38px; }
   }
   .quick-grid {
     bottom:calc(72px * var(--v56-scale,1)); left:50%; z-index:35;
     transform:translateX(-50%) scale(var(--v56-dock,1)); transform-origin:center bottom;
     grid-template-columns:repeat(6,78px); padding:6px; background-color:#0f0e0d;
-    button { gap:4px; min-height:58px; border-radius:4px; padding:6px 3px; }
-    span { font-size:12px; color:#ffedcd; }
+    background:linear-gradient(#090809aa,#0a0908e0),#161514 url('/muss2/party_skin.png') 0 45% / 420% auto;
+    button { gap:4px; min-height:58px; padding:6px 3px; .touch-icon { width:22px; height:22px; } }
+    span { font-size:12px; color:#eeeae6; }
   }
   &:has(.spell-preview) .quick-tools { top:58px; }
   &:has(.cs-battle) .quick-tools { right:calc(214px + 170px * var(--v56-dock,1)); }

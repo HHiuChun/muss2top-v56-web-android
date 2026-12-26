@@ -21,21 +21,12 @@ import { MobileControls } from '@versions/shared/ui/hud/mobile_controls';
 import { castSkill } from '@versions/shared/ui/hud/mobile_controls/skillPad';
 import { nativeExtras, nativeFeatures, nativeShops } from '../features/net';
 import { clearPracticeDrop, isPractice } from '../features/practice';
+import { TouchFrame } from './touch_art';
 import { QuickIcon } from './quick_icons';
 import { TouchWalk } from './touch_walk';
 import { padTargets, padAttack, endPadAttack } from './combat_actions';
 
 export const WebTouchMenu = observer(() => <MobileControls customSkills />);
-
-const keys = {
-  sword:'M4 21l6-6m-5-4 8 8m-5-6L17 3l5-1-1 5-10 9m-8 2 3 3',
-  target:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 1v6m0 10v6M1 12h6m10 0h6m-12 0h2',
-  hand:'M6 13V6a1.7 1.7 0 0 1 3.4 0v5-7.5a1.7 1.7 0 0 1 3.4 0V11 5a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v7q0 7-7 7c-4 0-5-1-7-4l-3-5q-1-3 2-2l3 3',
-  stop:'M5 5h14v14H5z', play:'M6 3l14 9-14 9Z',
-  plus:'M12 5v14M5 12h14',
-  pad:'M5 6h14c3 0 5 14 2 14l-5-4H8l-5 4C0 20 2 6 5 6zM5 11h5m-2.5-2.5v5m7-1.5h1m2-2h1',
-};
-const Glyph = observer(({name}:{name:keyof typeof keys}) => <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill={name==='stop'||name==='play'?'currentColor':'none'}><path d={keys[name]}/></svg>);
 
 /** A held pointer produces exactly one action. Neither cancellation nor a synthetic click can fire a second one. */
 const Press = observer(({name,css,active,tap,hold,delay=550,children}:{
@@ -78,7 +69,7 @@ const Press = observer(({name,css,active,tap,hold,delay=550,children}:{
       if(p?.id!==e.pointerId)return;
       cancel();
       if(!p.held)tap();
-    }}>{children}</button>;
+    }}><TouchFrame name={css==='pad-attack'?'blade':'rim'}/>{children}</button>;
 });
 
 const skillName=(n:number)=>skillDefinition(n)?.name || 'Kỹ năng '+n;
@@ -95,7 +86,7 @@ const Slot = observer(({index,pick,fire}:{index:number;pick:()=>void;fire:(n:num
   },[n]);
   return <Press css={'pad-slot slot-'+index} active={n>=0 && n===HeroSkills.currentSkill}
     name={n<0?'Gán kỹ năng ô '+(index+1):skillName(n)+' · Giữ để đổi'} tap={()=>n<0?pick():fire(n)} hold={pick}>
-    {n<0?<Glyph name="plus"/>:<SkillIcon number={n} disabled={!skills.requirementsMet(n)}/>}
+    {n<0?<QuickIcon name="plus"/>:<SkillIcon number={n} disabled={!skills.requirementsMet(n)}/>}
     <span className="pad-delay" ref={sweep}/><b>{index+1}</b>
   </Press>;
 });
@@ -246,22 +237,22 @@ const ActionPad = observer(({world}:{world:World})=>{
     {slot<0 && <TouchWalk />}
     <nav className="battle-wheel" aria-label="Chiến đấu" onPointerDown={e=>e.stopPropagation()}>
       {targetName && <div className="pad-lock" title={targetName}>{targetName}</div>}
-      <button className="pad-target" aria-label="Chọn quái gần nhất" title="Chọn quái · Bấm tiếp để đổi mục tiêu" onClick={nextTarget}><Glyph name="target"/></button>
+      <button className="pad-target" aria-label="Chọn quái gần nhất" title="Chọn quái · Bấm tiếp để đổi mục tiêu" onClick={nextTarget}><TouchFrame name="rim"/><QuickIcon name="target"/></button>
       <Press name={repeating?'Dừng đánh liên tục':'Đánh quái · Giữ 1 giây để đánh liên tục'} css="pad-attack" active={repeating}
         tap={()=>attack(false)} hold={()=>attack(true)} delay={1000}>
-        <Glyph name={repeating?'stop':'sword'}/><span>{repeating?'Dừng':'Đánh'}</span>
+        <QuickIcon name={repeating?'stop':'sword'}/><span>{repeating?'Dừng':'Đánh'}</span>
       </Press>
       {Array.from({length:MOBILE_SKILL_SLOTS},(_,i)=>
         <Slot key={i} index={i} pick={()=>{stop();choose(i);}} fire={cast}/>)}
     </nav>
     <div className="battle-auto" onPointerDown={e=>e.stopPropagation()}>
-      <button title="Cài đặt Auto" aria-label="Cài đặt Auto" onClick={()=>toggleMuHelperWindow()}><QuickIcon name="settings"/></button>
+      <button title="Cài đặt Auto" aria-label="Cài đặt Auto" onClick={()=>toggleMuHelperWindow()}/>
       <button className="pad-auto" aria-label={active?'Dừng Auto':'Bật Auto'} aria-pressed={active}
         onClick={()=>{if(!active && peaceful())notify('Ra khỏi vùng an toàn để bật Auto.'); MuHelper.toggleMuHelper();}}>
-        <Glyph name={active?'stop':'play'}/>{active?'Dừng':'Auto'}</button>
+        <QuickIcon name={active?'stop':'play'}/>{active?'Dừng':'Auto'}</button>
     </div>
     {loot && <button className="pad-loot" aria-label="Nhặt đồ" title={'Nhặt '+loot}
-      onPointerDown={e=>e.stopPropagation()} onClick={pickup}><Glyph name="hand"/>Nhặt</button>}
+      onPointerDown={e=>e.stopPropagation()} onClick={pickup}><TouchFrame name="rim"/><QuickIcon name="loot"/>Nhặt</button>}
     {notice && <div className="pad-notice" role="status">{notice}</div>}
     {slot>=0 && <Assignment slot={slot} choose={choose} close={()=>choose(-1)}/>}
   </>;
@@ -280,7 +271,7 @@ export const CombatPad = observer(()=>{
       aria-pressed={visible} onPointerDown={e=>e.stopPropagation()} onClick={()=>{
         try { localStorage.setItem('muss2.controls',visible?'0':'1'); } catch { /* session only */ }
         setVisible(!visible);
-      }}><Glyph name="pad"/></button>
+      }}><TouchFrame name="rim"/><QuickIcon name="pad"/></button>
     {visible && <ActionPad world={world} key={Hero.name}/>}
   </>;
 });
