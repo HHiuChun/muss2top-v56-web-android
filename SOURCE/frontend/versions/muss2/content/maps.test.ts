@@ -10,6 +10,14 @@ it('registers the native world folders and exact tile slots without borrowing an
 import { pcLoginMap, pcLoginCamera, pcLoginRider } from './login';
 import { assetUrl, hasAsset } from '@/controllers/assets/resolveUrlToDataFolder';
 import { nativeData } from '../data';
+it('clamps native hair sheets with the desktop-only PC sampler',()=>{
+ const art=nativeData.classicArt;
+ for(const file of ['hair_r.jpg','HQhair_R','iui06.OZJ','player/hair_R.webp']){
+   expect(art?.nearestClamp?.(file)).toBe(true);
+ }
+ for(const other of ['hair_r_2','iui07','wing01','headhair']) expect(art?.nearestClamp?.(other)).toBe(false);
+ expect(art?.spriteHz).toBe(25);
+});
 it('attenuates overlapping hair layers without dimming capes or castle lighting', () => {
  const gain = nativeData.classicArt?.additiveGain;
  expect(gain?.('player/HQhair_R')).toBe(.2);

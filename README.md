@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web PC 0.26.0
+# Muss2.top V56 · Client PC và Web PC 0.27.0
 
-[**Bản thử 0.26.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.26.0) · **muss2v260001**
+[**Bản thử 0.27.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.27.0) · **muss2v270001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.25.0 | [Gói cập nhật · 34.7 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CAP_NHAT_TU_0_25.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CAP_NHAT_TU_0_25.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.24 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 932 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.26.0 | [Gói cập nhật · 35.0 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CAP_NHAT_TU_0_26.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CAP_NHAT_TU_0_26.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.25 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 963 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.27.0/MUSS2TOP_WEB_PC_V56_0_27_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Bản 0.26 giữ chiều cao khung chân dung khi gập, căn tâm cảnh theo các bảng nhân vật và hành trang, chỉnh nhịp ánh sáng Classic 25 Hz và chuyển động khói của Poison, Power Wave và Twister.
+Bản 0.27 chỉnh chữ và chân dung theo HUD V56, sửa bộ lọc tóc Dark Lord, căn nhịp hiệu ứng và ánh sáng Classic trên Web PC. Giữ bố cục và điều khiển web mobi.
 
-[Hướng dẫn thử 116 skill và cập nhật](DOC_CAP_NHAT.txt). Xem ảnh và kết quả trong KIEM_TRA/0_26 của gói tải. Đã thử đến màn hình đăng nhập và đăng ký Sub PK. Dev cần nghiệm thu bằng nhân vật thật. Chưa đối chiếu từng khung hình với V56 trên Windows.
+[Hướng dẫn thử 116 skill và cập nhật](DOC_CAP_NHAT.txt). Xem ảnh và kết quả trong KIEM_TRA/0_27 của gói tải. Đã thử đến màn hình đăng nhập và đăng ký Sub PK. Dev cần nghiệm thu bằng nhân vật thật. Chưa đối chiếu từng khung hình với V56 trên Windows.
 
 ## Đăng ký và thử chung với PC
 

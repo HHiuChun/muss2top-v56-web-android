@@ -27,6 +27,7 @@ import {
   type Scene,
   type Texture,
 } from '../render/babylon/exports';
+import { visualAge, visualRate } from './visualClock';
 import { angleMatrixQuaternion } from '../render/renderAngles';
 import { MeshPasses, type MeshPassSet } from '../render/meshPasses';
 import { clampAlpha } from './clampAlpha';
@@ -442,7 +443,8 @@ export function spawnModel(scene: Scene, at: Vector3, opts: ModelOptions): Model
   let loaded: LoadedModel | null = null;
   let scrolledV: Texture | null = null;
   let disposed = false;
-  let t = 0;
+  const hz=visualRate(seconds);
+  let elapsed=0, previous=-1;
 
   /** Put the bright meshes on step `key`'s material, tinted (r, g, b). A scroll moves the shared sheet under it. */
   const setStep = (key: number, r: number, g: number, b: number): void => {
@@ -651,9 +653,12 @@ export function spawnModel(scene: Scene, at: Vector3, opts: ModelOptions): Model
   if (heroSkill) heroSkillsLive++;
   const handle = live.push({
     update(dt) {
-      t += dt;
-      const p = t / seconds;
-      if (p >= 1 || opts.until?.()) return false;
+      elapsed+=dt;
+      if (elapsed >= seconds || opts.until?.()) return false;
+      const t=visualAge(elapsed,hz);
+      const p=t/seconds;
+      const advance=hz ? t-Math.max(0,previous) : dt;
+      previous=t;
       source(tmp);
       node.position.set(tmp.x, tmp.y + height + rise * t, tmp.z);
       const gp = growUntil < 1 ? Math.min(1, p / growUntil) : p;
@@ -675,7 +680,7 @@ export function spawnModel(scene: Scene, at: Vector3, opts: ModelOptions): Model
         cp.node.scaling.setAll((node.scaling.x * cp.scale) / (opts.scale ?? 1));
       }
       if (opts.rotate) opts.rotate(node.rotation);
-      else if (spin) node.rotation.y += spin * dt;
+      else if (spin) node.rotation.y += spin * advance;
       if (scrolledV) scrolledV.vOffset = opts.scrollV!.at(fxNow());
       if (opts.aim && !opts.rotate) {
         const dx = tmp.x - prevX;
@@ -689,7 +694,7 @@ export function spawnModel(scene: Scene, at: Vector3, opts: ModelOptions): Model
       for (const m of sheetMats) if (!m.diffuseTexture) vis = 0;
       // The sheet is shared, so `scrollU` runs off the effects clock, the same for every user (as joint.ts's thunder);
       // `uvScroll` steps once a tick off this spawn's life.
-      const u = uvScroll ? (opts.uvStart ?? 0) + uvScroll * Math.floor(t / TICK) : fxNow() * scrollU;
+      const u = uvScroll ? (opts.uvStart ?? 0) + uvScroll * Math.floor(t / TICK + (hz ? 1e-7 : 0)) : fxNow() * scrollU;
       for (const m of scrollMats) {
         const sheet = m.diffuseTexture as Texture | null;
         if (!sheet) continue;

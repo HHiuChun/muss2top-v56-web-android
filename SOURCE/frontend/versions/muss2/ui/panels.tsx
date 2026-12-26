@@ -6,6 +6,7 @@ import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { useLayoutEffect,useRef } from 'react';
 import { SiegeHud } from './siege';
 import { SpellPreview } from './spell_preview';
+import { PortraitPaint, PortraitInk } from './portrait_paint';
 import { PcTrim } from './pc_windows';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { observer } from 'mobx-react-lite';
@@ -32,18 +33,20 @@ const format = (n: number) => n.toLocaleString('vi-VN');
 const bonus = (rank: number) => rank ? rank + Math.floor((rank - 1) / 5) : 0;
 const stars = (rank: number) => rank ? '★'.repeat((rank - 1) % 5 + 1) : '0 sao';
 const Atlas = observer(function Atlas({ x, y, sw, sh, width, height, style }: { x: number; y: number; sw: number; sh: number; width: number; height: number; style?: CSSProperties }) {
+  const touch=useIsMobile();
   return <div style={{ width, height, overflow: 'hidden', position: 'absolute', pointerEvents: 'none', ...style }}>
     <img alt="" draggable={false} src="./muss2/hud.png" style={{ position: 'absolute', maxWidth: 'none', width: 1024 * width / sw, height: 1024 * height / sh, left: -x * width / sw, top: -y * height / sh }} />
+    {!touch && <PortraitPaint x={x} y={y} sw={sw} sh={sh}/>}
   </div>;
 });
 
-const Fps = observer(function Fps() {
+const Fps = observer(function Fps({desktop=false}:{desktop?:boolean}) {
   const [fps, setFps] = useState(() => Math.round(framePacer.fps));
   useEffect(() => {
-    const timer = window.setInterval(() => setFps(Math.round(framePacer.fps)), 500);
+    const timer = window.setInterval(() => setFps(Math.round(framePacer.fps)), desktop ? 250 : 500);
     return () => window.clearInterval(timer);
-  }, []);
-  return <span className="hero-fps">FPS: {fps}</span>;
+  }, [desktop]);
+  return <span className="hero-fps">{desktop?<PortraitInk row={112} width={112} height={52} text={'FPS: '+fps}/>:<>FPS: {fps}</>}</span>;
 });
 
 const Portrait = observer(() => {
@@ -52,12 +55,17 @@ const Portrait = observer(() => {
   return <div className={'muss2-portrait' + (f.compact ? ' compact' : '')} onPointerDown={e => e.stopPropagation()}>
     <Atlas x={f.compact ? 688 : 0} y={0} sw={f.compact ? 272 : 680} sh={288} width={f.compact ? 136 : 340} height={144} />
     <Atlas x={192 * cls} y={368} sw={192} sh={192} width={90} height={90} style={touch ? {left:13,top:14} : {left:"var(--face-x,13px)",top:"var(--face-y,14px)"}} />
-    {!f.compact && <><span className="hero-name">{Hero.name} {f.star?.rank ? `| ${stars(f.star.rank)}` : ''}</span>
+    {!f.compact && (touch ? <><span className="hero-name">{Hero.name} {f.star?.rank ? `| ${stars(f.star.rank)}` : ''}</span>
       <span className="hero-level">Level: {Hero.level}</span><span className="hero-reset">Reset: {nativeCharacter.resets}</span>
-      <Fps /><span className="hero-ping">MS: {NetStats.roundTripMs === null ? '--' : Math.round(NetStats.roundTripMs)}</span></>}
+      <Fps /><span className="hero-ping">MS: {NetStats.roundTripMs === null ? '--' : Math.round(NetStats.roundTripMs)}</span></> : <>
+      <span className="hero-name"><PortraitInk row={0} width={376} height={56} text={Hero.name+(f.star?.rank?' | '+stars(f.star.rank):'')}/></span>
+      <span className="hero-level"><PortraitInk row={56} width={152} height={56} text={'Level: '+Hero.level}/></span>
+      <span className="hero-reset"><PortraitInk row={56} width={152} height={56} text={'Reset: '+nativeCharacter.resets}/></span>
+      <Fps desktop/><span className="hero-ping"><PortraitInk row={112} width={100} height={52} text={'MS: '+(NetStats.roundTripMs===null?'--':Math.round(NetStats.roundTripMs))}/></span>
+    </>)}
     {touch && <button className="portrait-benefits" title="Phúc lợi" aria-label="Mở Phúc lợi từ chân dung"
       onClick={() => openExtra(nativeExtras.panel === 'benefits' ? null : 'benefits')} />}
-    <button className="vip-star-entry" aria-label="VIP và Nâng Sao" onClick={() => { nativeExtras.open(null); f.open(f.panel === 'star' ? null : 'star'); }}>VIP | ★</button>
+    <button className="vip-star-entry" aria-label="VIP và Nâng Sao" onClick={() => { nativeExtras.open(null); f.open(f.panel === 'star' ? null : 'star'); }}>{touch?'VIP | ★':<PortraitInk row={164} width={192} height={48} text='VIP | ★'/>}</button>
     <button className="hud-fold" aria-label={f.compact ? 'Mở rộng HUD' : 'Thu gọn HUD'} onClick={() => runInAction(() => f.compact = !f.compact)} />
   </div>;
 });

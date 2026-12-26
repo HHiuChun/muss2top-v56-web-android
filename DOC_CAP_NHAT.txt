@@ -1,27 +1,31 @@
-﻿Muss2.top | Web PC 0.26.0 | muss2v260001
+﻿Muss2.top | Web PC 0.27.0 | muss2v270001
 
 1. Triển khai và quay lui
 
-- Kiểm tra /build.json trước khi chọn gói. Từ 0.25.0 (muss2v250001), dùng gói CAP_NHAT_TU_0_25. Các bản cũ hơn, kể cả 0.23.0, hoặc cài mới dùng bộ CHO_DEV đầy đủ.
+- Kiểm tra /build.json trước khi chọn gói. Từ 0.26.0 (muss2v260001), dùng gói CAP_NHAT_TU_0_26. Các bản cũ hơn, kể cả 0.23.0, hoặc cài mới dùng bộ CHO_DEV đầy đủ.
 - Đối chiếu SHA-256 trước khi giải nén. Giữ bản đang chạy và cấu hình riêng của VPS. Giải nén ra thư mục riêng ngoài thư mục public.
-- Nếu nâng từ 0.25, trên bản sao thử nghiệm thay cả thư mục dist\assets. Chép đè dist\index.html và dist\build.json. Giữ nguyên các tài nguyên còn lại, client-reference, runtime và cấu hình riêng.
+- Nếu nâng từ 0.26, trên bản sao thử nghiệm thay cả thư mục dist\assets. Chép đè dist\index.html và dist\build.json. Giữ nguyên các tài nguyên còn lại, client-reference, runtime và cấu hình riêng.
 - Với bộ đầy đủ, đọc DOC_TRUOC_CHO_DEV.txt. Chuyển thiết lập riêng của máy đang chạy vào bản mới. Chỉ trỏ IIS vào IIS\site đã cấu hình. Tránh để lộ cấu hình, thư mục source, bản sao lưu, log, tài khoản và ZIP qua IIS.
-- Dựng lại từ SOURCE\frontend với GITHUB_SHA=muss2v260001 nếu cần. Giữ giấy phép và phần ghi công Ctrl+F8. Dùng cổng nội bộ để kiểm tra trước, xác nhận /build.json trả về muss2v260001, rồi chuyển proxy và làm mới cache HTML. Quay lui bằng cách chuyển về thư mục cũ và xác nhận mã bản dựng.
+- Dựng lại từ SOURCE\frontend với GITHUB_SHA=muss2v270001 nếu cần. Giữ giấy phép và phần ghi công Ctrl+F8. Dùng cổng nội bộ để kiểm tra trước, xác nhận /build.json trả về muss2v270001, rồi chuyển proxy và làm mới cache HTML. Quay lui bằng cách chuyển về thư mục cũ và xác nhận mã bản dựng.
 - Bản đồ, dữ liệu SQL và thiết lập máy chủ giữ nguyên. Web mobi giữ luồng hiển thị và điều khiển cũ. Không có bản APK mới.
 
 2. Kiểm tra hình ảnh Web PC
 
 Đặt mức thu phóng của trình duyệt ở 100%, kiểm tra cả màn hình 125%, 150% và 200%. Dùng cùng độ phân giải, lớp, trang bị, vị trí, góc nhìn và thiết lập Classic khi đối chiếu V56. Tùy chọn thu phóng đã lưu của người chơi vẫn được áp dụng.
 
+- Xem tên dài có sao, Level, Reset, FPS, MS ở góc trái. Tên co ngang khi thiếu chỗ. Thử các mức thu phóng HUD và chuyển màn hình. So sánh nét tóc trắng của chân dung với ảnh V56 trong thư mục kiểm tra. Dùng máy có Segoe UI để hạn chế sai khác phông.
+- Xem hai lớp tóc của Dark Lord khi xoay hoặc chạy. Có thể dùng /offline?version=MUSS2&list=off&mobile=0&map=86&class=darklord
+- Dùng Lightning trên mục tiêu đang chạy để kiểm tra tâm sáng. So sánh thời gian phai màu, xoay, chuyển khung ở trình duyệt 60 Hz và 144 Hz. Phần mô phỏng Classic theo nhịp 25 Hz, camera và điểm bám xương tiếp tục theo khung hình trình duyệt.
 - Trong game, bấm I, C lần lượt để mở hai bảng, rồi bấm I, C để đóng. Tâm cảnh chuyển sang phần còn trống. Kích thước nhân vật và giới hạn vùng bấm phải giữ ổn định.
 - Dùng mũi tên gập chân dung. Ở tỷ lệ mặc định, khung 340 × 144 chuyển thành 136 × 144, giữ mặt 90 × 90. Nút VIP | ★ mở cùng một bảng ở cả hai chế độ. Các cửa sổ khác vẫn co theo tùy chọn giao diện.
 - Mở các đường dẫn dưới tên miền thử để xem hiệu ứng ngoại tuyến. Dùng nút mũi tên để chuyển trang. Tham số skill chỉ chọn trang, bấm tên skill để xem. Dùng đúng lớp khi đối chiếu tư thế và vũ khí.
 
 /offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=1
+/offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=3
 /offline?version=MUSS2&list=off&mobile=0&map=0&class=darkwizard&fxpreview=1&skill=11
 /offline?version=MUSS2&list=off&mobile=0&map=0&class=summoner&fxpreview=1&skill=215
 /offline?version=MUSS2&list=off&mobile=0&map=0&class=ragefighter&fxpreview=1&skill=260
 
 3. Phạm vi
 
-Xem KIEM_TRA/0_26. Thanh thử gồm 116 mục từ bảy lớp nhân vật và nhóm dùng chung. Chế độ thử chỉ gọi phần hiển thị, không cấp skill, đổi trang bị hay gửi lệnh chiến đấu. Một số hiệu ứng cần mục tiêu, thú cưỡi hoặc sự kiện máy chủ tương ứng. Thử đăng nhập và đăng ký chỉ đến màn hình nhập thông tin trên Sub PK. Dev cần kiểm tra bằng nhân vật thật trước khi vận hành chính thức. Chưa có kết quả đối chiếu trùng từng điểm ảnh với Windows.
+Xem KIEM_TRA/0_27. Thanh thử gồm 116 mục từ bảy lớp nhân vật và nhóm dùng chung. Chế độ thử chỉ gọi phần hiển thị, không cấp skill, đổi trang bị hay gửi lệnh chiến đấu. Một số hiệu ứng cần mục tiêu, thú cưỡi hoặc sự kiện máy chủ tương ứng. Thử đăng nhập và đăng ký chỉ đến màn hình nhập thông tin trên Sub PK. Dev cần kiểm tra bằng nhân vật thật trước khi vận hành chính thức. Chưa có kết quả đối chiếu trùng từng điểm ảnh với Windows.

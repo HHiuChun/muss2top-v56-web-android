@@ -7,6 +7,7 @@
  * Driven by: `effects.spawn('sprite', …)` from the skill table and anything
  * that wants a flash. Read by: nobody; it is fire-and-forget.
  */
+import { visualAge, visualRate } from './visualClock';
 import { Constants, Material, StandardMaterial, Vector3, type Scene } from '../render/babylon/exports';
 import {
   LiveList,
@@ -229,14 +230,18 @@ export function spawnSprite(
     rolled.push(1);
   }
 
-  let t = 0;
+  const hz=visualRate(seconds);
+  let elapsed=0, previous=-1;
   // -1 until the sheet is loaded and a cell has actually been applied.
   let frame = -1;
   return live.push({
     update(dt) {
-      t += dt;
-      const p = t / seconds;
-      if (p >= 1 || until?.()) return false;
+      elapsed+=dt;
+      if (elapsed >= seconds || until?.()) return false;
+      const t=visualAge(elapsed,hz);
+      const p=t/seconds;
+      const changed=!hz || t!==previous;
+      previous=t;
       if (cells) {
         const f = Math.min(cells.count - 1, Math.floor(p * cells.count));
         if (f !== frame) {
@@ -277,7 +282,7 @@ export function spawnSprite(
         const r = rolled[i];
         c.scaling.set(s * r, s * r * (opts.aspect ?? stretch), s * r);
         c.visibility = vis;
-        if (opts.randomRoll) c.rotation.z = Math.random() * Math.PI * 2;
+        if (opts.randomRoll) { if (changed) c.rotation.z = Math.random() * Math.PI * 2; }
         else if (opts.rotation !== undefined && !spin && !opts.flat) c.rotation.z = opts.rotation;
         else if (spin) {
           if (opts.flat) c.rotation.y = phases[i] + spin * t;

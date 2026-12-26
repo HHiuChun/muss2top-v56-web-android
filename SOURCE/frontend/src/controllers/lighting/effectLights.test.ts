@@ -60,6 +60,16 @@ const { createEffectLight, createMovableFlare } = await import('./effectLights')
 const { LightSource, tickLightSources } = await import('./lightSource');
 
 const at = { x: 0, y: 0, z: 0 };
+it('keeps custom intensity curves in step with the sampled life of a flash',()=>{
+  const {scene}=clockedScene();
+  const flash=LightSource.attach(scene,{range:3,color:[1,1,1],seconds:1,release:0,sampleHz:25,intensityAt:t=>1-t},{position:{...at}});
+  try {
+    for(const [dt,value] of [[.015,1],[.024,1],[.001,.96],[.033,.96],[.047,.88]]) {
+      tickLightSources(dt);
+      expect(flash.color.b).toBeCloseTo(value);
+    }
+  } finally { flash.dispose(); }
+});
 it('samples native flash strength on 25 Hz ticks even on a high refresh display',()=>{
   const {scene} = clockedScene();
   const flash = LightSource.attach(scene,{range:4,color:[.4,.8,2],seconds:.4,release:.4,sampleHz:25},{position:{...at}});

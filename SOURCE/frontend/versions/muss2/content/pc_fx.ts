@@ -61,7 +61,7 @@ const land = after(ticks(15),atCaster((at,c)=>{
 },.05));
 
 // ZzzCharacter.cpp:2504-2508, ZzzEffectJoint.cpp:1049-1059, ZzzEffectParticle.cpp:4311-4318.
-const lightning:Step = (at,c)=>{
+const lightning=(desktop:boolean):Step => (at,c)=>{
   const from = weaponBone(c.caster);
   const to:PointSource = c.target ? followEntity(c.target,.8) : out=>out.copyFrom(at);
   const a = new Vector3(), b = new Vector3();
@@ -74,7 +74,18 @@ const lightning:Step = (at,c)=>{
     }
   })(at,c);
   effects.spawn('particles',c.scene,at,{recipe:ENERGY_CHIPS,rate:25,seconds:ticks(10),follow:from});
-  lighting.skillLand(c.scene,3,at);
+  // Both terrain samples belong to the same bolt. Its negative outer pool
+  // already follows the victim via lightTargetedSkill. Keep the blue core
+  // with it when the victim runs or is knocked back during those ten ticks.
+  const target=c.target;
+  if(desktop && target?.transform) {
+    const chest=followEntity(target,.9);
+    lighting.skillLand(c.scene,3,chest(b),out=>{
+      if(entityGone(target)) return;
+      chest(b);
+      out.x=b.x; out.y=b.y; out.z=b.z;
+    });
+  } else lighting.skillLand(c.scene,3,at);
 };
 
 
@@ -236,7 +247,7 @@ export function installPcSpells(desktop: boolean) {
   // Assign replacement rows, never change the shared skill definitions in place.
   SKILL_VISUALS[10] = {...SKILL_VISUALS[10],cast:ignite,area:land};
   SKILL_LIGHTS[10] = {land:pcSpells.light};
-  SKILL_VISUALS[3] = {...SKILL_VISUALS[3],impact:lightning};
+  SKILL_VISUALS[3] = {...SKILL_VISUALS[3],impact:lightning(desktop)};
   SKILL_LIGHTS[3] = {impact:{color:[-1.2,-1.2,-1.2],range:6,seconds:.4,release:.4},
     land:{color:[.4,.8,2],range:4,seconds:.4,release:.4}};
 }

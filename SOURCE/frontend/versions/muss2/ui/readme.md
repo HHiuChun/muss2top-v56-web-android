@@ -1,5 +1,11 @@
 # MUSS2 V56 browser interface
 
+### Desktop portrait
+
+The PC HUD samples the original frame and 192-pixel face cells with the half-texel inset from V56. Each text field uses a separate double-resolution mask, the local regular V56 UI face (system fallback), original colour rows and a fitted width. The canvas uses physical pixels after HUD scaling. The DOM label and atlas images remain the accessible fallback. The mobile branch keeps its existing CSS layout and images.
+
+Check both fold states, all six labels and the single VIP/star button at 100–200% display scaling. Browser font rasterization can differ from GDI. A matching bounding rectangle alone cannot detect missing ink.
+
 Desktop login reads ID and password together on submission like LoginWin.cpp. A rerender after autofill must preserve both fields, including on remember toggles and ID edits. Login response 00 clears the rejected password and focuses the input for manual re-entry.
 
 Keeps the standard browser screens and adds version-owned windows. The portrait uses the

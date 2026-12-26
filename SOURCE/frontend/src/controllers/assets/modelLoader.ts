@@ -388,7 +388,10 @@ function applyTextureFiltering(texture: Texture): void {
   const { sampling, anisotropy } = textureFiltering();
   const art=gameVersion?.data?.classicArt;
   if(art && sampling===Texture.NEAREST_NEAREST){
-    const linear=art.linearModel(textureSourceName(texture),sourceAlpha.has(texture));
+    const name=textureSourceName(texture);
+    const nearestClamp=art.nearestClamp?.(name);
+    if(nearestClamp) texture.wrapU=texture.wrapV=Texture.CLAMP_ADDRESSMODE;
+    const linear=!nearestClamp && art.linearModel(name,sourceAlpha.has(texture));
     texture.updateSamplingMode(linear?Texture.BILINEAR_SAMPLINGMODE:Texture.NEAREST_NEAREST);
     texture.anisotropicFilteringLevel=linear ? Math.min(art.maxAnisotropy,texture.getScene()?.getEngine().getCaps().maxAnisotropy ?? 1) : 1;
     return;

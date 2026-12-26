@@ -275,6 +275,11 @@ export class LightSource {
     });
   }
 
+  #sampleAge(): number {
+    const hz = this.recipe.sampleHz;
+    return hz ? Math.floor(this.#age * hz + 1e-7) / hz : this.#age;
+  }
+
   #envelope(): number {
     const { recipe } = this;
     const seconds = recipe.seconds ?? Infinity;
@@ -285,8 +290,7 @@ export class LightSource {
         ? seconds * DEFAULT_RELEASE_SHARE
         : ENDLESS_RELEASE);
 
-    const hz = recipe.sampleHz;
-    const elapsed = hz ? Math.floor(this.#age * hz + 1e-7) / hz : this.#age;
+    const elapsed = this.#sampleAge();
     let e = attack > 0 ? Math.min(1, elapsed / attack) : 1;
 
     const tailStart = Number.isFinite(seconds)
@@ -303,7 +307,7 @@ export class LightSource {
 
   #write(e: number): void {
     const { color } = this.recipe;
-    const k = e * this.#lumi * (this.recipe.intensityAt?.(this.#age) ?? 1);
+    const k = e * this.#lumi * (this.recipe.intensityAt?.(this.#sampleAge()) ?? 1);
 
     if (typeof color === 'function') {
       const c = color(this.#color);

@@ -11,6 +11,7 @@ import samplers from './effect_samplers.json';
 const opaqueTga = new Set(['volcano_of_stone','angelscroll01','sub_jerent_body','sub_jerent_colth',
   'deasuler_hear2','big_magiction_cloth','big_magiction_accessories','tuls_bug','dkfurop']);
 const effectSamplers:Readonly<Record<string,string>> = samplers;
+const isHairSheet = (name:string) => /(?:^|[\\/])(?:(?:hq)?hair_r|iui06)(?:\.(?:webp|ozj|jpg))?$/i.test(name);
 export const nativeData:VersionData={...season6Data,
   // CGMCameraWorld.cpp:53-56, ZzzScene.cpp:1371-1397,1474,1532,1668,1900.
   // ZzzOpenglUtil.cpp:608-618 applies the view tilt after positioning the camera.
@@ -26,7 +27,10 @@ export const nativeData:VersionData={...season6Data,
     chromeGains:[.2,.6,2],
     // The bright helmet, twin hair sheets and 30 vertex lights overlap on a
     // small area of the browser framebuffer. Keep detail below white clipping.
-    additiveGain: name => /(?:^|[\\/])(?:(?:hq)?hair_r|iui06)(?:\.(?:webp|ozj|jpg))?$/i.test(name) ? .2 : 1,
+    additiveGain: name => isHairSheet(name) ? .2 : 1,
+    // ZzzOpenData.cpp:460,5145 use the default GL_NEAREST/GL_CLAMP.
+    nearestClamp:isMobileDevice()?undefined:isHairSheet,
+    spriteHz:isMobileDevice()?undefined:25,
     maxSamples:16,maxAnisotropy:32,
     linearModel:(name,alpha)=>!alpha && !opaqueTga.has(name.toLowerCase().replace(/\.(?:webp|ozt|tga)$/,'')),
     effectSampler:file=>effectSamplers[file.toLowerCase().replaceAll('\\','/')],

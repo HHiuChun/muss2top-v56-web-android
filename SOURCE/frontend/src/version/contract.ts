@@ -107,6 +107,9 @@ export interface VersionData {
     readonly additiveGain?: (texture: string) => number;
     readonly maxSamples:number;
     readonly maxAnisotropy:number;
+    /** Model-specific native sampler and MoveEffect clock for the classic tier. */
+    readonly nearestClamp?: (file:string)=>boolean;
+    readonly spriteHz?: number;
     readonly linearModel:(name:string,alpha:boolean)=>boolean;
     readonly effectSampler:(file:string)=>string|undefined;
   };
