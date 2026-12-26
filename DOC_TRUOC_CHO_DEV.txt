@@ -1,9 +1,9 @@
-﻿Muss2.top Web Mobi V56 0.30.0 (muss2v300001)
+﻿Muss2.top Web Mobi V56 0.31.0 (muss2v310001)
 
-Xem DOC_CAP_NHAT.txt và KIEM_TRA/0_30 để thử giao diện bạc cổ. Web PC giữ bố cục và điều khiển V56. Các thư mục cũ lưu kết quả kiểm tra trước đây.
+Xem DOC_CAP_NHAT.txt và KIEM_TRA/0_31 để thử các cửa sổ trên điện thoại. Web PC giữ bố cục và điều khiển V56. Các thư mục cũ lưu kết quả kiểm tra trước đây.
 
 CHẠY TRÊN WINDOWS X64
-1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb030. Không ghi đè bản cũ.
+1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb031. Không ghi đè bản cũ.
 2. Mở CHAY_WEB.cmd. Giữ cửa sổ này mở. Mặc định dùng cổng 57080.
 3. Trên chính máy chạy, mở Chrome hoặc Edge có WebGL 2 tại
    http://127.0.0.1:57080/choi.html?mobile=0

@@ -216,7 +216,7 @@ const Row = observer(({
   );
 });
 
-export const MoveCommandWindow = observer(() => {
+export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: boolean }) => {
   const [entries, setEntries] = useState<readonly MoveReqEntry[]>([]);
   const [first, setFirst] = useState(0);
   const dragging = useRef<{ pointerId: number; startY: number; startFirst: number } | null>(null);
@@ -314,6 +314,15 @@ export const MoveCommandWindow = observer(() => {
     warpCommandRequest(SERVER_INDEX[entry.index] ?? entry.index);
   };
 
+  const rows = (touchList ? ordered : visible).map((entry, i) => (
+        <Row
+          key={entry.index}
+          row={rowState(entry, level, money, cls, pk)}
+          y={ROWS.y + i * ROW_HEIGHT}
+          onClick={() => warpTo(entry)}
+        />
+      ));
+
   return (
     <div
       ref={chrome.ref as React.Ref<HTMLDivElement>}
@@ -322,7 +331,7 @@ export const MoveCommandWindow = observer(() => {
       tabIndex={-1}
       className="move-window"
       onPointerDown={chrome.onPointerDown}
-      onWheel={onWheel}
+      onWheel={touchList ? undefined : onWheel}
       style={{
         width: WIDTH,
         height: HEIGHT,
@@ -346,14 +355,7 @@ export const MoveCommandWindow = observer(() => {
       <MuText className="move-label" color={HEADER_COLOR} style={{ left: COL.level, top: HEADER_Y }} text={t('warp.minLevel')} />
       <MuText className="move-label" color={HEADER_COLOR} style={{ left: COL.zen, top: HEADER_Y }} text={t('warp.cost')} />
 
-      {visible.map((entry, i) => (
-        <Row
-          key={entry.index}
-          row={rowState(entry, level, money, cls, pk)}
-          y={ROWS.y + i * ROW_HEIGHT}
-          onClick={() => warpTo(entry)}
-        />
-      ))}
+      {touchList ? <div className="move-rows">{rows}</div> : rows}
 
       {/* The chat-log scrollbar: up cap, stretched middle, down cap, and the 15x30 thumb. */}
       <MuSpriteFrame
@@ -405,3 +407,5 @@ export const MoveCommandWindow = observer(() => {
     </div>
   );
 });
+
+export const TouchMoveWindow = observer(() => <MoveCommandWindow touchList />);

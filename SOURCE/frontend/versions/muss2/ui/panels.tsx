@@ -30,6 +30,8 @@ import './pc_windows.less';
 import { QuickControls } from './quick_controls';
 import './quick_controls.less';
 import './combat_pad.less';
+import './touch_windows.less';
+import { attachTouchWindows } from './touch_window_host';
 
 const format = (n: number) => n.toLocaleString('vi-VN');
 const bonus = (rank: number) => rank ? rank + Math.floor((rank - 1) / 5) : 0;
@@ -193,6 +195,7 @@ export const NativeHud = observer(() => {
   const touch = useIsMobile();
   const ref=useRef<HTMLDivElement>(null);
   const factor=MuWindows.hudScale;
+  const preference=MuWindows.preferenceScale;
   const {width,height}=useUiViewport();
   const portrait = touch ? 1 : portraitScale(factor, f.compact);
   const inset = touch ? 0 : pcRightColumns(MuWindows.isOpen('inventory'),MuWindows.isOpen('character_info'),
@@ -241,6 +244,10 @@ export const NativeHud = observer(() => {
       for(const key of ['--v56-scale','--v56-dock','--touch-bar','--touch-pad','--list-height','--stick-size']) hud?.style.removeProperty(key);
     };
   },[factor,touch,width,height,bar]);
+  useLayoutEffect(()=>{
+    const hud=ref.current?.closest<HTMLElement>('.hud');
+    if(touch && hud)return attachTouchWindows(hud,preference);
+  },[touch,preference]);
   return <div ref={ref} className="muss2-native-ui" data-layout={touch ? 'mobile' : 'pc'} style={{'--v56-scale':factor} as CSSProperties}>
     {touch && <><TouchMetals /><CombatPad /></>}
     <SpellPreview /><SiegeHud /><Portrait />

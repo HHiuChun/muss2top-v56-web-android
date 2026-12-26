@@ -1,7 +1,7 @@
-﻿Muss2.top 0.30.0 (muss2v300001)
+﻿Muss2.top 0.31.0 (muss2v310001)
 Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra web mobi. Hướng dẫn gốc tiếp theo vẫn áp dụng.
 
-MUSS2.TOP 0.30.0 | BẢN THỬ CHƯA NGHIỆM THU 100%
+MUSS2.TOP 0.31.0 | BẢN THỬ CHƯA NGHIỆM THU 100%
 
 Bản 0.22 sửa mật khẩu tự điền bị thay đổi khi sửa ID hoặc bấm Ghi nhớ. Đã thử bằng dữ liệu giả lập, chưa đăng nhập tài khoản thật.
 

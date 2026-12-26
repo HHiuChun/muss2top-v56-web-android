@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web Mobi 0.30.0
+# Muss2.top V56 · Client PC và Web Mobi 0.31.0
 
-[**Bản thử 0.30.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.30.0) · **muss2v300001**
+[**Bản thử 0.31.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.31.0) · **muss2v310001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.27.0, 0.28.0 hoặc 0.29.0 | [Gói cập nhật · 12.1 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CAP_NHAT_TU_0_27.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CAP_NHAT_TU_0_27.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.26 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 971 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.30.0/MUSS2TOP_WEB_MOBI_V56_0_30_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.30.0 | [Gói cập nhật · 9.8 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CAP_NHAT_TU_0_30.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CAP_NHAT_TU_0_30.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.29 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 977 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Web mobi dùng cần tám hướng và các nút bạc cổ theo logo Muss2.top. Giữ Đánh một giây để đánh tiếp, chạm Nhặt khi ở gần vật phẩm, giữ ô kỹ năng để gán lại. Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong KIEM_TRA/0_30 của gói tải.
+Web mobi tự căn cửa sổ theo vùng hiển thị khi xoay điện thoại. Hành trang và Nhân vật xếp cạnh nhau. Vuốt để xem danh sách Dịch chuyển, Chức năng và Tùy chọn. Các nút chiến đấu hiện lại khi đóng bảng. Web PC giữ giao diện V56.
 
-Đã đồng bộ tên phiên bản, kiểm tra tên đường dẫn của ba mẫu cánh và đối chiếu lại thứ tự xử lý gói tin. Giữ bố cục và cách điều khiển Web PC. Đã thử đến màn hình đăng nhập Sub PK trên trình duyệt. Dev cần nghiệm thu bằng tài khoản thử và điện thoại thật.
+Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong thư mục KIEM_TRA/0_31 của gói tải. Đã kiểm tra bằng mô phỏng cảm ứng. Dev cần kiểm tra trên thiết bị thật và với dữ liệu tài khoản trên VPS.
 
 ## Đăng ký và thử chung với PC
 

@@ -1,7 +1,7 @@
-﻿Muss2.top 0.30.0 (muss2v300001)
+﻿Muss2.top 0.31.0 (muss2v310001)
 Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra web mobi. Hướng dẫn gốc tiếp theo vẫn áp dụng.
 
-NGHIỆM THU WEB PC 0.30.0
+NGHIỆM THU WEB PC 0.31.0
 
 Làm theo mục 3 và 4 của DOC_CAP_NHAT.txt để kiểm tra cấu hình và nhập mật khẩu trên web PC.
 

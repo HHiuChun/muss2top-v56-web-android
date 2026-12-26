@@ -101,3 +101,15 @@ model size and effects aligned. The offline skill bar includes the player
 skill rows from all seven classes and the shared set. Use fxpreview=1 and
 optionally skill=215 to open the corresponding page. The bar calls only
 the visual steps. Some steps need a valid target, summon or equipment.
+
+### Touch windows
+
+The MUSS2 touch HUD installs the viewport observer in touch_window_host.ts.
+It fits the visible viewport inside the safe insets and recalculates after
+keyboard, rotation, window stack or interface-size changes. The options page
+is a sibling of the world, so the observer watches their common app root.
+Atlas windows retain their native coordinates. Visible 190 by 429 panels
+share the available space. Service panels and options keep scrollable bodies.
+The touch move list shows all ordered entries with the same eligibility and
+warp callbacks. The desktop window keeps its original wheel and thumb.
+Test at phone size with mobile=1 and compare the desktop with mobile=0.
