@@ -1,7 +1,7 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t } from '@/i18n';
-import { useEffect, useRef, useState, type WheelEvent } from 'react';
+import { useEffect, useRef, useState, type WheelEvent, type ComponentType } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { warpCommandRequest } from '@/modules/warp';
@@ -217,7 +217,23 @@ const Row = observer(({
   );
 });
 
-export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: boolean }) => {
+export type MovePanelProps = {
+  rootRef: React.Ref<HTMLDivElement>;
+  zIndex: React.CSSProperties['zIndex'];
+  raise: () => void;
+  rows: RowState[];
+  choose: (entry: MoveReqEntry) => void;
+  close: () => void;
+  retry: () => void;
+  failed: boolean;
+};
+
+export const MoveCommandWindow = observer(({ touchList = false, panel: Panel }: {
+  touchList?: boolean;
+  panel?: ComponentType<MovePanelProps>;
+}) => {
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [entries, setEntries] = useState<readonly MoveReqEntry[]>([]);
   const [first, setFirst] = useState(0);
   const [gates,setGates]=useState<readonly Gate[]>([]);
@@ -255,6 +271,19 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
     // `OpenningProcess`: back to the top every time it opens.
     setFirst(0);
     let cancelled = false;
+    if (Panel) {
+      setFailed(false);
+      setEntries([]);
+      Promise.all([loadMoveReqList(), preview ? loadGates() : Promise.resolve([])]).then(
+        ([list,table]) => {
+          if (cancelled) return;
+          setGates(table);
+          setEntries(list);
+        },
+        () => { if (!cancelled) setFailed(true); }
+      );
+      return () => { cancelled = true; };
+    }
     if (preview) void loadGates().then(table=>{if (!cancelled) setGates(table);},()=>{if (!cancelled) setGates([]);});
     loadMoveReqList().then(
       list => {
@@ -265,7 +294,7 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
     return () => {
       cancelled = true;
     };
-  }, [open,preview]);
+  }, [open,preview,Panel,attempt]);
 
   if (!open) return null;
 
@@ -330,6 +359,15 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
     // NewUIMoveCommandWindow.cpp:524 sends _ReqInfo.index unchanged.
     warpCommandRequest(gameVersion.protocol.nativeMoveList ? entry.index : SERVER_INDEX[entry.index] ?? entry.index);
   };
+
+  if (Panel) {
+    const states = entries.map(entry => preview
+      ? {entry,reqLevel:effectiveMoveLevel(entry.reqLevel,cls),levelOk:true,zenOk:true,canMove:!!destination(entry)}
+      : rowState(entry,level,money,cls,pk));
+    return <Panel rootRef={chrome.ref as React.Ref<HTMLDivElement>} zIndex={chrome.style.zIndex}
+      raise={() => MuWindows.raise(WINDOW_ID)} rows={states} choose={warpTo} close={closeMoveWindow} failed={failed}
+      retry={() => setAttempt(value => value + 1)} />;
+  }
 
   const rows = (touchList ? ordered : visible).map((entry, i) => (
         <Row

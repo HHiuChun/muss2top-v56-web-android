@@ -136,3 +136,9 @@ and cannot verify the outcome of an operation on the live server.
 The desktop HUD follows Winmain.cpp and NewUIMainFrameWindow.cpp. It projects the 640 by 480 stage independently on X and Y. Buffs retain source atlas cells and use the NewUIBuffWindow.cpp destination of 15 by 19, starting at 220,15 with a 20 by 24 step. The mobile layout retains its existing scaling. F10 toggles the native camera controls. F11 restores the default view.
 
 M opens the native MoveReq list even with stale bindings. Online moves send the selected index and wait for the GameServer. The MUSS2 packet list registers the ten-byte Move.h reply by code and length because byte 3 is alignment padding. The offline demo reads the client gates, with the supplied Move.xml targets for the two Aida placeholders. The MUSS2 profile has no Master window, A binding, skill tree requests or Master experience display.
+
+## Web PC 0.34.0
+
+The desktop skill, command and status cells now use the Look-2 sheets. Skill 3 continues to use the top-level Interface sheet. The two versions of command reuse the same original texture. Source rectangles stay in texture pixels, and linear scaling is limited to the client sheets listed in the MUSS2 profile.
+
+The desktop move window uses the V56 font settings, column coordinates and 27 visible lines from NewUIMoveCommandWindow. Scroll to reach the last four rows. The browser loads the supplied English MoveReq table directly, validates complete records and allows a manual retry on a failed read. The mobile sheet keeps its existing layout. Foreground frames also check the shared live packet deadline to avoid skipping an interval when the timer runs early. Server limits, login and transactions remain authoritative.

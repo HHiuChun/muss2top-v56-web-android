@@ -1,3 +1,4 @@
+import { gameVersion } from '@/version';
 import React, { memo, useEffect, useState, type CSSProperties } from 'react';
 import {
   loadInterfaceSprite,
@@ -135,7 +136,8 @@ export const MuSpriteFrame = memo(function MuSpriteFrame({
   noDrag,
   children,
 }: MuSpriteFrameProps) {
-  const sprite = useMuSprite(file);
+  const sheet = typeof file === 'string' ? gameVersion.data.linearInterfaceSheets?.[file] : undefined;
+  const sprite = useMuSprite(sheet ?? file);
 
   return (
     <div
@@ -149,7 +151,7 @@ export const MuSpriteFrame = memo(function MuSpriteFrame({
         backgroundImage: sprite ? `url(${sprite.url})` : undefined,
         backgroundPosition: `-${x}px -${y}px`,
         backgroundRepeat: 'no-repeat',
-        imageRendering: 'pixelated',
+        imageRendering: sheet ? 'auto' : 'pixelated',
         ...style,
       }}
     >

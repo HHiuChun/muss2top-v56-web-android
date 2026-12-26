@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client Windows và Web PC 0.33.0
+# Muss2.top V56 · Client Windows và Web PC 0.34.0
 
-[**Bản thử 0.33.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.33.0) · **muss2v330002**
+[**Bản thử 0.34.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.34.0) · **muss2v340001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.32.0 | [Gói cập nhật · 19.9 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.33.0/MUSS2TOP_WEB_PC_V56_0_33_CAP_NHAT_TU_0_32.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.33.0/MUSS2TOP_WEB_PC_V56_0_33_CAP_NHAT_TU_0_32.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.31 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1004 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.33.0/MUSS2TOP_WEB_PC_V56_0_33_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.33.0/MUSS2TOP_WEB_PC_V56_0_33_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.33.0 | [Gói cập nhật · 23.2 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CAP_NHAT_TU_0_33.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CAP_NHAT_TU_0_33.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.32 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1023 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Trên Web PC, nhấn **M** để chọn bản đồ. **F10** bật camera 3D và **F11** khôi phục góc nhìn. Bản MUSS2 bỏ bảng cộng điểm Master và phím A. Thanh kỹ năng, biểu tượng buff và góc nhìn dùng thông số của client V56.
+Nhấn **M** trong game để mở bảng di chuyển. Bản 0.34.0 dùng 27 dòng theo client, cuộn xuống để chọn bốn điểm còn lại. Nếu mạng chậm, đợi thông báo tải danh sách. Chỉ bấm **Thử lại** khi web báo lỗi tải. Các biểu tượng kỹ năng và buff trên Web PC dùng ảnh Look-2 của client V56.
 
-Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong thư mục KIEM_TRA/0_33. Đã thử di chuyển ngoại tuyến và kiểm tra đến màn hình đăng nhập Sub PK. Dev cần nghiệm thu chuyển bản đồ, phí Zen và phiên treo bằng tài khoản thật trên VPS.
+Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong KIEM_TRA/0_34. Đã đi qua 31 điểm ngoại tuyến và kiểm tra màn hình đăng nhập Sub PK. Dev cần xác nhận di chuyển, phí Zen và thời gian treo khi chơi bằng tài khoản thật trên VPS.
 
 ## Đăng ký và thử chung với PC
 

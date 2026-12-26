@@ -1,9 +1,9 @@
-﻿Muss2.top Web PC V56 0.33.0 (muss2v330002)
+﻿Muss2.top Web PC V56 0.34.0 (muss2v340001)
 
-Xem DOC_CAP_NHAT.txt và KIEM_TRA/0_33 để thử phím M, camera, thanh kỹ năng và trạng thái kết nối trên Web PC. Các thư mục cũ lưu kết quả kiểm tra trước đây.
+Xem DOC_CAP_NHAT.txt và KIEM_TRA/0_34 để thử bảng M, hình ảnh V56, thanh kỹ năng và trạng thái kết nối trên Web PC. Các thư mục cũ lưu kết quả kiểm tra trước đây.
 
 CHẠY TRÊN WINDOWS X64
-1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb033. Không ghi đè bản cũ.
+1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb034. Không ghi đè bản cũ.
 2. Mở CHAY_WEB.cmd. Giữ cửa sổ này mở. Mặc định dùng cổng 57080.
 3. Trên chính máy chạy, mở Chrome hoặc Edge có WebGL 2 tại
    http://127.0.0.1:57080/choi.html?mobile=0

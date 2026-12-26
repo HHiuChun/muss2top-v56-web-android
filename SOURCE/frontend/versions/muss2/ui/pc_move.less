@@ -1,0 +1,22 @@
+.move-window.v56-move {
+  font-family: 'Arial Unicode MS', Arial, sans-serif;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 1px 1px #000;
+  > strong, .v56-load { position: absolute; width: 100%; text-align: center; color: #fc0; }
+  button { margin: 0; padding: 0; border: 0; font: inherit; color: inherit; text-shadow: inherit; }
+  .v56-load button { background: transparent; cursor: pointer; }
+  .v56-heading { position: absolute; width: 95%; color: rgb(127,178,255); }
+  .move-row { background: transparent; }
+  .move-row:disabled { color: rgb(164,39,17); opacity: 1; }
+  .short { color: rgb(255,51,26); }
+  .v56-heading span, .move-row span {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .move-scroll-thumb { cursor: grab; touch-action: none; }
+  .move-close { background: rgb(153,0,0); }
+}

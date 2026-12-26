@@ -90,6 +90,7 @@ import { summonDisplayName } from '../modules/scope/objects';
 import { PingPacket } from '@versions/shared/packets/ClientToServerPackets';
 
 import { Hero } from '../modules/hero';
+import { liveDue } from './backgroundTick';
 import { attackSpeedOf,magicSpeedOf } from '../modules/hero/characterStats';
 import { Session } from '../modules/session';
 import { AppState, UIState } from '../controllers/interface/uiState';
@@ -140,7 +141,7 @@ let lastPing=-Infinity;
 // The background worker and the timer share one deadline. No catch-up burst on resume.
 export function pumpSession(now:number) {
   if (AppState.uiState !== UIState.World || !Session.gsSocket || Session.transferringMap) return;
-  if (gameVersion.protocol.livePacket && now-lastPing<PING_INTERVAL_MS) return;
+  if (gameVersion.protocol.livePacket && !liveDue(now,lastPing)) return;
   lastPing=now;
   const tick=Math.floor(now) >>> 0;
   if (gameVersion.protocol.livePacket) {

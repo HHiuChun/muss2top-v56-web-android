@@ -346,6 +346,8 @@ function runFrame(now: number, draw: boolean): void {
 engine.runRenderLoop(() => {
   const now = performance.now();
   noteDrawnFrame(now);
+  // A slightly early interval must not leave a full extra period between live packets.
+  if (gameVersion.data.desktopView && gameVersion.protocol.livePacket) pumpSession(now);
   // The FPS limit: a skipped animation frame runs nothing; the next drawn one gets the whole dt.
   if (!framePacer.due(now, fpsLimitForStep(GameOptions.fpsLimit))) return;
   // Ours: under the first-run download screen nothing is stepped or drawn, so the download has the thread.

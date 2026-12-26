@@ -28,3 +28,13 @@ describe('the background tick', () => {
     vi.unstubAllGlobals();
   });
 });
+
+it('keeps one deadline across foreground and hidden frames, including timer jitter and long suspends',async()=>{
+ const { liveDue }=await import('./backgroundTick');
+ let last=-Infinity;
+ const sent:number[]=[];
+ for(const now of [0,4999.8,5000,5000,9999.9,10001,42000,42000,42001,46999,47000]){
+   if(liveDue(now,last)){last=now;sent.push(now);}
+ }
+ expect(sent).toEqual([0,5000,10001,42000,47000]);
+});

@@ -1,4 +1,6 @@
 import { convertBux } from '../../terrain/mapFileEncryption';
+import { downloadDataFile } from './dataFolder';
+import { gameVersion } from '@/version';
 import { onLanguageChanged } from '@/i18n';
 import { decodeLocalText, downloadLocalDataFile } from './localData';
 
@@ -63,10 +65,20 @@ function parse(bytes: Uint8Array): MoveReqEntry[] {
 /** The move list, in file order (the order the window shows). Cached after the first call. */
 export function loadMoveReqList(): Promise<readonly MoveReqEntry[]> {
   if (!pending) {
-    pending = downloadLocalDataFile(FILE).then(parse, err => {
-      pending = null;
+    const table = gameVersion.data.desktopView?.moveTable;
+    const request = table ? downloadDataFile(table) : downloadLocalDataFile(FILE);
+    const result = request.then(bytes => {
+      if (table) {
+        const count = bytes.length >= 4 ? new DataView(bytes.buffer, bytes.byteOffset, 4).getInt32(0, true) : 0;
+        if (count < 1 || 4 + count * RECORD_SIZE > bytes.length) throw new Error('Incomplete MoveReq');
+      }
+      // Decoding mutates each record, keep the original download intact.
+      return parse(table ? bytes.slice() : bytes);
+    }).catch(err => {
+      if (pending === result) pending = null;
       throw err;
     });
+    pending = result;
   }
   return pending;
 }

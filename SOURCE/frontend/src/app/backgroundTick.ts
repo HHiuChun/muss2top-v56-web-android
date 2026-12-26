@@ -31,3 +31,8 @@ export function installBackgroundTick(step: (now: number) => void): void {
   }
   worker.onmessage = () => backgroundTick(performance.now(), step);
 }
+
+// The foreground loop, background worker and timer share a single deadline.
+export function liveDue(now: number, last: number): boolean {
+  return now - last >= 5000;
+}

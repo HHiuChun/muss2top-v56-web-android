@@ -39,6 +39,7 @@ import { TravelMinimap } from './quick_controls';
 import { NativePartyWindow } from './extras';
 import { TouchTradeWindow } from '../../shared/ui/windows/trade';
 import { TouchQuestWindows } from '../../shared/ui/windows/quests';
+import { PcMoveWindow } from './pc_move';
 import { TouchMoveWindow } from '../../shared/ui/windows/move_command_window';
 export const windows = [
   ...(isMobileDevice() ? [
@@ -47,6 +48,7 @@ export const windows = [
     defineWindow({ id: 'move_command', slot: 'hud', order: 200, component: TouchMoveWindow }),
   ] : []),
   ...(!isMobileDevice() ? [
+    defineWindow({ id: 'move_command', slot: 'hud', order: 200, component: PcMoveWindow }),
     defineWindow({ id: 'buff_bar', slot: 'hud', order: 60, component: PcBuffBar }),
     defineWindow({ id: 'debug_menu', module: 'gm', slot: 'hud', order: 470, component: () => null }),
   ] : []),

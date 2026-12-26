@@ -71,3 +71,7 @@ advanced VIP automation and account-based VPS acceptance are still outstanding.
 ## Web PC 0.33.0 acceptance
 
 Desktop rendering starts at the supplied 35 degree / 1000 unit camera. See ui/readme.md for input, HUD and offline map checks. The two live speed fields follow the supplied GameServer Protocol.h. A server-initiated end of the session directs the player back to server selection with a notice. An explicit quit and Ctrl+F8 retain the original credits. No credentials or gameplay requests are replayed. The developer still needs to verify the live server build, idle sessions, level and Zen restrictions, and map changes with an authorized account.
+
+## Web PC 0.34.0
+
+The desktop move window uses the V56 font settings, column coordinates and 27 visible lines from NewUIMoveCommandWindow. Scroll to reach the last four rows. The browser loads the supplied English MoveReq table directly, validates complete records and allows a manual retry on a failed read. The mobile sheet keeps its existing layout. Foreground frames also check the shared live packet deadline to avoid skipping an interval when the timer runs early. Server limits, login and transactions remain authoritative.

@@ -1,19 +1,20 @@
-﻿Muss2.top | Web PC 0.33.0 | muss2v330002
+﻿Muss2.top | Web PC 0.34.0 | muss2v340001
 
-Gói cập nhật dành cho 0.32.0. Nếu cài mới hoặc đang dùng 0.31 trở về trước, tải bộ đầy đủ 0.33.0.
+Gói cập nhật dành cho 0.33.0. Nếu cài mới hoặc đang dùng 0.32 trở về trước, tải bộ đầy đủ 0.34.0.
 
-1. Thử Web PC
+1. Kiểm tra Web PC
 
-Mở /choi.html?mobile=0. Kiểm tra /build.json trả về muss2v330002. Tại Noria, đóng ô chat rồi nhấn M. Chọn Lorencia, chờ tải xong, mở M lần nữa và chọn Devias. Trong chế độ ngoại tuyến, danh sách dùng tọa độ giữa vùng cổng. Hai hàng Aida dùng cổng 119 và 140 theo Move.xml vì bảng MoveReq của client đặt cả hai về cổng 1. Khi chơi thật, web gửi chỉ số dòng gốc và chờ GameServer phản hồi. Web nhận gói 10 byte theo PMSG_TELEPORT_SEND của Move.h, kể cả khi byte đệm khác 0. Kiểm tra đủ cấp, Zen và trạng thái PK. Khi thử các hàng bị khóa, nhân vật phải đứng nguyên.
-Nhấn A khi đóng chat, mở bảng nhân vật và danh sách kỹ năng. MUSS2 không có bảng cộng điểm Master. Các phiên bản khác của bộ máy web vẫn giữ phần riêng của họ.
-Kiểm tra góc nhìn khi vào game, bật camera bằng F10, cuộn chuột rồi nhấn F11. Góc mặc định 35 độ, khoảng cách 1000 đơn vị. Thanh kỹ năng dùng hệ tọa độ 640 x 480. Buff dùng ô nguồn 20 x 28 và khung đích 15 x 19. So sánh với client ở cùng độ phân giải. Thử gập và mở HUD, đưa chuột lên biểu tượng buff và dùng kỹ năng.
-Kiểm tra kết nối khi treo ở tab trước và sau khi đổi tab. Gói duy trì phiên dựa trên cấu trúc GameServer được cung cấp. Nếu máy chủ kết thúc phiên ngoài ý muốn, kiểm tra thông báo khi quay về chọn máy chủ. Không tự đăng nhập lại. Kiểm tra thoát chủ động và Ctrl+F8.
+Mở /choi.html?mobile=0. Kiểm tra /build.json trả về muss2v340001. Đóng chat và nhấn M. Danh sách có 27 dòng theo NewUIMoveCommandWindow.h, thêm 4 dòng khi cuộn. Thử lăn chuột và kéo thanh cuộn đến Raklion. Nhấn Esc hoặc M để đóng. Nếu tải thiếu bảng MoveReq, nhấn Thử lại để tải danh sách. Nút này chỉ đọc dữ liệu, không gửi yêu cầu dịch chuyển.
+Mở /offline?version=MUSS2&list=off&mobile=0&map=3&class=8&bare=1 để thử ngoại tuyến. Hai hàng Aida dùng cổng 119 và 140 theo Move.xml. Stadium và Công Thành có vị trí trong client khác với cấu hình GameServer cục bộ. Khi chơi thật, tọa độ và phí do máy chủ quyết định.
+Kiểm tra ảnh kỹ năng, lệnh, buff và thanh trạng thái theo Look-2. Web PC vẫn giữ F10, F11 và Ctrl+F8. Bố cục web mobi, client Windows, APK, GameServer, DataServer và SQL giữ nguyên.
 
 2. Cài đặt và quay lui
 
-Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.32.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
-Kiểm tra /build.json hiển thị muss2v330002 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
+Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.33.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
+Kiểm tra /build.json hiển thị muss2v340001 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
 
-3. Phạm vi nghiệm thu
+3. Nghiệm thu trên VPS
 
-KIEM_TRA/0_33 có ảnh nhân vật ngoại tuyến và ảnh minh họa buff bằng dữ liệu mẫu, số đo giao diện và kết quả kiểm tra mã dịch chuyển cục bộ. Đã thử đến màn hình đăng nhập Sub PK qua HTTPS. Dev cần kiểm tra với tài khoản thật, đối chiếu từng điều kiện và phí dịch chuyển, góc nhìn tại nhiều bản đồ và phiên treo dài trên VPS. Chưa xác nhận tương đồng 100% với mọi cảnh và chức năng client. Khi báo lỗi, ghi lại phiên bản, vị trí, bản đồ đích và thông báo đã che thông tin tài khoản.
+Đăng nhập Sub PK bằng tài khoản thử của dev. Kiểm tra Noria, Lorencia, Devias, Aida 1 và 2, các dòng cuối, cùng một điểm bị khóa. So sánh vị trí, việc xuất hiện nhân vật xung quanh và thay đổi Zen trên PC và web, từng phiên riêng. Không thử hai phiên cùng tài khoản. Kiểm tra không trừ tiền khi chọn dòng bị khóa và không lặp lệnh sau khi đổi tab.
+Thử để nhân vật đứng yên 15 phút, đổi tab 15 phút, thu nhỏ trình duyệt 15 phút rồi trở lại. Giữ máy thức. Ghi phiên bản, thời điểm mất kết nối, tab, thông báo và lý do đóng kết nối trong nhật ký GameServer đã ẩn thông tin nhạy cảm. Kiểm tra thêm lúc bật MU Helper. Không chia sẻ tài khoản, mã phiên hoặc mật khẩu.
+KIEM_TRA/0_34 gồm ảnh, đo cửa sổ, tọa độ ngoại tuyến và bằng chứng mô phỏng. Màn hình chưa đăng nhập có thời hạn riêng. Trình duyệt đóng băng hoặc bỏ hẳn tab có thể ngừng thực thi mã. Chưa nghiệm thu tài khoản, thời gian treo trên VPS hay mọi khung hình game.

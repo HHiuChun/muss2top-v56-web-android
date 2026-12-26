@@ -88,6 +88,8 @@ export interface VersionProtocol {
 export type LoginPacketFields = { username: Uint8Array; password: Uint8Array; version: readonly number[]; serial: readonly number[]; tick: number };
 
 export interface VersionData {
+  /** Alternate UI textures drawn with the original linear sampling. */
+  readonly linearInterfaceSheets?: Readonly<Record<string,string>>;
   /** Optional desktop camera calibration and drawing-buffer density cap. */
   readonly desktopView?: {
     readonly distance: number;
@@ -97,6 +99,7 @@ export interface VersionData {
     readonly sceneHeight: number;
     readonly maxRatio: number;
     readonly sampleFloor?: number;
+    readonly moveTable?: string;
     readonly wheelZoom?: {min:number;max:number;step:number;tilt:number;backoff:number};
     readonly mapTitleTop: number;
   };

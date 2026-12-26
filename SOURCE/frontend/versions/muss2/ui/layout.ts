@@ -77,3 +77,19 @@ export function pcStage(width:number,height:number,preference:number) {
   const fit=Math.min(1,preference);
   return {sx:width/640*fit,sy:height/480*fit,iconWidth:15,iconHeight:19,gap:5};
 }
+
+// NewUIMoveCommandWindow.cpp:109-150, .h:32 and Winmain.cpp:1699-1725.
+// Use the V56 config.ini font sizes and pixel-align the 27 row baselines.
+export function pcMoveLayout(w: number, h: number, preference: number) {
+  const font = [800,1024,1280].includes(w) ? 15 : [1360,1440,1600,1680,1920].includes(w) ? 16 : 18;
+  const lines = 27;
+  const row = Math.floor(font * 480 / w) + 2;
+  const height = 60 + row * lines;
+  const width = w === 800 ? 210 : w === 1024 ? 190 : 170;
+  const cols = w === 800 ? [69,129,174] : w === 1024 ? [64,119,159] : [59,104,139];
+  const stage = pcStage(w,h,preference);
+  const sx = stage.sx;
+  const sy = Math.min(stage.sy,(h - 2)/(height+1));
+  const text = Math.floor(Math.min(font, row * sy, sx * 9));
+  return { width, height, cols, lines, row, sx, sy, text };
+}

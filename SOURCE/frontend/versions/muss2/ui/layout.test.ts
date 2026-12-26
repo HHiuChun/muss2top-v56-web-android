@@ -85,3 +85,21 @@ it('ports Winmain screen rates and NewUIBuffWindow display cells',async()=>{
    expect(pcStage(w,h,1.5).sx).toBeCloseTo(b.sx);
  }
 });
+
+it('matches V56 MoveCommand columns and rows without clipping the last row',async()=>{
+ const {pcMoveLayout}=await import('./layout');
+ for(const [w,h,width,map,level,zen,font] of [
+  [800,600,210,69,129,174,15],[1024,768,190,64,119,159,15],[1280,720,170,59,104,139,15],
+  [1360,768,170,59,104,139,16],[1914,909,170,59,104,139,18],[1920,1080,170,59,104,139,16],
+ ]){
+  const p=pcMoveLayout(w,h,1);
+  expect(p.cols).toEqual([map,level,zen]);
+  expect(p.width).toBe(width);
+  expect(p.lines).toBe(27);
+  expect(p.row).toBe(Math.floor(font*480/w)+2);
+  expect(p.height).toBe(60+27*p.row);
+  expect(p.sy*p.height).toBeLessThan(h);
+  expect(p.text).toBeLessThanOrEqual(p.row*p.sy);
+  expect(p.sx*width).toBeCloseTo(w/640*width);
+ }
+});
