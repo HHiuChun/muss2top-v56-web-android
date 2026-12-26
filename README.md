@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web Mobi 0.31.0
+# Muss2.top V56 · Client PC và Web Mobi 0.32.0
 
-[**Bản thử 0.31.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.31.0) · **muss2v310001**
+[**Bản thử 0.32.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.32.0) · **muss2v320002**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.30.0 | [Gói cập nhật · 9.8 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CAP_NHAT_TU_0_30.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CAP_NHAT_TU_0_30.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.29 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 977 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.31.0/MUSS2TOP_WEB_MOBI_V56_0_31_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.31.0 | [Gói cập nhật · 15.9 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.32.0/MUSS2TOP_WEB_MOBI_V56_0_32_CAP_NHAT_TU_0_31.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.32.0/MUSS2TOP_WEB_MOBI_V56_0_32_CAP_NHAT_TU_0_31.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.30 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 989 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.32.0/MUSS2TOP_WEB_MOBI_V56_0_32_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.32.0/MUSS2TOP_WEB_MOBI_V56_0_32_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Web mobi tự căn cửa sổ theo vùng hiển thị khi xoay điện thoại. Hành trang và Nhân vật xếp cạnh nhau. Vuốt để xem danh sách Dịch chuyển, Chức năng và Tùy chọn. Các nút chiến đấu hiện lại khi đóng bảng. Web PC giữ giao diện V56.
+Trên web mobi, lời thoại và câu trả lời nhiệm vụ có vùng riêng. Cửa hàng, giao dịch và sự kiện giữ tỉ lệ hình theo khung V56. Để kiểm tra trên máy thật, chọn **Chức năng → Kiểm tra khung cửa sổ → Bắt đầu đo**. Web PC giữ giao diện V56.
 
-Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong thư mục KIEM_TRA/0_31 của gói tải. Đã kiểm tra bằng mô phỏng cảm ứng. Dev cần kiểm tra trên thiết bị thật và với dữ liệu tài khoản trên VPS.
+Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong thư mục KIEM_TRA/0_32 của gói tải. Đã kiểm tra bằng mô phỏng cảm ứng. Dev cần kiểm tra trên thiết bị thật và với dữ liệu tài khoản trên VPS.
 
 ## Đăng ký và thử chung với PC
 

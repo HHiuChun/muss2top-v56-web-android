@@ -113,3 +113,20 @@ share the available space. Service panels and options keep scrollable bodies.
 The touch move list shows all ordered entries with the same eligibility and
 warp callbacks. The desktop window keeps its original wheel and thumb.
 Test at phone size with mobile=1 and compare the desktop with mobile=0.
+
+### Touch dialogue and V56 item windows
+
+The touch overrides for quests and trade reuse the original actions, page
+indices and item controls. QuestCopy scrolls inside the dividers and keeps
+the complete answer text. The desktop branch still renders the native rows.
+Each item grid is measured in the 190 x 429 local frame with a 20px cell,
+using NewUITrade.cpp, NewUIStorageInventory.cpp, NewUIMixInventory.cpp,
+NewUIMyShopInventory.cpp and NewUINPCShop.cpp. The mirror is 20 x 27 at
+(85,125) from NewUIDoppelGangerWindow.cpp:196. The two Rena chips are 20px
+at (70,200) and (70,242) from NewUIGoldBowmanLena.cpp:278 and _define.h.
+
+Touch users can enable the optional window measurements under Chức năng,
+visit the target NPC or service and return to the same menu. Only static
+categories, rounded frame dimensions and geometry warnings are retained
+in memory. A full reload clears the results. This tool sends no packets
+and cannot verify the outcome of an operation on the live server.

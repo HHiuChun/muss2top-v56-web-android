@@ -1,6 +1,9 @@
 import { fitFrame, tileItems, windowSpace } from './touch_windows';
 
+import { measureWindows, windowReview } from './touch_review';
+
 const fixed = [
+  '.cs-service','.lahap-box','.balgass-entry','.kanturu-window','.event-result','.kanturu-result',
   '.chat-room-window','.session-window','.mp-window',
   '.system-menu','.window-menu','.emote-menu','.chaos-menu','.economy-prompt',
   '.duel-prompt','.guild-dialog','.social-prompt','.master-dialog','.master-skills-stage',
@@ -22,7 +25,15 @@ export function attachTouchWindows(hud:HTMLElement, preference:number) {
     varPx(node,'--wy',box.y);
     node.style.setProperty('--ws',String(box.scale));
   };
-  const labels='.mu-item-window .stat-detail,.mu-item-window .table-text,.mu-item-window .quest-answer';
+  const labels=[
+    '.mu-item-window .stat-detail','.mu-item-window .table-text',
+    '.mu-item-window .window-title','.quest-window > .quest-line:not(.left)',
+    '.trade-money','.trade-partner-name','.trade-partner-level','.trade-my-name',
+    '.shop-browse-title','.shop-tax','.vault-money','.shop-repair-money',
+    '.event-window .event-intro:not(:has(*))','.event-window .event-title:not(:has(*))',
+    '.event-result-cell','.lahap-text','.lahap-list-line','.chaos-menu-line:not([style*="max-height"])',
+    '.event-prompt-line','.economy-prompt-line','.kanturu-line','.kanturu-subject',
+  ].join(',');
   const fitLabels=()=>{
     const texts=Array.from(scope.querySelectorAll<HTMLElement>(labels));
     texts.forEach(el=>el.style.removeProperty('--phone-fit'));
@@ -54,7 +65,14 @@ export function attachTouchWindows(hud:HTMLElement, preference:number) {
     items.forEach((item,i)=>frame(item,slots[i]));
     for(const el of windows) {
       if(el.matches('.mu-item-window'))continue;
-      if(el.matches(fluid)) {
+      if(el.matches('.event-result')) {
+        // Measure after switching away from the stage width. Result tables can change
+        // height when names, rewards or the phone orientation change.
+        varPx(el,'--ww',Math.min(room.w,540));
+        varPx(el,'--wh',room.h);
+        el.dataset.phoneFrame='true';
+        frame(el,fitFrame(room,el.offsetWidth,el.offsetHeight,1));
+      } else if(el.matches(fluid)) {
         const large=el.matches('.options-window,[data-store=cash],[data-kind=calendar],[data-panel=menu]');
         const w=Math.min(room.w,large?700:510),h=Math.min(room.h,large?640:570);
         delete el.dataset.phoneFrame;
@@ -71,6 +89,7 @@ export function attachTouchWindows(hud:HTMLElement, preference:number) {
       }
     }
     fitLabels();
+    measureWindows(windows,room);
     const field=document.activeElement;
     if(field instanceof HTMLElement&&field.matches('textarea,input,select')&&field.closest(roots)) {
       const r=field.getBoundingClientRect();
@@ -80,10 +99,13 @@ export function attachTouchWindows(hud:HTMLElement, preference:number) {
   const schedule=()=>{if(!tick)tick=requestAnimationFrame(refresh);};
   const changed=(n:Node)=>n instanceof HTMLElement && (n.matches(roots)||!!n.querySelector(roots));
   const observer=new MutationObserver(records=>{
-    if(records.some(r=>r.type==='attributes'||(r.target instanceof Element && r.target.matches(labels))||
+    if(records.some(r=>(r.target instanceof Element &&
+        r.target.closest('.event-result,.chaos-menu,.kanturu-window,.lahap-box,.balgass-entry,.event-window,.quest-window,.cs-service,.economy-prompt'))||
+        (windowReview.enabled && r.target instanceof Element && r.target.closest(roots))||
+        r.type==='attributes'||(r.target instanceof Element && r.target.matches(labels))||
         (r.type==='characterData' && r.target.parentElement?.matches(labels))||Array.from(r.addedNodes).some(changed)||Array.from(r.removedNodes).some(changed)))schedule();
   });
-  observer.observe(scope,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['data-kind','data-panel','data-store']});
+  observer.observe(scope,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['data-kind','data-panel','data-store','data-service']});
   window.addEventListener('resize',schedule);
   vp?.addEventListener('resize',schedule);
   vp?.addEventListener('scroll',schedule);

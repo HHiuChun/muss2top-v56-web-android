@@ -1,17 +1,26 @@
-﻿Muss2.top | Web Mobi 0.31.0 | muss2v310001
+﻿Muss2.top | Web Mobi 0.32.0 | muss2v320002
 
-Bản cập nhật dùng cho 0.30.0. Nếu cài mới hoặc đang dùng 0.29 trở về trước, tải bộ đầy đủ 0.31.0.
+Gói cập nhật dành cho 0.31.0. Nếu cài mới hoặc đang dùng 0.30 trở về trước, tải bộ đầy đủ 0.32.0.
 
-1. Cửa sổ trên điện thoại
+1. NPC, nhiệm vụ, giao dịch và sự kiện trên điện thoại
 
-Mở /choi.html?mobile=1 rồi chọn Web Mobi. Chạm Chức năng hoặc mở Menu nhanh. Vuốt dọc ở giữa cửa sổ để xem các dòng bên dưới. Trong Dịch chuyển, nút Đóng nằm dưới danh sách. Trong Tùy chọn, vuốt riêng cột chủ đề và cột thiết lập. Bấm Đóng để quay lại điều khiển nhân vật.
-Các bảng bằng hình giữ tỉ lệ gốc. Hành trang và Nhân vật tự chia chỗ khi mở cùng lúc. Khi xoay điện thoại hoặc khi trình duyệt đổi vùng hiển thị, cửa sổ tự căn lại. Các nút chiến đấu tạm ẩn trong lúc mở bảng. Kích thước giao diện chỉnh tại Chức năng. Trên web PC dùng /choi.html?mobile=0.
+Mở /choi.html?mobile=1 rồi chọn Web Mobi. Thử cả khi xoay dọc và xoay ngang. Để kiểm tra web PC, dùng /choi.html?mobile=0.
+• Hội thoại và nhiệm vụ tách phần nội dung khỏi các câu trả lời. Dòng dài tự xuống hàng. Dùng mũi tên để đọc tiếp. Khi gặp lại NPC, hội thoại bắt đầu từ trang đầu. Vuốt bên trong phần văn bản hoặc danh sách khi còn dòng bên dưới.
+• Kiểm tra tên, giá và thuế trong cửa hàng. Khi giao dịch, đọc cảnh báo giữa hai lưới đồ, kiểm tra số Zen và nút xác nhận. Các bảng dùng ảnh gốc co theo cùng tỉ lệ với lưới và vùng chọn.
+• Mở bảng sự kiện, kiểm tra Gương Không Gian, hai biểu tượng Rena, bảng xếp hạng Quảng Trường Quỷ và các cửa sổ Công Thành đang được máy chủ cho phép. Khi màn hình hẹp, tên nhân vật trong bảng điểm có hàng riêng.
 
 2. Cài đặt và quay lui
 
-Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.30.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
-Kiểm tra /build.json hiển thị muss2v310001 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
+Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.31.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
+Kiểm tra /build.json hiển thị muss2v320002 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
 
-3. Kiểm tra
+3. Đo trên điện thoại thật
 
-Ảnh và báo cáo ở KIEM_TRA/0_31. Kiểm tra cửa sổ dùng dữ liệu mô phỏng ngoại tuyến trên Edge. Kiểm tra kết nối dừng tại màn hình đăng nhập Sub PK. Dev cần thử trên máy Android, iPhone thật, nhập liệu bằng bàn phím ảo và kiểm tra nội dung động sau khi đăng nhập, đặc biệt tên dài, giao dịch, hàng hóa và sự kiện. Không gửi thông tin đăng nhập cho người khác.
+Trong game, mở Chức năng → Kiểm tra khung cửa sổ → Bắt đầu đo. Đóng bảng, mở từng cửa sổ cần thử rồi quay lại mục đo. Đọc tên loại cửa sổ, chiều rộng × chiều cao hiển thị và cảnh báo nếu có. Bấm Dừng đo để kết thúc. Bắt đầu lần mới hoặc tải lại trang để xóa kết quả.
+• “Đã đo” cho biết các kiểm tra tự động của cửa sổ đó không phát hiện vấn đề. “Kiểm tra” kèm mục mép, lưới, chữ hoặc nút là dấu hiệu cần xem trực tiếp. Phép đo không đánh giá màu sắc hay nội dung giao dịch.
+• Máy chỉ giữ tối đa 32 dòng kết quả trong bộ nhớ trang. Chức năng đo không gửi dữ liệu đi và không ghi tên người chơi, thông tin đăng nhập hay nội dung hội thoại. Nếu cần báo lỗi, ghi dòng cảnh báo, loại máy, hướng màn hình và ảnh đã che thông tin cá nhân.
+
+4. Phạm vi kiểm tra
+
+Xem KIEM_TRA/0_32/frames.json và các ảnh mẫu trong cùng thư mục. 59 tình huống giao diện được dựng bằng dữ liệu mẫu trên Edge với 10 cấu hình màn hình, gồm cả phần khuyết và thanh điều hướng. Dùng hệ tọa độ V56 của bảng 190 × 429, ô đồ 20 × 20, Gương Không Gian 20 × 27, Rena 20 × 20 trước khi thu phóng. Xem thêm page-checks.json cho 10 lượt vuốt và bài thử mở lại hội thoại bốn trang ở ba kích thước khác nhau. Kiểm tra hình học và thao tác không xác nhận mọi hình ảnh ở từng điểm ảnh.
+Kiểm tra máy chủ thật dừng ở màn hình đăng nhập Sub PK. Dev cần thử trên Android, iPhone với bàn phím ảo và dữ liệu đang chạy. Dùng tài khoản thử nghiệm được phép, kiểm tra cả lúc nhận nhiệm vụ, trao đổi với người chơi trên PC và khi sự kiện mở. Không xác nhận giao dịch có giá trị trong lúc kiểm tra giao diện.

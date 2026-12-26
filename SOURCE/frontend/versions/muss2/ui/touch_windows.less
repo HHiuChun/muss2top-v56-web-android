@@ -2,7 +2,7 @@
 .mu-mobile .app:has(.hud[data-phone-open] .muss2-portrait) {
   .muss2-portrait, .quick-list, .quick-tools, .native-shortcuts, .mobile-controls,
   .mobile-menu-cluster, .mobile-move-button, .battle-auto, .muss2-stick, .battle-wheel,
-  .pad-toggle, .pad-loot, .bottom-bar, .extra-war-hud, .party-list, .v56-boss {
+  .pad-toggle, .pad-loot, .bottom-bar, .extra-war-hud, .party-list, .v56-boss, .quest-tracker {
     visibility:hidden;
     &, * {pointer-events:none !important;}
   }
@@ -25,7 +25,7 @@
     container-type:inline-size;
   }
   .mu-item-window {
-    .stat-detail,.table-text,.quest-answer {
+    .stat-detail,.table-text {
       overflow:visible; text-overflow:clip;
       scale:var(--phone-fit,1) 1; transform-origin:left center;
     }
@@ -229,5 +229,142 @@
     .options-plate,.options-keybox,.options-stepper,.options-slider {max-width:100%; min-width:0;}
     .options-plate { min-height:23px; white-space:normal; height:auto; }
     .options-presets {flex-wrap:wrap;}
+  }
+
+  .touch-review {
+    margin:5px 0; color:#c7bdad; font-size:13px;
+    summary {cursor:pointer; padding:6px;}
+  }
+  // Preserve the grid art and its hit boxes. Clip only overdraw from the
+  // transparent border of pre-rendered item pictures, not prices or tooltips.
+  .mu-item-window {
+    .shop-item,.mu-grid-item,.event-dg-item { overflow:clip; }
+    .shop-item,.mu-grid-item,.event-dg-item,.inventory-item {
+      .item-icon { max-width:100%; max-height:100%; object-fit:contain; object-position:center; }
+    }
+    .window-title,.trade-money,.trade-partner-name,.trade-my-name,.trade-partner-level,
+    .shop-browse-title,.shop-tax,.vault-money,.shop-repair-money {
+      scale:var(--phone-fit,1) 1; transform-origin:center;
+      white-space:nowrap; line-height:13px; text-overflow:clip; overflow:visible;
+    }
+    .trade-money,.vault-money {transform-origin:right;}
+    .trade-partner-name,.trade-my-name {transform-origin:left;max-width:96px;}
+    .trade-pc-warning { box-sizing:border-box; overflow-y:auto; touch-action:pan-y; }
+    .item-search,.vault-bulk {box-sizing:border-box;}
+    &.npc-shop {
+      .window-title {top:5px !important;}
+      .shop-tax {top:19px !important; font-size:10px;}
+      .shop-repair-label {left:13px !important; width:49px; text-align:center; font-size:9px;}
+      .shop-repair-money {left:auto !important; right:17px; width:80px; text-align:right;}
+    }
+    &.vault {
+      .item-search,.vault-bulk {top:20px !important; height:15px !important;}
+      .item-search {width:106px !important;}
+    }
+    .shop-browse-title {left:15px; width:160px; box-sizing:border-box;}
+    .shop-info {overflow-y:auto; overflow-wrap:anywhere; touch-action:pan-y;}
+    .mu-grid-price {max-width:100%; font-size:9px; line-height:10px;}
+  }
+  .quest-window {
+    > .quest-line:not(.left) {
+      scale:var(--phone-fit,1) 1; transform-origin:center; line-height:14px;
+      box-sizing:border-box; padding-inline:15px; overflow:visible; text-overflow:clip;
+    }
+    // The original tab plates share one painted edge. Give each touch target its own pixels.
+    .quest-tab + .quest-tab { translate:1px 0; }
+    .quest-tab + .quest-tab + .quest-tab { translate:2px 0; }
+    .quest-copy:empty { display:none; }
+    .quest-copy {
+      position:absolute; left:12px; width:166px; overflow:auto;
+      touch-action:pan-y; overscroll-behavior:contain; scrollbar-width:thin;
+      scrollbar-color:#918b81 #171516; pointer-events:auto;
+      .quest-line,.quest-answer {
+        position:static; width:100% !important; height:auto !important; scale:none;
+        box-sizing:border-box; overflow:visible; overflow-wrap:anywhere;
+        white-space:normal !important; line-height:14px !important; padding:0 2px;
+      }
+      .quest-answer {
+        display:flex; align-items:center; min-height:25px; padding:4px;
+        margin:0 0 3px; background:#0908085e; border:1px solid #83745d;
+        text-align:left; touch-action:pan-y;
+      }
+    }
+  }
+  .event-window {
+    .event-title:not(:has(*)),.event-intro:not(:has(*)) {
+      left:12px !important; width:166px !important; box-sizing:border-box;
+      white-space:nowrap; line-height:14px; overflow:visible; text-overflow:clip;
+      scale:var(--phone-fit,1) 1; transform-origin:center;
+    }
+    .event-title:not(:has(*)) {left:22px !important; width:146px !important;}
+  }
+  .event-prompt {
+    display:flex; flex-direction:column; justify-content:center;
+    box-sizing:border-box; padding:9px 14px 44px;
+    .event-prompt-line {
+      position:static; flex:none; width:100%; line-height:18px; white-space:nowrap;
+      scale:var(--phone-fit,1) 1; transform-origin:center;
+    }
+  }
+  .economy-prompt-line,.kanturu-line,.kanturu-subject {
+    scale:var(--phone-fit,1) 1; transform-origin:center;
+  }
+  .event-result[data-phone-frame] {
+    width:var(--ww) !important; max-height:var(--wh); padding:10px !important;
+    background:#0b090ad9; white-space:normal; overflow-wrap:anywhere; font-size:13px;
+    overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
+    pointer-events:auto; scrollbar-width:thin; container-type:inline-size;
+    .event-result-line:empty {height:4px !important;}
+    .event-result-line:not(:empty) {height:auto !important; min-height:16px; line-height:1.3;}
+    .event-result-line:has(.event-result-cell) {
+      display:grid; grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)); gap:4px;
+      padding:3px 0; border-bottom:1px solid #ffffff1c;
+    }
+    .event-result-cell {
+      position:static; white-space:nowrap; min-width:0; text-align:left;
+      scale:var(--phone-fit,1) 1; transform-origin:left center; font-variant-numeric:tabular-nums;
+      &:only-child {grid-column:1/-1; text-align:center; white-space:normal;}
+    }
+    @container (max-width:380px) {
+      .event-result-line:has(.event-result-cell) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .event-result-cell:first-child {grid-column:1/-1;}
+    }
+  }
+  .cs-service {
+    .cs-body,.cs-scroll,.cs-feedback {overflow:auto; overscroll-behavior:contain; touch-action:pan-y;}
+    .cs-feedback {max-height:29px; left:13px; right:13px; width:auto; bottom:45px;}
+    .cs-line > *, .cs-row > * {min-width:0; overflow-wrap:anywhere;}
+    .cs-row button {margin:2px 0; min-height:26px; height:auto; white-space:normal;}
+    .cs-map {flex:none;}
+    h3 {margin-inline:25px;}
+  }
+
+  .event-window {
+    // NewUIDoppelGangerWindow.cpp:196-203, local y = 50 + 75.
+    .event-dg-item {
+      left:85px !important; top:125px !important; width:20px !important; height:27px !important;
+    }
+    // NewUIGoldBowmanLena.cpp:278-291, x = 520 - (640 - 190).
+    .event-intro:has(> span > .item-icon) {
+      display:flex; align-items:center; gap:8px; left:70px !important; width:106px !important;
+      top:200px !important; height:20px !important; line-height:20px !important;
+      > span {
+        display:grid !important; place-items:center; width:20px !important;
+        height:20px !important; overflow:clip;
+      }
+      .item-icon {max-width:100%; max-height:100%; object-fit:contain;}
+    }
+    div:has(> .event-intro > span > .item-icon) ~ div > .event-intro:has(> span > .item-icon) {top:242px !important;}
+    .event-title:not(:has(*)), .event-intro:not(:has(*)) { transform-origin:left center; }
+  }
+  .chaos-menu-line:not([style*="max-height"]), .lahap-text,.lahap-list-line {
+    line-height:14px; white-space:nowrap; scale:var(--phone-fit,1) 1; transform-origin:left center;
+  }
+  .chaos-menu-line[style*="max-height"],.lahap-list,.balgass-entry-text {
+    overscroll-behavior:contain; touch-action:pan-y; overflow-wrap:anywhere;
+  }
+  .lahap-list-line {min-height:19px; line-height:19px;}
+  .quest-window > .quest-line:not(.left),.event-prompt-line,.kanturu-line,.kanturu-subject {
+    transform-origin:left center;
   }
 }

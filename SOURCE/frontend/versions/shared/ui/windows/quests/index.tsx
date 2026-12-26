@@ -275,6 +275,15 @@ const RequirementList = ({ lines, top, height }: { lines: readonly QuestRequirem
   </>
 );
 
+// Keep the atlas, controls and native page/answer indices. Only touch gets
+// scrollable text between the fixed dividers of NewUINPCQuest.cpp.
+type TouchLayout = {touch?: boolean};
+const QuestCopy = observer(({touch, top, bottom, children}: TouchLayout & {
+  top:number;bottom:number;children:React.ReactNode;
+}) => touch ? (
+  <div className="quest-copy" data-no-drag="true" style={{top,height:bottom-top}}>{children}</div>
+) : <>{children}</>);
+
 // ---- CNewUINPCQuest ---------------------------------------------------------
 
 /**
@@ -284,7 +293,7 @@ const RequirementList = ({ lines, top, height }: { lines: readonly QuestRequirem
  * otherwise the answers sit under the separator and a zen box shows the
  * offering.
  */
-const NpcQuestWindow = observer(() => {
+const NpcQuestWindow = observer(({touch}:TouchLayout) => {
   if (!legacyQuestWindowOpen()) return null;
 
   const index = legacyQuestCurrentIndex();
@@ -313,9 +322,11 @@ const NpcQuestWindow = observer(() => {
 
       <Separator y={NPC_LINE_Y} />
 
-      {lines.map((line, i) => (
-        <Line key={i} y={textTop + i * NPC_LINE_STEP} text={line} color={COLOR.text} />
-      ))}
+      <QuestCopy touch={touch} top={50} bottom={inProgress ? 125 : 215}>
+        {lines.map((line, i) => (
+          <Line key={i} y={textTop + i * NPC_LINE_STEP} text={line} color={COLOR.text} />
+        ))}
+      </QuestCopy>
 
       {inProgress && (
         <>
@@ -357,17 +368,19 @@ const NpcQuestWindow = observer(() => {
         </>
       )}
 
-      {answers.map((answer, i) => (
-        <div
-          key={i}
-          className="quest-answer"
-          data-no-drag="true"
-          style={{ top: answersTop + i * NPC_LINE_STEP, color: COLOR.answer }}
-          onClick={() => answerLegacyQuest(i)}
-        >
-          {answer.text}
-        </div>
-      ))}
+      <QuestCopy touch={touch} top={inProgress ? 127 : 230} bottom={inProgress ? 216 : 358}>
+        {answers.map((answer, i) => (
+          <div
+            key={i}
+            className="quest-answer"
+            data-no-drag="true"
+            style={{ top: answersTop + i * NPC_LINE_STEP, color: COLOR.answer }}
+            onClick={() => answerLegacyQuest(i)}
+          >
+            {answer.text}
+          </div>
+        ))}
+      </QuestCopy>
 
       {notStarted && needZen > 0 && (
         <>
@@ -394,7 +407,7 @@ const NpcQuestWindow = observer(() => {
 
 // ---- the NPC's quest list (CNewUINPCDialogue::ProcessQuestListReceive) ------
 
-const QuestListDialog = observer(() => {
+const QuestListDialog = observer(({touch}:TouchLayout) => {
   if (!questListOpen()) return null;
 
   const entries = questListEntries();
@@ -410,24 +423,26 @@ const QuestListDialog = observer(() => {
       <Line y={QP_NPC_TEXT_Y} left={QP_TEXT_X} text={t('quest.whichQuest')} color={COLOR.text} />
 
       <Separator y={QP_NPC_TEXT_Y + QP_TEXT_GAP} />
-      {entries.map((entry, i) => (
-        <div
-          key={entry.key}
-          className={`quest-answer block${busy ? ' disabled' : ''}`}
-          data-no-drag="true"
-          style={{
-            top: QP_NPC_TEXT_Y + QP_TEXT_GAP * 3 + i * QP_TEXT_GAP,
-            left: 11,
-            width: QP_ANSWER_WIDTH,
-            color: COLOR.text,
-            textAlign: 'left',
-            fontWeight: 'normal',
-          }}
-          onClick={uiClick(() => selectQuest(entry.number, entry.group))}
-        >
-          {i + 1}.{entry.subject}
-        </div>
-      ))}
+      <QuestCopy touch={touch} top={96} bottom={385}>
+        {entries.map((entry, i) => (
+          <div
+            key={entry.key}
+            className={`quest-answer block${busy ? ' disabled' : ''}`}
+            data-no-drag="true"
+            style={{
+              top: QP_NPC_TEXT_Y + QP_TEXT_GAP * 3 + i * QP_TEXT_GAP,
+              left: 11,
+              width: QP_ANSWER_WIDTH,
+              color: COLOR.text,
+              textAlign: 'left',
+              fontWeight: 'normal',
+            }}
+            onClick={uiClick(() => selectQuest(entry.number, entry.group))}
+          >
+            {i + 1}.{entry.subject}
+          </div>
+        ))}
+      </QuestCopy>
 
       <ExitButton onClick={closeQuestList} />
     </MuItemWindow>
@@ -441,7 +456,7 @@ const QuestListDialog = observer(() => {
  * the hero's answers, or - once the quest runs - the requirement / reward
  * list with the Complete button.
  */
-const QuestProgressWindow = observer(() => {
+const QuestProgressWindow = observer(({touch}:TouchLayout) => {
   const [page, setPage] = useState(0);
 
   if (!questProgressOpen()) return null;
@@ -484,9 +499,11 @@ const QuestProgressWindow = observer(() => {
       {!detached && <Line y={QP_NPC_NAME_Y} left={QP_TEXT_X} text={npcName} bold color={COLOR.s6NpcName} />}
       <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={uiClick(closeQuestProgress)} />
 
-      {pageLines.map((line, i) => (
-        <Line key={i} y={(detached ? 59 : QP_NPC_TEXT_Y) + i * QP_TEXT_GAP} left={detached ? 20 : QP_TEXT_X} text={line} color={COLOR.text} />
-      ))}
+      <QuestCopy touch={touch} top={detached ? 59 : 66} bottom={163} key={shownPage}>
+        {pageLines.map((line, i) => (
+          <Line key={i} y={(detached ? 59 : QP_NPC_TEXT_Y) + i * QP_TEXT_GAP} left={detached ? 20 : QP_TEXT_X} text={line} color={COLOR.text} />
+        ))}
+      </QuestCopy>
 
       {shownPage > 0 && (
         <div className="quest-button" data-no-drag="true" style={{ left: detached ? 131 : PAGE_BUTTON_L_X, top: detached ? 165 : PAGE_BUTTON_Y }}>
@@ -517,33 +534,35 @@ const QuestProgressWindow = observer(() => {
         <Line y={QP_PLAYER_NAME_Y} left={QP_TEXT_X} text={Hero.name} bold color={COLOR.heroName} />
       )}
 
-      {mode === 'playerWords' && (
-        <>
-          {!detached && playerLines.map((line, i) => (
-            <Line key={i} y={QP_PLAYER_TEXT_Y + i * QP_TEXT_GAP} left={QP_TEXT_X} text={line} color={COLOR.text} />
-          ))}
-          {answers.map((answer, i) => (
-            <div
-              key={i}
-              className={`quest-answer block${busy ? ' disabled' : ''}`}
-              data-no-drag="true"
-              style={{
-                top: detached ? 203 + blocks[i].top : QP_ANSWERS_Y + i * QP_TEXT_GAP,
-                left: detached ? 18 : 11,
-                width: detached ? 154 : QP_ANSWER_WIDTH,
-                lineHeight: detached ? QP_TEXT_GAP + 'px' : undefined,
-                whiteSpace: detached ? 'pre' : undefined,
-                color: COLOR.text,
-                textAlign: 'left',
-                fontWeight: 'normal',
-              }}
-              onClick={() => answerQuestStep(i)}
-            >
-              {detached ? blocks[i].lines.join('\n') : answer}
-            </div>
-          ))}
-        </>
-      )}
+      <QuestCopy touch={touch} top={detached ? 203 : 223} bottom={381}>
+        {mode === 'playerWords' && (
+          <>
+            {!detached && (touch ? questProgressPlayerLines() : playerLines).map((line, i) => (
+              <Line key={i} y={QP_PLAYER_TEXT_Y + i * QP_TEXT_GAP} left={QP_TEXT_X} text={line} color={COLOR.text} />
+            ))}
+            {answers.map((answer, i) => (
+              <div
+                key={i}
+                className={`quest-answer block${busy ? ' disabled' : ''}`}
+                data-no-drag="true"
+                style={{
+                  top: detached ? 203 + blocks[i].top : QP_ANSWERS_Y + i * QP_TEXT_GAP,
+                  left: detached ? 18 : 11,
+                  width: detached ? 154 : QP_ANSWER_WIDTH,
+                  lineHeight: detached ? QP_TEXT_GAP + 'px' : undefined,
+                  whiteSpace: detached ? 'pre' : undefined,
+                  color: COLOR.text,
+                  textAlign: 'left',
+                  fontWeight: 'normal',
+                }}
+                onClick={() => answerQuestStep(i)}
+              >
+                {detached && !touch ? blocks[i].lines.join('\n') : answer}
+              </div>
+            ))}
+          </>
+        )}
+      </QuestCopy>
 
       {mode === 'requestReward' && (
         <>
@@ -575,7 +594,7 @@ const QuestProgressWindow = observer(() => {
  * "Accept a quest.", the NPC's quest list) are paged eleven lines at a time,
  * each answer a block that lights up under the mouse (`RenderSelTextBlock`).
  */
-const NpcDialogueWindow = observer(() => {
+const NpcDialogueWindow = observer(({touch}:TouchLayout) => {
   const [npcPage, setNpcPage] = useState(0);
   const [selPage, setSelPage] = useState(0);
 
@@ -631,9 +650,11 @@ const NpcDialogueWindow = observer(() => {
         </>
       )}
 
-      {pageLines.map((line, i) => (
-        <Line key={i} y={ND_NPC_TEXT_Y + i * ND_TEXT_GAP} left={ND_TEXT_X} text={line} color={COLOR.text} />
-      ))}
+      <QuestCopy touch={touch} top={59} bottom={163} key={touch ? 'words-' + shownNpcPage : undefined}>
+        {pageLines.map((line, i) => (
+          <Line key={i} y={ND_NPC_TEXT_Y + i * ND_TEXT_GAP} left={ND_TEXT_X} text={line} color={COLOR.text} />
+        ))}
+      </QuestCopy>
 
       {shownNpcPage > 0 && (
         <div className="quest-button" data-no-drag="true" style={{ left: ND_PAGE_L_X, top: ND_NPC_PAGE_Y }}>
@@ -648,30 +669,32 @@ const NpcDialogueWindow = observer(() => {
 
       <Separator y={ND_LINE_Y} />
 
-      {showAnswers &&
-        answerBlocks.map(answer => (
-          <div
-            key={answer.index}
-            className={`quest-answer block${busy ? ' disabled' : ''}`}
-            data-no-drag="true"
-            style={{
-              top: answer.top,
-              left: ND_SEL_X,
-              width: ND_SEL_WIDTH,
-              height: answer.lines.length * ND_TEXT_GAP,
-              color: COLOR.text,
-              textAlign: 'left',
-              fontWeight: 'normal',
-            }}
-            onClick={() => answerNpcDialogue(answer.index)}
-          >
-            {answer.lines.map((line, i) => (
-              <div key={i} style={{ position: 'absolute', left: ND_TEXT_X - ND_SEL_X, top: ND_SEL_TEXT_Y - ND_SEL_BLOCK_Y + i * ND_TEXT_GAP, whiteSpace: 'nowrap' }}>
-                {line}
-              </div>
-            ))}
-          </div>
-        ))}
+      <QuestCopy touch={touch} top={203} bottom={365} key={touch ? 'answers-' + shownSelPage : undefined}>
+        {showAnswers &&
+          answerBlocks.map(answer => (
+            <div
+              key={answer.index}
+              className={`quest-answer block${busy ? ' disabled' : ''}`}
+              data-no-drag="true"
+              style={{
+                top: answer.top,
+                left: ND_SEL_X,
+                width: ND_SEL_WIDTH,
+                height: answer.lines.length * ND_TEXT_GAP,
+                color: COLOR.text,
+                textAlign: 'left',
+                fontWeight: 'normal',
+              }}
+              onClick={() => answerNpcDialogue(answer.index)}
+            >
+              {touch ? npcDialogueAnswers()[answer.index].text : answer.lines.map((line, i) => (
+                <div key={i} style={{ position: 'absolute', left: ND_TEXT_X - ND_SEL_X, top: ND_SEL_TEXT_Y - ND_SEL_BLOCK_Y + i * ND_TEXT_GAP, whiteSpace: 'nowrap' }}>
+                  {line}
+                </div>
+              ))}
+            </div>
+          ))}
+      </QuestCopy>
 
       {showAnswers && shownSelPage > 0 && (
         <div className="quest-button" data-no-drag="true" style={{ left: ND_PAGE_L_X, top: ND_SEL_PAGE_Y }}>
@@ -991,14 +1014,22 @@ const GiveUpPrompt = observer(() => {
 
 export { QuestTracker } from './tracker';
 
+// Unmount on close so a mobile conversation starts at its first page on the next visit.
+const TouchDialogue = observer(() => npcDialogueOpen() ? <NpcDialogueWindow touch /> : null);
+const TouchProgress = observer(() =>
+  questProgressOpen() ? <QuestProgressWindow touch key={questProgressKey()} /> : null,
+);
+
 /** Every quest window; registered by `window.ts`. */
-export const QuestWindows = () => (
+export const QuestWindows = ({touch}:TouchLayout) => (
   <>
-    <NpcQuestWindow />
-    <NpcDialogueWindow />
-    <QuestListDialog />
-    <QuestProgressWindow />
+    <NpcQuestWindow touch={touch} />
+    {touch ? <TouchDialogue /> : <NpcDialogueWindow />}
+    <QuestListDialog touch={touch} />
+    {touch ? <TouchProgress /> : <QuestProgressWindow />}
     <MyQuestInfoWindow />
     <GiveUpPrompt />
   </>
 );
+
+export const TouchQuestWindows = observer(() => <QuestWindows touch />);

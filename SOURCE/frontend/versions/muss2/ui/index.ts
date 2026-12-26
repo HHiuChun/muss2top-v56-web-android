@@ -32,9 +32,13 @@ import { NativeHud } from './panels';
 import { WebTouchMenu } from './combat_pad';
 import { TravelMinimap } from './quick_controls';
 import { NativePartyWindow } from './extras';
+import { TouchTradeWindow } from '../../shared/ui/windows/trade';
+import { TouchQuestWindows } from '../../shared/ui/windows/quests';
 import { TouchMoveWindow } from '../../shared/ui/windows/move_command_window';
 export const windows = [
   ...(isMobileDevice() ? [
+    defineWindow({ id: 'trade', module: 'trade', slot: 'hud', order: 120, component: TouchTradeWindow }),
+    defineWindow({ id: 'quests', module: 'quests', slot: 'hud', order: 300, component: TouchQuestWindows }),
     defineWindow({ id: 'move_command', slot: 'hud', order: 200, component: TouchMoveWindow }),
   ] : []),
   ...(!isMobileDevice() ? [

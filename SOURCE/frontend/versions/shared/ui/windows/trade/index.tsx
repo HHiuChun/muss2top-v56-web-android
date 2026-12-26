@@ -111,7 +111,7 @@ const AcceptTrade=observer(()=>{
  * Items only move in and out of the lower tray; every change drops both
  * accept marks, which is what the server does anyway.
  */
-export const TradeWindow = observer(() => {
+export const TradeWindow = observer(({touch=false}:{touch?:boolean}) => {
   if (!Economy.tradeOpen) return null;
 
   const picked = Bag.pickedItem;
@@ -202,7 +202,7 @@ export const TradeWindow = observer(() => {
       />
 
       {}
-      {tradeProfile ? <div className="trade-pc-warning" ref={node=>{
+      {tradeProfile || touch ? <div className="trade-pc-warning" ref={node=>{
         if(!node)return;
         for(let size=10;size>=6;size-=.25){
           node.style.fontSize=size+'px';
@@ -333,3 +333,5 @@ export const TradeWindow = observer(() => {
     </MuItemWindow>
   );
 });
+
+export const TouchTradeWindow = observer(() => <TradeWindow touch />);

@@ -1,4 +1,6 @@
 import { GameOptions, setGameOption, UI_SCALE_MAX, uiScaleFactor } from '@/controllers/settings';
+import { isMobileDevice } from '@/controllers/interface/mobile';
+import { windowReview } from './touch_review';
 import { pcWindows } from './layout';
 import { ServiceFrame, PcTabList, PcServiceFrame, centeredPane, usePcPane } from './pc_windows';
 import { useState } from 'react';
@@ -82,7 +84,18 @@ const Advanced = observer(() => {
   </>;
 });
 
-const Menu = observer(() => <><InterfaceSize/><div className="extra-menu"><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('pc')}>Shop Danh Vọng</button><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('cash')}>CashShop</button>{(Object.keys(title) as Exclude<ExtraPanel, null>[]).filter(p => p !== 'menu' && p !== 'npc').map(p => <button key={p} onClick={() => { if (p === 'mix') mix.open(2); openExtra(p); }}>{title[p]}</button>)}<button disabled={!x.online} onClick={() => x.buffNpc()}>Buff NPC miễn phí</button><button disabled={!x.online || x.autoHP === null} onClick={() => x.toggleAutoHP()}>Tự dùng HP: {x.autoHP === null ? 'Chờ đồng bộ' : x.autoHP ? 'Bật' : 'Tắt'}</button></div></>);
+const Review = observer(() => {
+  const [active,setActive]=useState(windowReview.enabled);
+  return <details className="touch-review">
+    <summary>Kiểm tra khung cửa sổ</summary>
+    <p>Bật đo, mở các cửa sổ rồi trở lại đây xem kết quả. Chỉ lưu số đo trên máy đến khi tải lại trang.</p>
+    <button aria-pressed={active} onClick={()=>{windowReview.toggle();setActive(windowReview.enabled);}}>
+      {active ? 'Dừng đo' : 'Bắt đầu đo'}
+    </button>
+    {windowReview.summary().map(line=><p key={line}>{line}</p>)}
+  </details>;
+});
+const Menu = observer(() => <><InterfaceSize/>{isMobileDevice() && <Review/>}<div className="extra-menu"><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('pc')}>Shop Danh Vọng</button><button disabled={x.busy&&!Session.isOffline} onClick={()=>openNativeShop('cash')}>CashShop</button>{(Object.keys(title) as Exclude<ExtraPanel, null>[]).filter(p => p !== 'menu' && p !== 'npc').map(p => <button key={p} onClick={() => { if (p === 'mix') mix.open(2); openExtra(p); }}>{title[p]}</button>)}<button disabled={!x.online} onClick={() => x.buffNpc()}>Buff NPC miễn phí</button><button disabled={!x.online || x.autoHP === null} onClick={() => x.toggleAutoHP()}>Tự dùng HP: {x.autoHP === null ? 'Chờ đồng bộ' : x.autoHP ? 'Bật' : 'Tắt'}</button></div></>);
 const Bank = observer(() => {
   const [type, setType] = useState(0), [count, setCount] = useState(1), [choice, setChoice] = useState('');
   const items = nativeInventory().filter(i => i.slot >= 12), selected = items.find(i => `${i.slot}|${i.fingerprint}` === choice);
