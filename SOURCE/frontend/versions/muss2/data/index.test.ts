@@ -17,5 +17,6 @@ it('uses the PC Lorencia ground and Arena flags, retaining all used texture slot
  expect(nativeData.classicVisuals).toBe(true);
 });
 it('uses the main PC camera, the visible 432 lines and the high density drawing buffer',()=>{
- expect(nativeData.desktopView).toEqual({distance:1000,backoff:100,tilt:48.5,fov:35,sceneHeight:432/480,maxRatio:2,mapTitleTop:220/480});
+ expect(nativeData.desktopView).toEqual({distance:1000,backoff:100,tilt:48.5,fov:35,sceneHeight:432/480,maxRatio:2,mapTitleTop:220/480,
+   wheelZoom:{min:15,max:70,step:5,tilt:1.5,backoff:30},sampleFloor:1.25});
 });

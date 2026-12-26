@@ -4,7 +4,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import '../controllers/interface/root.less';
-import './logic';
+import { pumpSession } from './logic';
 // Content model classes register here, at boot, where no controller can reach (controllers import no content).
 import '@versions/shared/monsters/models';
 // ...and the wearers' cloths (capes, robes, hair) hand their rule to the actors.
@@ -356,6 +356,7 @@ engine.runRenderLoop(() => {
 // No frames from the browser (a hidden tab, a minimised window): the logic goes on from a worker
 // tick, never the draw (app/backgroundTick.ts). beginFrame measures the step map objects read.
 installBackgroundTick(now => {
+  if (gameVersion.protocol.livePacket) pumpSession(now);
   engine.beginFrame();
   runFrame(now, false);
   engine.endFrame();
@@ -363,7 +364,7 @@ installBackgroundTick(now => {
 
 const display = gameVersion.data.desktopView;
 if (display) engine.adaptToDeviceRatio = false;
-const onResize = () => display ? fitDisplay(engine, canvas, display.maxRatio) : engine.resize();
+const onResize = () => display ? fitDisplay(engine, canvas, display.maxRatio, display.sampleFloor) : engine.resize();
 
 window.addEventListener('resize', onResize);
 

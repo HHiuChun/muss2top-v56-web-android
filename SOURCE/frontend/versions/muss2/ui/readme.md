@@ -130,3 +130,9 @@ visit the target NPC or service and return to the same menu. Only static
 categories, rounded frame dimensions and geometry warnings are retained
 in memory. A full reload clears the results. This tool sends no packets
 and cannot verify the outcome of an operation on the live server.
+
+## Web PC 0.33.0
+
+The desktop HUD follows Winmain.cpp and NewUIMainFrameWindow.cpp. It projects the 640 by 480 stage independently on X and Y. Buffs retain source atlas cells and use the NewUIBuffWindow.cpp destination of 15 by 19, starting at 220,15 with a 20 by 24 step. The mobile layout retains its existing scaling. F10 toggles the native camera controls. F11 restores the default view.
+
+M opens the native MoveReq list even with stale bindings. Online moves send the selected index and wait for the GameServer. The MUSS2 packet list registers the ten-byte Move.h reply by code and length because byte 3 is alignment padding. The offline demo reads the client gates, with the supplied Move.xml targets for the two Aida placeholders. The MUSS2 profile has no Master window, A binding, skill tree requests or Master experience display.

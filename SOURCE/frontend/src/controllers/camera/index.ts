@@ -92,13 +92,18 @@ export const cameraView = observable({ moved: false });
 
 // Undefined retains the default Ctrl+wheel and Ctrl+middle drag bindings.
 let directCamera: boolean | undefined;
+let wheelTarget=0;
+let wheelDelta=0;
+const zoomFrame={tilt:0,backoff:0};
 export function setDirectCamera(enabled?: boolean): void {
+  if (framing?.wheelZoom && enabled!==true) resetCamera();
   directCamera = enabled;
 }
 
 /** Back to the map's opening frame: its level, the default heading, no tilt. */
 export function resetCamera(): void {
   level = openingLevel;
+  wheelTarget=wheelDelta=0;
   headingDeg = DEFAULT_HEADING_DEG;
   pitchOffsetDeg = 0;
 }
@@ -108,7 +113,7 @@ function syncMoved(): void {
   const moved =
     GameOptions.cameraControl &&
     isOn('cameraKeepsView') &&
-    (level !== openingLevel || Math.abs(pitchOffsetDeg) > 0.5 || turn > 0.5);
+    (level !== openingLevel || wheelTarget!==0 || Math.abs(pitchOffsetDeg) > 0.5 || turn > 0.5);
   if (moved !== cameraView.moved) runInAction(() => (cameraView.moved = moved));
 }
 
@@ -247,7 +252,7 @@ export function installCameraControl(
     // its NDC into the full canvas, preserving the pixels behind the bar.
     // The same matrix is used for meshes, picking, nameplates and skill FX.
     camera.onProjectionMatrixChangedObservable.add(() => {
-      if (!isActive() || !GameOptions.cameraControl) return;
+      if (!isActive() || (!frame.wheelZoom && !GameOptions.cameraControl)) return;
       const matrix = camera.getProjectionMatrix();
       const engine = camera.getEngine();
       const height = engine.getRenderHeight(), width = engine.getRenderWidth();
@@ -279,6 +284,11 @@ export function installCameraControl(
       if (!(directCamera ?? ev.ctrlKey) || ev.target !== canvas) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
+      if (framing?.wheelZoom) {
+        const z=framing.wheelZoom;
+        wheelTarget=Math.max(z.min-framing.fov,Math.min(z.max-framing.fov,wheelTarget+Math.sign(ev.deltaY)*z.step));
+        return;
+      }
       if (ev.deltaY < 0) level--;
       else if (ev.deltaY > 0) level++;
 
@@ -338,7 +348,7 @@ export function installCameraControl(
   // `cameraKeepsView` keeps the player's view unless the map pins a distance.
   EventBus.on('warpCompleted', ({ map }) => {
     openingLevel = openingLevelFor(map);
-    if (isOn('cameraKeepsView') && byWorld.get(map)?.distance === undefined) return;
+    if (!framing?.wheelZoom && isOn('cameraKeepsView') && byWorld.get(map)?.distance === undefined) return;
     resetCamera();
     distance = DISTANCE_BY_LEVEL[level];
   });
@@ -409,14 +419,15 @@ export function updateGameCamera(
   heroModel: TransformNode | null,
   dt: number
 ): void {
-  if (framing && GameOptions.cameraControl && projectedInset !== viewInset) camera.getProjectionMatrix(true);
+  if (framing && (framing.wheelZoom || GameOptions.cameraControl) && projectedInset !== viewInset) camera.getProjectionMatrix(true);
   // Zoomed back out, or an option went off under the lock: hand the pointer
   // back. The World-state half of the gate is the wiring's, which releases
   // the lock itself on the way out. Reads last frame's distance, which is a
   // frame the player spends still holding the mouse.
   if (isMouseLookActive() && !canMouseLook()) releaseMouseLook();
 
-  if (!GameOptions.cameraControl) {
+  if (!GameOptions.cameraControl && framing?.wheelZoom) resetCamera();
+  if (!GameOptions.cameraControl && !framing?.wheelZoom) {
     syncMoved();
     camera.beta -= quakeBeta;
     if (wroteCamera && classic) {
@@ -460,7 +471,17 @@ export function updateGameCamera(
   // sit distance-150 above the base height (the hero's ground, unless the
   // map pins it).
   const groundOffset = layer?.groundHeight === undefined ? 0 : layer.groundHeight - camera.target.y * MU_SCALE;
-  const view = viewGeometry(distance, close, framing, groundOffset);
+  // CGMCameraWorld::SmoothCam changes the angle and eye height only on the near side.
+  const zoom=framing?.wheelZoom;
+  if (framing && zoom) {
+    const diff=wheelTarget-wheelDelta;
+    const step=Math.max(.01,1-Math.pow(.90,Math.abs(diff)))*dt*REFERENCE_FPS;
+    wheelDelta+=Math.sign(diff)*Math.min(Math.abs(diff),step);
+    const near=Math.max(0,-wheelDelta);
+    zoomFrame.tilt=framing.tilt+near*zoom.tilt;
+    zoomFrame.backoff=framing.backoff+near*zoom.backoff;
+  }
+  const view = viewGeometry(distance, close, zoom ? zoomFrame : framing, groundOffset);
   camera.target.y += (view.lift + EYE_HEIGHT_MU * close + headBob(camera, close, dt)) / MU_SCALE;
 
   // The drag pitch orbits the ported frame around the target: same radius,
@@ -483,7 +504,7 @@ export function updateGameCamera(
   // so first person moves with the slider and the default still lands on
   // FIRST_PERSON_FOV_DEG.
   camera.fov =
-    (GameOptions.cameraFov + FIRST_PERSON_WIDEN_DEG * close) * RAD;
+    (zoom && framing ? framing.fov+wheelDelta : GameOptions.cameraFov + FIRST_PERSON_WIDEN_DEG * close) * RAD;
 
   // Closing in walks the near plane out with the frame: at the eye it is what
   // keeps the hero's own aura and crackle - which emit around the body the

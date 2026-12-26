@@ -15,7 +15,8 @@ import { useEventBus } from '@/controllers/interface/hooks';
 import { EventBus } from '@/core/eventBus';
 import { ENUM_WORLD } from '@/core/types';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
-import { loadMoveReqList, type MoveReqEntry } from '@/controllers/assets/mu';
+import { gameVersion } from '@/version';
+import { loadGates, type Gate, loadMoveReqList, type MoveReqEntry } from '@/controllers/assets/mu';
 import { WarpFavourites } from '@/modules/warp/warpFavourites';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuText } from '@/controllers/interface/components/mu_text';
@@ -219,6 +220,12 @@ const Row = observer(({
 export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: boolean }) => {
   const [entries, setEntries] = useState<readonly MoveReqEntry[]>([]);
   const [first, setFirst] = useState(0);
+  const [gates,setGates]=useState<readonly Gate[]>([]);
+  const preview=!!gameVersion.protocol.nativeMoveList && Session.isOffline;
+  const destination=(entry:MoveReqEntry)=>{
+    const g = gates[gameVersion.protocol.previewMoveGates?.[entry.index] ?? entry.gate];
+    return g && (g.x1 || g.y1 || g.x2 || g.y2) ? g : undefined;
+  };
   const dragging = useRef<{ pointerId: number; startY: number; startFirst: number } | null>(null);
   const open = MuWindows.isOpen('move_command');
   const chrome = useWindowChrome(WINDOW_ID, {
@@ -248,6 +255,7 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
     // `OpenningProcess`: back to the top every time it opens.
     setFirst(0);
     let cancelled = false;
+    if (preview) void loadGates().then(table=>{if (!cancelled) setGates(table);},()=>{if (!cancelled) setGates([]);});
     loadMoveReqList().then(
       list => {
         if (!cancelled) setEntries(list);
@@ -257,7 +265,7 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
     return () => {
       cancelled = true;
     };
-  }, [open]);
+  }, [open,preview]);
 
   if (!open) return null;
 
@@ -305,19 +313,29 @@ export const MoveCommandWindow = observer(({ touchList = false }: { touchList?: 
   };
 
   const warpTo = (entry: MoveReqEntry) => {
+    if (preview) {
+      const gate=destination(entry);
+      if (!gate) return;
+      closeMoveWindow();
+      const pos={x:Math.floor((gate.x1+gate.x2)/2),y:Math.floor((gate.y1+gate.y2)/2)};
+      EventBus.emit('requestWarp',{map:gate.map,pos});
+      return;
+    }
     closeMoveWindow();
     if (Session.isOffline) {
       const map = OFFLINE_MAPS[entry.index];
       if (map !== undefined) EventBus.emit('requestWarp', { map });
       return;
     }
-    warpCommandRequest(SERVER_INDEX[entry.index] ?? entry.index);
+    // NewUIMoveCommandWindow.cpp:524 sends _ReqInfo.index unchanged.
+    warpCommandRequest(gameVersion.protocol.nativeMoveList ? entry.index : SERVER_INDEX[entry.index] ?? entry.index);
   };
 
   const rows = (touchList ? ordered : visible).map((entry, i) => (
         <Row
           key={entry.index}
-          row={rowState(entry, level, money, cls, pk)}
+          row={preview ? {entry,reqLevel:effectiveMoveLevel(entry.reqLevel,cls),levelOk:true,zenOk:true,
+            canMove:!!destination(entry)} : rowState(entry, level, money, cls, pk)}
           y={ROWS.y + i * ROW_HEIGHT}
           onClick={() => warpTo(entry)}
         />

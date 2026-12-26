@@ -139,3 +139,10 @@ describe('applyRenderScale', () => {
     expect(state.level).toBeCloseTo(1, 10);
   });
 });
+
+it('adds bounded supersampling without multiplying high DPI or changing other builds',()=>{
+ expect(displayDensity(1914,909,1,2,1.25)).toBe(1.25);
+ expect(displayDensity(1914,909,1.5,2,1.25)).toBe(1.5);
+ expect(displayDensity(3840,2160,1,2,1.25)).toBe(1);
+ expect(displayDensity(1914,909,1,2)).toBe(1);
+});

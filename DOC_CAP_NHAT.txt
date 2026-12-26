@@ -1,26 +1,19 @@
-﻿Muss2.top | Web Mobi 0.32.0 | muss2v320002
+﻿Muss2.top | Web PC 0.33.0 | muss2v330002
 
-Gói cập nhật dành cho 0.31.0. Nếu cài mới hoặc đang dùng 0.30 trở về trước, tải bộ đầy đủ 0.32.0.
+Gói cập nhật dành cho 0.32.0. Nếu cài mới hoặc đang dùng 0.31 trở về trước, tải bộ đầy đủ 0.33.0.
 
-1. NPC, nhiệm vụ, giao dịch và sự kiện trên điện thoại
+1. Thử Web PC
 
-Mở /choi.html?mobile=1 rồi chọn Web Mobi. Thử cả khi xoay dọc và xoay ngang. Để kiểm tra web PC, dùng /choi.html?mobile=0.
-• Hội thoại và nhiệm vụ tách phần nội dung khỏi các câu trả lời. Dòng dài tự xuống hàng. Dùng mũi tên để đọc tiếp. Khi gặp lại NPC, hội thoại bắt đầu từ trang đầu. Vuốt bên trong phần văn bản hoặc danh sách khi còn dòng bên dưới.
-• Kiểm tra tên, giá và thuế trong cửa hàng. Khi giao dịch, đọc cảnh báo giữa hai lưới đồ, kiểm tra số Zen và nút xác nhận. Các bảng dùng ảnh gốc co theo cùng tỉ lệ với lưới và vùng chọn.
-• Mở bảng sự kiện, kiểm tra Gương Không Gian, hai biểu tượng Rena, bảng xếp hạng Quảng Trường Quỷ và các cửa sổ Công Thành đang được máy chủ cho phép. Khi màn hình hẹp, tên nhân vật trong bảng điểm có hàng riêng.
+Mở /choi.html?mobile=0. Kiểm tra /build.json trả về muss2v330002. Tại Noria, đóng ô chat rồi nhấn M. Chọn Lorencia, chờ tải xong, mở M lần nữa và chọn Devias. Trong chế độ ngoại tuyến, danh sách dùng tọa độ giữa vùng cổng. Hai hàng Aida dùng cổng 119 và 140 theo Move.xml vì bảng MoveReq của client đặt cả hai về cổng 1. Khi chơi thật, web gửi chỉ số dòng gốc và chờ GameServer phản hồi. Web nhận gói 10 byte theo PMSG_TELEPORT_SEND của Move.h, kể cả khi byte đệm khác 0. Kiểm tra đủ cấp, Zen và trạng thái PK. Khi thử các hàng bị khóa, nhân vật phải đứng nguyên.
+Nhấn A khi đóng chat, mở bảng nhân vật và danh sách kỹ năng. MUSS2 không có bảng cộng điểm Master. Các phiên bản khác của bộ máy web vẫn giữ phần riêng của họ.
+Kiểm tra góc nhìn khi vào game, bật camera bằng F10, cuộn chuột rồi nhấn F11. Góc mặc định 35 độ, khoảng cách 1000 đơn vị. Thanh kỹ năng dùng hệ tọa độ 640 x 480. Buff dùng ô nguồn 20 x 28 và khung đích 15 x 19. So sánh với client ở cùng độ phân giải. Thử gập và mở HUD, đưa chuột lên biểu tượng buff và dùng kỹ năng.
+Kiểm tra kết nối khi treo ở tab trước và sau khi đổi tab. Gói duy trì phiên dựa trên cấu trúc GameServer được cung cấp. Nếu máy chủ kết thúc phiên ngoài ý muốn, kiểm tra thông báo khi quay về chọn máy chủ. Không tự đăng nhập lại. Kiểm tra thoát chủ động và Ctrl+F8.
 
 2. Cài đặt và quay lui
 
-Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.31.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
-Kiểm tra /build.json hiển thị muss2v320002 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
+Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.32.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
+Kiểm tra /build.json hiển thị muss2v330002 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
 
-3. Đo trên điện thoại thật
+3. Phạm vi nghiệm thu
 
-Trong game, mở Chức năng → Kiểm tra khung cửa sổ → Bắt đầu đo. Đóng bảng, mở từng cửa sổ cần thử rồi quay lại mục đo. Đọc tên loại cửa sổ, chiều rộng × chiều cao hiển thị và cảnh báo nếu có. Bấm Dừng đo để kết thúc. Bắt đầu lần mới hoặc tải lại trang để xóa kết quả.
-• “Đã đo” cho biết các kiểm tra tự động của cửa sổ đó không phát hiện vấn đề. “Kiểm tra” kèm mục mép, lưới, chữ hoặc nút là dấu hiệu cần xem trực tiếp. Phép đo không đánh giá màu sắc hay nội dung giao dịch.
-• Máy chỉ giữ tối đa 32 dòng kết quả trong bộ nhớ trang. Chức năng đo không gửi dữ liệu đi và không ghi tên người chơi, thông tin đăng nhập hay nội dung hội thoại. Nếu cần báo lỗi, ghi dòng cảnh báo, loại máy, hướng màn hình và ảnh đã che thông tin cá nhân.
-
-4. Phạm vi kiểm tra
-
-Xem KIEM_TRA/0_32/frames.json và các ảnh mẫu trong cùng thư mục. 59 tình huống giao diện được dựng bằng dữ liệu mẫu trên Edge với 10 cấu hình màn hình, gồm cả phần khuyết và thanh điều hướng. Dùng hệ tọa độ V56 của bảng 190 × 429, ô đồ 20 × 20, Gương Không Gian 20 × 27, Rena 20 × 20 trước khi thu phóng. Xem thêm page-checks.json cho 10 lượt vuốt và bài thử mở lại hội thoại bốn trang ở ba kích thước khác nhau. Kiểm tra hình học và thao tác không xác nhận mọi hình ảnh ở từng điểm ảnh.
-Kiểm tra máy chủ thật dừng ở màn hình đăng nhập Sub PK. Dev cần thử trên Android, iPhone với bàn phím ảo và dữ liệu đang chạy. Dùng tài khoản thử nghiệm được phép, kiểm tra cả lúc nhận nhiệm vụ, trao đổi với người chơi trên PC và khi sự kiện mở. Không xác nhận giao dịch có giá trị trong lúc kiểm tra giao diện.
+KIEM_TRA/0_33 có ảnh nhân vật ngoại tuyến và ảnh minh họa buff bằng dữ liệu mẫu, số đo giao diện và kết quả kiểm tra mã dịch chuyển cục bộ. Đã thử đến màn hình đăng nhập Sub PK qua HTTPS. Dev cần kiểm tra với tài khoản thật, đối chiếu từng điều kiện và phí dịch chuyển, góc nhìn tại nhiều bản đồ và phiên treo dài trên VPS. Chưa xác nhận tương đồng 100% với mọi cảnh và chức năng client. Khi báo lỗi, ghi lại phiên bản, vị trí, bản đồ đích và thông báo đã che thông tin tài khoản.

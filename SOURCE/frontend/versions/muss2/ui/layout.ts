@@ -70,3 +70,10 @@ export const pcRightColumns = (bag:boolean, stats:boolean, pair:boolean) =>
 export function screenFactor(width:number,height:number):number {
   return Math.max(.7,Math.min(1,width/960,height/540));
 }
+
+// Winmain.cpp:935-950, NewUIMainFrameWindow.cpp:171,490 and NewUIBuffWindow.cpp:14-18.
+// The screen rates are independent. The 20x28 texture cell is not its drawing rectangle.
+export function pcStage(width:number,height:number,preference:number) {
+  const fit=Math.min(1,preference);
+  return {sx:width/640*fit,sy:height/480*fit,iconWidth:15,iconHeight:19,gap:5};
+}

@@ -9,6 +9,7 @@ import {
   MasterSkillLevelUpdatePacket,
   MasterSkillListPacket,
 } from '@versions/shared/packets/ServerToClientPackets';
+import { gameVersion } from '@/version';
 import { AddMasterSkillPointPacket } from '@versions/shared/packets/ClientToServerPackets';
 import {
   downloadDataFile,
@@ -565,6 +566,7 @@ export function masterSkillTooltipLines(entry: MasterTreeEntry): MasterTooltipLi
  * until it does.
  */
 export function learnMasterSkill(skill: number): void {
+  if (!gameVersion.features.masterSkills) return;
   const packet = AddMasterSkillPointPacket.createPacket();
   packet.SkillId = skill;
   Session.sendToGS(packet.buffer);

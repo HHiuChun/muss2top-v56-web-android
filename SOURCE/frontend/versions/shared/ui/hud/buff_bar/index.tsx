@@ -60,23 +60,27 @@ function askCancel(buff: ActiveBuff): void {
  * as 20×28 cells of `newui_statusicon*.OZJ`, 8 to a line, 5 px apart, in the
  * 640×480 stage. Hovering an icon shows its tip under the icon's centre.
  */
-export const BuffBar = observer(() => {
+type BuffFrame={sx:number;sy:number;iconWidth:number;iconHeight:number;gap:number};
+export const BuffBar = observer(({frame}:{frame?:BuffFrame}={}) => {
   const buffs = skills.activeBuffs;
   const scale = useUiStageScale();
   const [hovered, setHovered] = useState(-1);
 
   if (buffs.length === 0) return null;
+  const width=frame?.iconWidth ?? BUFF_ICON_WIDTH, height=frame?.iconHeight ?? BUFF_ICON_HEIGHT;
+  const sx=frame?.sx ?? scale,sy=frame?.sy ?? scale;
+  const gap=frame?.gap ?? ICON_SPACE;
 
   return (
     <div
       className="buff-bar"
-      style={{ left: BAR_X * scale, top: BAR_Y * scale, transform: `scale(${scale})` }}
+      style={{ left: BAR_X * sx, top: BAR_Y * sy, scale:frame ? "none" : undefined, transform: `scale(${sx},${sy})` }}
     >
       {buffs.map((buff, i) => {
-        const x = (i % ICONS_PER_LINE) * (BUFF_ICON_WIDTH + ICON_SPACE);
-        const y = Math.floor(i / ICONS_PER_LINE) * (BUFF_ICON_HEIGHT + ICON_SPACE);
+        const x = (i % ICONS_PER_LINE) * (width + gap);
+        const y = Math.floor(i / ICONS_PER_LINE) * (height + gap);
         const cell = buffIconCell(buff.id);
-        const style = { left: x, top: y, width: BUFF_ICON_WIDTH, height: BUFF_ICON_HEIGHT };
+        const style = { left: x, top: y, width, height };
         return (
           <div
             key={buff.id}
@@ -96,12 +100,14 @@ export const BuffBar = observer(() => {
                 y={cell.y}
                 width={BUFF_ICON_WIDTH}
                 height={BUFF_ICON_HEIGHT}
+                style={frame ? {transformOrigin:'0 0',imageRendering:'auto',
+                  transform:'scale('+width/BUFF_ICON_WIDTH+','+height/BUFF_ICON_HEIGHT+')'} : undefined}
               />
             ) : (
               <div className="buff-text">{buff.name.slice(0, 3)}</div>
             )}
             {hovered === buff.id && (
-              <BuffTip buff={buff} x={BUFF_ICON_WIDTH / 2} y={BUFF_ICON_WIDTH} />
+              <BuffTip buff={buff} x={width / 2} y={width} />
             )}
           </div>
         );

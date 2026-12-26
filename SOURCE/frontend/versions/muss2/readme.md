@@ -67,3 +67,7 @@ presets are session-scoped. The mobile layout keeps its existing controls.
 
 Native system tray handling, installation-specific Windows options, complete
 advanced VIP automation and account-based VPS acceptance are still outstanding.
+
+## Web PC 0.33.0 acceptance
+
+Desktop rendering starts at the supplied 35 degree / 1000 unit camera. See ui/readme.md for input, HUD and offline map checks. The two live speed fields follow the supplied GameServer Protocol.h. A server-initiated end of the session directs the player back to server selection with a notice. An explicit quit and Ctrl+F8 retain the original credits. No credentials or gameplay requests are replayed. The developer still needs to verify the live server build, idle sessions, level and Zen restrictions, and map changes with an authorized account.

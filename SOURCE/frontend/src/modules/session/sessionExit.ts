@@ -1,3 +1,4 @@
+import { gameVersion } from '@/version';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { t } from '../../i18n';
@@ -136,13 +137,20 @@ export const SessionExit = new (class _SessionExit {
    * second login on the account), so the type on the wire decides where we
    * land, not what we asked for.
    */
-  onResponse(type: number): void {
+  onResponse(type: number,showInterruption=gameVersion.protocol.serverSelectionOnInterruption): void {
+    const interrupted=showInterruption && type===0 && this.pending!=='quit' && !Session.isOffline && inWorld();
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
     runInAction(() => {
       this.pending = null;
     });
 
+    if (interrupted) {
+      Session.connectionLost=true;
+      Session.loginProcessing=false;
+      this.leave('servers');
+      return;
+    }
     this.leave(KIND_OF_TYPE[type] ?? 'servers');
   }
 

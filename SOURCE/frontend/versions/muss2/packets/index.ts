@@ -16,6 +16,19 @@ class ShortPacket extends NativePacket {
   static readonly HeaderType = 'C1Header'; static readonly HeaderCode = 0xc1;
   static readonly LengthSize = 1; static readonly DataOffset = 2;
 }
+// Move.h PMSG_TELEPORT_SEND is ten bytes (MSVC x86). Byte 3 pads the
+// WORD gate. The shared MapChanged handler reads flag, map, position and
+// facing at the same offsets, but its 15-byte definition expects a subcode.
+class Muss2TeleportPacket extends NativePacket {
+  static readonly Name = 'MapChanged';
+  static readonly Code = 0x1c;
+  static readonly Length = 10;
+  static readonly HeaderType = 'C3Header';
+  static readonly HeaderCode = 0xc3;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+}
+
 export class Muss2BagUpdatePacket extends ShortPacket {
   static readonly Name = 'Muss2BagUpdate'; static readonly Code = 0x4e; static readonly SubCode = 0x1a; static readonly Length = 12;
 }
@@ -249,7 +262,7 @@ export const ServerToClientPackets = [...desktopPackets,...base.filter(p=>
   !desktopPackets.some(d=>d.Code===Number(p.Code)&&'SubCode' in p&&d.SubCode===Number(p.SubCode)) && p.Name!=='StoreItemList' && !nativeCodes.has(p.Code) &&
   !(p.Code===185 && 'SubCode' in p && [3,5].includes(Number(p.SubCode))) &&
   !(p.Code===191 && 'SubCode' in p && [11,12,13].includes(Number(p.SubCode)))),
-  Muss2Viewport, Service48, Service178, Service179, Service180, Service181, Service182, Service183, Service187, Service185_3, Service185_5, Service191_11, Service191_12, Service191_13,
+  Muss2TeleportPacket, Muss2Viewport, Service48, Service178, Service179, Service180, Service181, Service182, Service183, Service187, Service185_3, Service185_5, Service191_11, Service191_12, Service191_13,
   Muss2QuestRewardPacket, Muss2QuestKillsPacket, Muss2WorldQuestPacket, Muss2MatchScorePacket, Muss2ShopStockPacket,Muss2ShopPricesPacket,Muss2PcPointsPacket,Muss2PcBuyPacket,Muss2PcOpenPacket,
   Muss2CashInitPacket,Muss2CashPointsPacket,Muss2CashOpenPacket,Muss2CashBuyPacket,Muss2CashGiftAckPacket,Muss2CashPagePacket,Muss2CashUsePacket,Muss2CashVersionPacket,Muss2CashItemPacket,Muss2CashGiftPacket,Muss2CashPeriodPacket,
   Muss2BagUpdatePacket, Muss2AdvancedPacket, Muss2PartyMapPacket,

@@ -206,13 +206,14 @@ export const NativeHud = observer(() => {
     return ()=>setGameViewInset(0);
   },[touch,inset]);
   const bar=MuWindows.scaleOf('bottom-bar');
+  const barWidth=MuWindows.barWidthScale;
   useLayoutEffect(()=>{
     if(touch) return;
     const hud=ref.current?.closest<HTMLElement>('.hud');
     if(!hud) return;
     const align=()=>{
       const ratio=window.devicePixelRatio || 1;
-      const edge=(width-640*bar)/2;
+      const edge=(width-640*barWidth)/2;
       hud.style.setProperty('--frame-offset',(snapCssPixel(edge,ratio)-edge)+'px');
       hud.style.setProperty('--hud-left',snapCssPixel(8,ratio)+'px');
       hud.style.setProperty('--hud-top',snapCssPixel(17,ratio)+'px');
@@ -226,7 +227,7 @@ export const NativeHud = observer(() => {
       window.removeEventListener('resize',align);
       for(const key of ['--frame-offset','--hud-left','--hud-top','--face-x','--face-y','--pc-portrait-scale']) hud.style.removeProperty(key);
     };
-  },[touch,width,bar,portrait]);
+  },[touch,width,barWidth,portrait]);
   useLayoutEffect(()=>{
     const hud=ref.current?.closest<HTMLElement>('.hud');
     hud?.style.setProperty('--v56-scale',String(factor));

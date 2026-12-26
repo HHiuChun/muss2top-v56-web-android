@@ -20,6 +20,7 @@ import { clearCacheAndReload } from '@/controllers/assets/cacheReset';
 import { reloadMapObjects } from '@/controllers/terrain/loadMapIntoScene';
 import {
   KeyBindings,
+  isFixedKey,
   isKey,
   isReservedKey,
   keyLabel,
@@ -97,7 +98,7 @@ function sectionsOf(page: Page): Section[] {
     .map(section => ({
       ...section,
       rows: section.rows.filter(
-        row => row.kind === 'key' || !hiddenByStyle(row.needs)
+        row => row.kind === 'key' ? !isFixedKey(row.action) : !hiddenByStyle(row.needs)
       ),
     }))
     .filter(section => section.rows.length > 0);
@@ -116,7 +117,7 @@ function searchTexts(row: Row, page: Page, section: Section): string[] {
 function search(query: string): Match[] {
   return ALL_PAGES.flatMap(page => {
     const rows = page.sections.flatMap(section =>
-      section.rows.filter(row => matchesQuery(query, searchTexts(row, page, section)))
+      section.rows.filter(row => (row.kind!=='key'||!isFixedKey(row.action)) && matchesQuery(query, searchTexts(row, page, section)))
     );
     return rows.length ? [{ page, rows }] : [];
   });

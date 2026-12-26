@@ -1,3 +1,4 @@
+import { gameVersion } from '@/version';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { t } from '@/i18n';
@@ -786,14 +787,14 @@ export const CharacterInfo = observer(() => {
         tooltip={t(PET_TOOLTIP)}
         onClick={() => togglePetInfoWindow()}
       />
-      <WindowButton
+      {gameVersion.features.masterSkills && <WindowButton
         x={MASTER_BUTTON_X}
         file={MASTER_SPRITE}
         tooltip={t(MASTER_TOOLTIP)}
         // Locked and grey below the third class (OpenningProcess, NewUICharacterInfoWindow.cpp:1616-1627).
         disabled={!isMasterClass(playerData.charClass)}
         onClick={() => toggleMasterSkillsWindow()}
-      />
+      />}
     </MuItemWindow>
   );
 });

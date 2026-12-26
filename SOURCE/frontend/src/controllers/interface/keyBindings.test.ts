@@ -51,3 +51,18 @@ describe('version key defaults', () => {
     expect(KeyBindings.muHelperConfig).toBe('End');
   });
 });
+
+it('drops removed actions and keeps the native move key on old character profiles',async()=>{
+ const {configureDefaultKeys,setKeyBinding}=await import('./keyBindings');
+ store.set('mu_keys:Legacy',JSON.stringify({masterSkills:'KeyM',warpList:'KeyB',inventory:'KeyI'}));
+ try {
+   configureDefaultKeys({masterSkills:'',warpList:'KeyM'},['masterSkills','warpList']);
+   setKeyProfile('Legacy');
+   expect(actionOfKey('KeyA')).not.toBe('masterSkills');
+   expect(actionOfKey('KeyM')).toBe('warpList');
+   expect(KeyBindings.masterSkills).toBe('');
+   expect(setKeyBinding('masterSkills','KeyA')).toBe(false);
+   expect(setKeyBinding('inventory','KeyM')).toBe(false);
+   expect(KeyBindings.inventory).toBe('KeyI');
+ }finally{setKeyProfile('');configureDefaultKeys({});store.delete('mu_keys:Legacy');}
+});

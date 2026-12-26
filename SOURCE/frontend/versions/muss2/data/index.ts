@@ -17,6 +17,8 @@ export const nativeData:VersionData={...season6Data,
   // ZzzOpenglUtil.cpp:608-618 applies the view tilt after positioning the camera.
   desktopView: isMobileDevice() ? undefined : {
     distance:1000, backoff:100, tilt:48.5, fov:35, sceneHeight:432/480, maxRatio:2, mapTitleTop:220/480,
+    // CGMCameraWorld.cpp:43-58,217-266. Wheel changes FOV, not the level ladder.
+    wheelZoom:{min:15,max:70,step:5,tilt:1.5,backoff:30}, sampleFloor:1.25,
   },
   desktopPreviews: previewSpawns,
   classicVisuals: true,

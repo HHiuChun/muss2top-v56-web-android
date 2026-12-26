@@ -1,3 +1,4 @@
+import { gameVersion } from '@/version';
 import { storagePages } from '@/modules/inventory/storagePages';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
@@ -43,7 +44,7 @@ const SkillRow = observer(({ number, level }: { number: number; level: number })
   const usable = skills.requirementsMet(number);
   const selected = HeroSkills.currentSkill === number;
   const cost = def ? (def.ag > 0 ? `AG ${def.ag}` : def.mana > 0 ? `MP ${def.mana}` : '') : '';
-  const masterLevel = skills.masterSkillLevel(number);
+  const masterLevel = gameVersion.features.masterSkills ? skills.masterSkillLevel(number) : 0;
 
   return (
     <div
@@ -119,7 +120,7 @@ export const SkillListWindow = observer(() => {
           <SkillRow key={s.number} number={s.number} level={s.level} />
         ))}
       </div>
-      <div className="skill-list-master" style={{ left: MASTER_BUTTON.x, top: MASTER_BUTTON.y }}>
+      {gameVersion.features.masterSkills && <div className="skill-list-master" style={{ left: MASTER_BUTTON.x, top: MASTER_BUTTON.y }}>
         <MuButton
           file={OK_SPRITE}
           width={BTN_WIDTH}
@@ -128,7 +129,7 @@ export const SkillListWindow = observer(() => {
           label={t('skills.master')}
           onClick={() => toggleMasterSkillsWindow()}
         />
-      </div>
+      </div>}
     </MuItemWindow>
   );
 });

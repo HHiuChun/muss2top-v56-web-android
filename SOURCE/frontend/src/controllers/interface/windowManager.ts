@@ -70,9 +70,16 @@ export const MuWindows = new (class _MuWindows {
   /** Observable mirror of the stage size, so scales re-fit on resize. */
   private viewport = getUiViewport();
   private factor: ScreenFactor | undefined;
+  private barFrame?: (width:number,height:number,preference:number)=>{sx:number;sy:number};
+
+  get barWidthScale():number {
+    return this.barFrame?.(this.viewport.width,this.viewport.height,this.preferenceScale).sx ?? this.scaleOf('bottom-bar');
+  }
   private density: (()=>number) | undefined;
 
-  configureProportionalLayout(factor: ScreenFactor,density?:()=>number) {
+  configureProportionalLayout(factor: ScreenFactor,density?:()=>number,
+    barFrame?:(width:number,height:number,preference:number)=>{sx:number;sy:number}) {
+    this.barFrame=barFrame;
     this.density=density;
     this.factor=factor;
     this.clampAll();
@@ -137,6 +144,7 @@ export const MuWindows = new (class _MuWindows {
     const preference=this.preferenceScale;
     let fit=this.fitScaleOf(id);
     if (!this.factor) return Math.min(base*preference,fit);
+    if (id==='bottom-bar' && this.barFrame) return this.barFrame(this.viewport.width,this.viewport.height,preference).sy;
     if (id === 'bottom-bar') fit = Math.min(fit, this.viewport.width / 640);
     else if (size?.bottomBarUnits && (this.placement(id).y === null || this.placement(id).x === null)) {
       // Item windows are anchored above the scaled skill bar. Leave the full title reachable.

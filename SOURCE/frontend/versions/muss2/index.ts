@@ -1,7 +1,7 @@
 import { asciiBytes, type GameVersion } from '@/version/contract';
 import { gameVersion as season6 } from '../season6';
 import { eventEntry } from './features/adventure';
-import { nativeLoginPacket } from './features/login';
+import { nativeLoginPacket, nativeLivePacket } from './features/login';
 import { nativeData } from './data';
 
 export * as packets from './packets';
@@ -17,6 +17,9 @@ export const gameVersion: GameVersion = {
   serialBytes: asciiBytes('MuKiUCT6'.padEnd(16, '\0')),
   protocol: { ...season6.protocol, eventEntry, questDialogSelection: true, serverPushesQuestList: true, loginPacket: nativeLoginPacket, loginPasswordFieldSize: 20, serverChangeAuthenticationSize: 72,
     extraTalkTargets: [567, 580],
+    livePacket: nativeLivePacket, serverSelectionOnInterruption:true, nativeMoveList: true,
+    // MoveReq uses gate 1 for both Aida rows. Use Data/Move/Move.xml only for preview.
+    previewMoveGates: { 23: 119, 24: 140 },
     questNoReply: 'Máy chủ chưa xác nhận nhiệm vụ. Mở lại sổ nhiệm vụ để kiểm tra tiến độ.',
     mapTransfer: {
       plainCharacterName: true,
@@ -27,6 +30,6 @@ export const gameVersion: GameVersion = {
       timeout: 'Không nhận được phản hồi chuyển bản đồ. Vui lòng chọn lại máy chủ.',
     },
   },
-  features: { ...season6.features, summoner: false, rageFighter: false, partySize: 10 },
+  features: { ...season6.features, masterSkills:false, summoner: false, rageFighter: false, partySize: 10 },
   data: nativeData,
 };

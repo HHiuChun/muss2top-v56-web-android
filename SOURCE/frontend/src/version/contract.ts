@@ -52,6 +52,12 @@ export interface VersionProtocol {
   };
   /** Optional native field layout; callers pass the same already encoded credentials. */
   loginPacket?(fields: LoginPacketFields): DataView;
+  /** Native keep-alive with the live character's physical and magical rates. */
+  livePacket?(tick:number, attack:number, magic:number): DataView;
+  readonly serverSelectionOnInterruption?: boolean;
+  readonly nativeMoveList?: boolean;
+  /** Offline destinations for move rows with placeholder gates in the client file. */
+  readonly previewMoveGates?: Readonly<Record<number, number>>;
   /** Fixed width before encoding, independent of the input length limit. */
   readonly loginPasswordFieldSize?: number;
   /** Required size when a native server keeps trailing structure padding. */
@@ -90,6 +96,8 @@ export interface VersionData {
     readonly fov: number;
     readonly sceneHeight: number;
     readonly maxRatio: number;
+    readonly sampleFloor?: number;
+    readonly wheelZoom?: {min:number;max:number;step:number;tilt:number;backoff:number};
     readonly mapTitleTop: number;
   };
   /** Desktop offline preview positions for extra worlds outside ENUM_WORLD. */

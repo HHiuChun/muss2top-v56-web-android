@@ -9,7 +9,9 @@ import { Ecs } from '@/ecs/current';
 import { Hero } from '@/modules/hero';
 import { MuHelper } from '@/modules/mu_helper';
 import { MuHelperState, toggleMuHelperWindow } from '@/modules/mu_helper/state';
-import { skills } from '@/modules/skills';
+import { BuffBar } from '@versions/shared/ui/hud/buff_bar';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
+import { pcStage } from './layout';
 import { BottomBar } from '@versions/shared/ui/hud/bottom_bar';
 import { nativeFeatures as f, nativeExtras as x } from '../features/net';
 import { openExtra } from './extras';
@@ -37,8 +39,7 @@ const Pool = observer(({ file,left,top,width,height,ratio,value,name }: {
 });
 
 const Frame = observer(() => {
-  const master=skills.inMasterProgression;
-  const exp = Math.max(0,Math.min(1,master ? skills.masterExpPercent : Hero.expPercent));
+  const exp = Math.max(0,Math.min(1,Hero.expPercent));
   const tenths = exp*10;
   return <>
     {(['2/newui_menu01','1/newui_menu02','1/newui_menu03']).map((s,i)=>
@@ -49,7 +50,7 @@ const Frame = observer(() => {
     <Pool name="SD" file="2/newui_menu_SD" left={73} top={8} width={15} height={36} ratio={Hero.sdPercent} value={Hero.currentSD}/>
     <Pool name="AG" file="1/newui_menu_AG" left={551} top={8} width={15} height={36} ratio={Hero.agPercent} value={Hero.currentAG}/>
     <div title={'EXP '+(exp*100).toFixed(2)+'%'} style={{position:'absolute',left:221,top:8,width:198,height:6}}>
-      <MuSpriteFrame file={image(master?'2/Exbar_Master':'2/newui_exbar')}
+      <MuSpriteFrame file={image('2/newui_exbar')}
         width={Math.round(198*(tenths-Math.floor(tenths)))} height={4} style={{backgroundSize:'100% 100%'}}/>
       <MuNumber value={Math.floor(tenths)} x={204} y={-3} scale={.9}/>
     </div>
@@ -107,6 +108,11 @@ const Tools = observer(() => {
     <Stone kind="reset" name="Reset" left={579} top={27} active={!!f.resetActive}
       action={()=>{x.open(null);f.open(f.panel==='reset'?null:'reset');}}/>
   </>;
+});
+
+export const PcBuffBar = observer(() => {
+  const {width,height}=useUiViewport();
+  return <BuffBar frame={pcStage(width,height,MuWindows.preferenceScale)} />;
 });
 
 export const PcBar = observer(() => <BottomBar frame={<><Frame/><Tools/></>}/>);

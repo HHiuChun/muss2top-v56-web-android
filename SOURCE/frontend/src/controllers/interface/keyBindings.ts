@@ -102,9 +102,12 @@ const STANDARD: KeyBindings = {
 };
 
 let DEFAULTS = STANDARD;
+let fixed: readonly KeyAction[]=[];
+export const isFixedKey=(action:KeyAction)=>fixed.includes(action);
 
 /** Apply the active version's defaults before input handlers mount. */
-export function configureDefaultKeys(overrides: Partial<KeyBindings>): void {
+export function configureDefaultKeys(overrides: Partial<KeyBindings>,locked:readonly KeyAction[]=[]): void {
+  fixed=locked;
   DEFAULTS = { ...STANDARD, ...overrides };
   runInAction(() => Object.assign(KeyBindings, load()));
   for (const listener of listeners) listener(KeyBindings);
@@ -200,6 +203,13 @@ function load(): KeyBindings {
         loaded[action] = next;
       }
     }
+    // A saved profile may still map a removed action to a now reserved shortcut.
+    for (const action of fixed) loaded[action]=DEFAULTS[action];
+    for (const action of KEY_ACTIONS) {
+      if (!isFixedKey(action) && fixed.some(k=>loaded[action] && DEFAULTS[k]===loaded[action])) {
+        loaded[action]=Object.values(loaded).includes(DEFAULTS[action])?'':DEFAULTS[action];
+      }
+    }
     return loaded;
   } catch {
     return { ...DEFAULTS };
@@ -245,7 +255,7 @@ export function actionOfKey(code: string): KeyAction | null {
  * key is reserved.
  */
 export function setKeyBinding(action: KeyAction, code: string): boolean {
-  if (RESERVED.has(code)) return false;
+  if (RESERVED.has(code) || isFixedKey(action) || fixed.some(k=>code && DEFAULTS[k]===code)) return false;
   const previous = KeyBindings[action];
   if (previous === code) return true;
 

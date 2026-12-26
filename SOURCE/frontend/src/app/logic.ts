@@ -90,6 +90,7 @@ import { summonDisplayName } from '../modules/scope/objects';
 import { PingPacket } from '@versions/shared/packets/ClientToServerPackets';
 
 import { Hero } from '../modules/hero';
+import { attackSpeedOf,magicSpeedOf } from '../modules/hero/characterStats';
 import { Session } from '../modules/session';
 import { AppState, UIState } from '../controllers/interface/uiState';
 import { Ecs } from '../ecs/current';
@@ -135,13 +136,25 @@ void loadNpcNames();
  * request, which OpenMU's protocol has no packet for - nothing to respond to.
  */
 const PING_INTERVAL_MS = 5000;
-setInterval(() => {
-  if (AppState.uiState !== UIState.World || !Session.gsSocket) return;
+let lastPing=-Infinity;
+// The background worker and the timer share one deadline. No catch-up burst on resume.
+export function pumpSession(now:number) {
+  if (AppState.uiState !== UIState.World || !Session.gsSocket || Session.transferringMap) return;
+  if (gameVersion.protocol.livePacket && now-lastPing<PING_INTERVAL_MS) return;
+  lastPing=now;
+  const tick=Math.floor(now) >>> 0;
+  if (gameVersion.protocol.livePacket) {
+    const attack=Hero.attackSpeed ?? attackSpeedOf(Hero.charClass,Hero.agi);
+    const magic=Hero.magicSpeed ?? magicSpeedOf(Hero.charClass,Hero.agi);
+    Session.sendToGS(gameVersion.protocol.livePacket(tick,attack,magic));
+    return;
+  }
   const p = PingPacket.createPacket();
-  p.TickCount = Math.floor(performance.now()) >>> 0;
+  p.TickCount = tick;
   p.AttackSpeed = Hero.attackSpeed ?? 0;
   Session.sendToGS(p.buffer);
-}, PING_INTERVAL_MS);
+}
+setInterval(() => pumpSession(performance.now()),PING_INTERVAL_MS);
 
 // A hot update that reaches this module must reload the page: Vite would
 // otherwise re-execute it and hand later-loaded importers a second instance

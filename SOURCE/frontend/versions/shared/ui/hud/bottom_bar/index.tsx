@@ -800,6 +800,7 @@ const Orbs = observer(() => {
 export const BottomBar = observer(({ frame }: { frame?: React.ReactNode } = {}) => {
   const classic = !!frame;
   const scale = MuWindows.scaleOf(BAR_ID);
+  const sx = classic ? MuWindows.barWidthScale : scale;
 
   // `CMuHelper::Toggle`: the Start / Stop button of the position panel, on its key.
   useEventBus('keyPressed', code => {
@@ -812,7 +813,7 @@ export const BottomBar = observer(({ frame }: { frame?: React.ReactNode } = {}) 
       style={{
         width: BAR_WIDTH,
         height: BAR_HEIGHT,
-        transform: `translateX(-50%) scale(${scale})`,
+        transform: `translateX(-50%) scale(${sx},${scale})`,
         transformOrigin: '50% 100%',
       }}
     >

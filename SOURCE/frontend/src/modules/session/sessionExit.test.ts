@@ -65,3 +65,22 @@ describe('Select Server on the character screen', () => {
     [send, drop, online].forEach(spy => spy.mockRestore());
   });
 });
+
+it('returns an interrupted pinned session to channels without requesting a login or quitting',()=>{
+ const leave=vi.spyOn(Session,'playOnline').mockImplementation(()=>{});
+ const send=vi.spyOn(Session,'sendToGS').mockImplementation(()=>{});
+ const drop=vi.spyOn(Session,'disconnectFromGameServer').mockImplementation(()=>{});
+ try {
+   runInAction(()=>{Session.isOffline=false;Session.connectionLost=false;AppState.uiState=UIState.World;});
+   SessionExit.onResponse(0,true);
+   expect(drop).toHaveBeenCalledTimes(1);
+   expect(leave).toHaveBeenCalledTimes(1);
+   expect(Session.connectionLost).toBe(true);
+   expect(send).not.toHaveBeenCalled();
+   runInAction(()=>{Session.connectionLost=false;SessionExit.pending='quit';});
+   SessionExit.onResponse(0,true);
+   expect(AppState.uiState).toBe(UIState.Preloader);
+   expect(Session.connectionLost).toBe(false);
+   expect(leave).toHaveBeenCalledTimes(1);
+ } finally {leave.mockRestore();send.mockRestore();drop.mockRestore();}
+});

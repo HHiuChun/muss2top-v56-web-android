@@ -73,3 +73,15 @@ it('reduces a short or narrow playfield uniformly, keeping the screen edges usab
  expect(screenFactor(844,390)).toBeCloseTo(390/540);
  expect(screenFactor(320,200)).toBeGreaterThan(.6);
 });
+
+it('ports Winmain screen rates and NewUIBuffWindow display cells',async()=>{
+ const { pcStage }=await import('./layout');
+ for(const [w,h] of [[1914,909],[1920,1080],[1366,768],[1280,720],[960,540],[800,600]]) {
+   const b=pcStage(w,h,1);
+   expect(640*b.sx).toBeCloseTo(w);
+   expect(51*b.sy).toBeCloseTo(h*51/480);
+   expect([b.iconWidth,b.iconHeight,b.gap]).toEqual([15,19,5]);
+   expect(pcStage(w,h,.85).sy).toBeCloseTo(.85*b.sy);
+   expect(pcStage(w,h,1.5).sx).toBeCloseTo(b.sx);
+ }
+});

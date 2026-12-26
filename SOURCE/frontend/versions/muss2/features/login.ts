@@ -11,3 +11,15 @@ export function nativeLoginPacket(fields: LoginPacketFields): DataView {
   bytes.set(password, 24);
   p.setUint32(44, tick, true); bytes.set(version, 48); bytes.set(serial, 53); return p;
 }
+
+// Protocol.h:144, CGLiveClientRecv: aligned header then three DWORDs.
+export function nativeLivePacket(tick:number,attack:number,magic:number):DataView {
+  const packet=new DataView(new ArrayBuffer(16));
+  packet.setUint8(0,0xc3);
+  packet.setUint8(1,packet.byteLength);
+  packet.setUint8(2,0x0e);
+  packet.setUint32(4,tick,true);
+  packet.setUint32(8,attack,true);
+  packet.setUint32(12,magic,true);
+  return packet;
+}
