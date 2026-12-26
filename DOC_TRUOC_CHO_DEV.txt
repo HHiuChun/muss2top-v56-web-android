@@ -1,9 +1,9 @@
-﻿Muss2.top Web PC V56 0.25.0 (muss2v250001)
+﻿Muss2.top Web PC V56 0.26.0 (muss2v260001)
 
-Đọc DOC_CAP_NHAT.txt và xem ảnh trong KIEM_TRA/0_25. Bản này cập nhật camera trong game, HUD, độ phân giải và ánh sáng skill trên desktop. Các thư mục kiểm tra cũ là tài liệu lịch sử.
+Đọc DOC_CAP_NHAT.txt và xem ảnh trong KIEM_TRA/0_26. Bản này căn lại HUD và vùng chơi, cập nhật khói, ánh sáng Classic và thanh thử skill trên Web PC. Các thư mục kiểm tra cũ là tài liệu lịch sử.
 
 CHẠY TRÊN WINDOWS X64
-1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb025. Không ghi đè bản cũ.
+1. Giải nén toàn bộ ZIP vào thư mục mới có đường dẫn ngắn, ví dụ D:\MUWeb026. Không ghi đè bản cũ.
 2. Mở CHAY_WEB.cmd. Giữ cửa sổ này mở. Mặc định dùng cổng 57080.
 3. Trên chính máy chạy, mở Chrome hoặc Edge có WebGL 2 tại
    http://127.0.0.1:57080/choi.html?mobile=0

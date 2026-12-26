@@ -44,6 +44,8 @@ type LightColorFn = (out: TerrainLightColor) => TerrainLightColor;
  */
 export type LightRecipe = {
   /** Per-source brightness at elapsed seconds, shared by terrain and point light. */
+  /** Optional fixed-rate envelope samples. Movement and disposal stay on the frame clock. */
+  readonly sampleHz?: number;
   readonly intensityAt?: (seconds: number) => number;
   /** Peak colour, linear RGB, or a callback that writes it. The envelope scales it. */
   readonly color: readonly [number, number, number] | LightColorFn;
@@ -283,15 +285,17 @@ export class LightSource {
         ? seconds * DEFAULT_RELEASE_SHARE
         : ENDLESS_RELEASE);
 
-    let e = attack > 0 ? Math.min(1, this.#age / attack) : 1;
+    const hz = recipe.sampleHz;
+    const elapsed = hz ? Math.floor(this.#age * hz + 1e-7) / hz : this.#age;
+    let e = attack > 0 ? Math.min(1, elapsed / attack) : 1;
 
     const tailStart = Number.isFinite(seconds)
       ? Math.max(0, seconds - release)
       : Infinity;
     const from = Math.min(tailStart, this.#stoppedAt ?? Infinity);
 
-    if (this.#age >= from) {
-      e *= release > 0 ? Math.max(0, 1 - (this.#age - from) / release) : 0;
+    if (elapsed >= from || (release === 0 && this.#stoppedAt !== null)) {
+      e *= release > 0 ? Math.max(0, 1 - (elapsed - from) / release) : 0;
     }
 
     return e;

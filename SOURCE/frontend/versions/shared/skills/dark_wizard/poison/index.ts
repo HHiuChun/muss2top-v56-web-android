@@ -86,12 +86,12 @@ const POISON_BUBBLES: ParticleRecipe = {
  * `BlendMeshLight = Alpha = LT/10`, MoveHandlers.cpp:2742-2752); 10 BITMAP_SMOKE sub1 for anyone; SOUND_HEART.
  * The model is terrain-lit in the original (its Light is the caster's offset); white stands in.
  */
-const poisonCloud = (extra?: Step): Step =>
+export const poisonCloud = (extra?: Step, smoke?: Step): Step =>
   atRelease((feet, c) => {
     if (c.caster.charAppearance) {
       effects.spawn('model', c.scene, feet, { model: MODEL.poison, seconds: ticks(40), scale: 1, colour: RGBS.white, blendMesh: 1, yaw: -entityYaw(c.caster), loop: false, fadeTail: 0.25 });
     }
-    particles({ recipe: POISON_SMOKE, count: 10, height: 0.64 })(feet, c);
+    (smoke ?? particles({ recipe: POISON_SMOKE, count: 10, height: 0.64 }))(feet, c);
     releaseSound('Sound/pHeartBeat')(feet, c);
     lighting.skillLand(c.scene, 1, feet);
     extra?.(feet, c);

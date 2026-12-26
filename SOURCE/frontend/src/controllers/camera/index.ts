@@ -78,6 +78,13 @@ let distance = DISTANCE_BY_LEVEL[DEFAULT_CAMERA_LEVEL];
 
 /** The level the current map opened on, which a reset goes back to. */
 let openingLevel = DEFAULT_CAMERA_LEVEL;
+// A side panel changes the centre of projection, never the orbit or model scale.
+let viewInset = 0;
+let projectedInset = 0;
+export function setGameViewInset(fraction: number): void {
+  viewInset = Math.max(0, Math.min(1, fraction));
+}
+
 let framing: VersionData['desktopView'];
 
 /** `cameraKeepsView`: the view is zoomed, turned or tilted off the map's opening frame. */
@@ -242,10 +249,15 @@ export function installCameraControl(
     camera.onProjectionMatrixChangedObservable.add(() => {
       if (!isActive() || !GameOptions.cameraControl) return;
       const matrix = camera.getProjectionMatrix();
-      const fraction = frame.sceneHeight;
+      const engine = camera.getEngine();
+      const height = engine.getRenderHeight(), width = engine.getRenderWidth();
+      // BeginOpengl truncates both viewport dimensions to whole pixels.
+      const fraction = height ? Math.floor(height * frame.sceneHeight) / height : frame.sceneHeight;
+      projectedInset = viewInset;
+      const shift = width ? 1 - Math.floor(width * (1 - projectedInset)) / width : 0;
       matrix.multiplyAtIndex(0, fraction).multiplyAtIndex(5, fraction);
       const m = matrix.m;
-      matrix.setRowFromFloats(2, m[8], m[11] * (1 - fraction), m[10], m[11]);
+      matrix.setRowFromFloats(2, m[8] - m[11] * shift, m[11] * (1 - fraction), m[10], m[11]);
     });
   }
   classic = {
@@ -397,6 +409,7 @@ export function updateGameCamera(
   heroModel: TransformNode | null,
   dt: number
 ): void {
+  if (framing && GameOptions.cameraControl && projectedInset !== viewInset) camera.getProjectionMatrix(true);
   // Zoomed back out, or an option went off under the lock: hand the pointer
   // back. The World-state half of the gate is the wiring's, which releases
   // the lock itself on the way out. Reads last frame's distance, which is a

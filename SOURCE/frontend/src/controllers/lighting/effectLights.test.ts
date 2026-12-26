@@ -60,6 +60,21 @@ const { createEffectLight, createMovableFlare } = await import('./effectLights')
 const { LightSource, tickLightSources } = await import('./lightSource');
 
 const at = { x: 0, y: 0, z: 0 };
+it('samples native flash strength on 25 Hz ticks even on a high refresh display',()=>{
+  const {scene} = clockedScene();
+  const flash = LightSource.attach(scene,{range:4,color:[.4,.8,2],seconds:.4,release:.4,sampleHz:25},{position:{...at}});
+  try {
+    tickLightSources(.039);
+    expect(flash.color.b).toBe(2);
+    tickLightSources(.001);
+    expect(flash.color.b).toBeCloseTo(1.8);
+    tickLightSources(.32);
+    expect(flash.color.b).toBeCloseTo(.2);
+    tickLightSources(.041);
+    expect(flash.alive).toBe(false);
+  } finally {flash.dispose();}
+});
+
 const lastSprite = () => sprites[sprites.length - 1];
 
 /** Sets the world's clock, the original's `WorldTime`, to `ms`. */

@@ -107,17 +107,22 @@ const powerWaveLight = (t: number): number => Math.min(1, (POWER_WAVE_TICKS - Ma
  * the magic_g sheet scrolling +0.2 U a tick; 4 BITMAP_SMOKE sub3 a tick and the light at its foot
  * (MoveHandlers.cpp:3346-3361). Terrain-lit in the original; white stands in.
  */
-function powerWaveSheet(c: SkillContext, feet: Vector3, yaw: number, look?: WaveLook): void {
+type WaveMotion = {
+  reach: (age:number)=>number;
+  trail: (c:SkillContext, feet:Vector3, dx:number, dz:number)=>void;
+};
+function powerWaveSheet(c: SkillContext, feet: Vector3, yaw: number, look?: WaveLook, motion?: WaveMotion): void {
   const f = forwardOf(yaw);
   const speed = perTick(60);
   const t0 = fxNow();
-  const reach = (): number => Math.min(fxNow() - t0, ticks(POWER_WAVE_TICKS)) * speed;
+  const reach = (): number => motion ? motion.reach(fxNow()-t0) : Math.min(fxNow() - t0, ticks(POWER_WAVE_TICKS)) * speed;
   const path: PointSource = out => {
     const d = reach();
     return out.set(feet.x + f.x * d, feet.y, feet.z + f.z * d);
   };
   effects.spawn('model', c.scene, feet, { model: MODEL.magic2, follow: path, yaw: -yaw, scale: 0.9, colour: look?.colour ?? RGBS.white, seconds: ticks(POWER_WAVE_TICKS), blendMesh: 0, blendLight: powerWaveLight, fadeTail: 0, uvScroll: 0.2 });
-  effects.spawn('particles', c.scene, feet, { recipe: POWER_WAVE_SMOKE, rate: 100, seconds: ticks(POWER_WAVE_TICKS), follow: path });
+  if (motion) motion.trail(c,feet,f.x,f.z);
+  else effects.spawn('particles', c.scene, feet, { recipe: POWER_WAVE_SMOKE, rate: 100, seconds: ticks(POWER_WAVE_TICKS), follow: path });
   look?.extra(c, feet, path);
   lighting.skillLand(c.scene, 11, feet, out => {
     const d = reach();
@@ -134,16 +139,16 @@ interface WaveLook {
 }
 
 /** 11 Power Wave (ZzzCharacter.cpp:5044-5055): at the release, MODEL_MAGIC2 from the caster's feet toward the target; SOUND_MAGIC. */
-const powerWave = (look?: WaveLook): Step => (_at, c) => {
+export const powerWave = (look?: WaveLook, motion?: WaveMotion): Step => (_at, c) => {
   onRelease(c, () => {
     if (entityGone(c.caster)) return;
     const feet = entityPos(c.caster, 0, new Vector3());
     const yaw = bearing(c, feet);
     if (monsterOf(c.caster) === ICE_QUEEN) {
-      powerWaveSheet(c, feet, yaw + rad(10), look);
-      powerWaveSheet(c, feet, yaw - rad(10), look);
+      powerWaveSheet(c, feet, yaw + rad(10), look, motion);
+      powerWaveSheet(c, feet, yaw - rad(10), look, motion);
     }
-    powerWaveSheet(c, feet, yaw, look);
+    powerWaveSheet(c, feet, yaw, look, motion);
     releaseSound('Sound/sMagic')(feet, c);
   });
 };

@@ -1,4 +1,6 @@
-import { stormPuff } from './pc_lighting';
+import { powerWave } from '../../shared/skills/dark_wizard/power_wave';
+import { poisonCloud } from '../../shared/skills/dark_wizard/poison';
+import { waveReach, poisonPuff, stormPuff } from './pc_lighting';
 import { iceStormTrail } from '../../shared/skills/dark_wizard/ice_storm';
 import { createInferno } from '../../shared/skills/dark_wizard/inferno';
 import { BODY_SMOKE } from '@/controllers/fx/recipes';
@@ -103,48 +105,76 @@ const stormSmoke:ParticleRecipe={
   size:.61,sizeJitter:.16,dir1:[-1,-.7,-1],dir2:[1,.7,1],power:1.75,
   gravity:0,endScale:2,spin:1,blend:'add',
 };
-// MODEL_STORM sub0 emits one puff per game tick, for a maximum of ten
-// simultaneous cards. Draw the tail after the storm mesh has disappeared.
-function nativeStorm(path: PointSource, scene: Parameters<Step>[1]['scene'], at: Vector3) {
-  const smoke: { start:Vector3; dx:number; dy:number; dz:number; size:number; speed:number; age:number }[] = [];
-  let elapsed = 0;
+// Fixed pools per cast. The old cards continue for their full lifetime after
+// the mesh expires. During catch-up each new puff uses its own tick's position.
+type SmokePath = (tick:number, out:Vector3)=>void;
+const blueSmoke = [.8,.8,1] as const, venom = [.5,1,.8] as const;
+function smokeTrail(scene:Parameters<Step>[1]['scene'], at:Vector3, path:SmokePath, kind:'storm'|'wave'|'poison') {
+  const poison=kind==='poison', wave=kind==='wave';
+  const life=poison?50:10, batch=poison?10:wave?4:1, end=poison?1:wave?20:59;
+  const capacity=batch*Math.min(life,end);
+  const particles=Array.from({length:capacity},()=>({x:0,y:0,z:0,dx:0,dy:0,dz:0,size:0,speed:0,born:0}));
+  const state={travel:0,width:0,light:0}, pos=new Vector3();
+  const sample=poison?poisonPuff:stormPuff, tint=poison?venom:blueSmoke;
+  let cursor=0, count=0;
   effects.spawn('ticked',scene,at,{
-    tick(fx) {
-      if (elapsed++ < 59) {
-        const pitch = (Math.floor(Math.random()*90)-45)*Math.PI/180;
-        const yaw = Math.floor(Math.random()*360)*Math.PI/180;
-        const pos = new Vector3();
-        path(pos);
-        smoke.push({start:pos, dx:Math.sin(yaw)*Math.cos(pitch), dy:Math.sin(pitch), dz:Math.cos(yaw)*Math.cos(pitch),
-          size:(80+Math.floor(Math.random()*32))*.01, speed:(40+Math.floor(Math.random()*8))*.01, age:0});
+    tick(fx,tick) {
+      if(tick>=end+life-1) return false;
+      if(tick<end) {
+        path(tick,pos);
+        for(let j=0;j<batch;j++) {
+          const p=particles[cursor];
+          cursor=(cursor+1)%capacity;
+          count=Math.min(count+1,capacity);
+          const pitch=(Math.floor(Math.random()*90)-45)*Math.PI/180;
+          const yaw=Math.floor(Math.random()*360)*Math.PI/180;
+          p.x=pos.x+(poison?(Math.floor(Math.random()*64)-32)/100:0);
+          p.y=pos.y+(poison?(Math.floor(Math.random()*64)+32)/100:0);
+          p.z=pos.z+(poison?(Math.floor(Math.random()*64)-32)/100:0);
+          p.dx=Math.sin(yaw)*Math.cos(pitch);
+          p.dy=Math.sin(pitch);
+          p.dz=Math.cos(yaw)*Math.cos(pitch);
+          p.size=(80+Math.floor(Math.random()*32))*.01;
+          p.speed=(40+Math.floor(Math.random()*8))*.01;
+          p.born=tick;
+        }
       }
-      if (!smoke.length) return false;
-      for (const puff of smoke) {
-        const {travel,width,light}=stormPuff(puff.age++,puff.size,puff.speed);
-        const p=puff.start;
-        fx.sprite(TEX.smoke,[.8,.8,1],p.x+puff.dx*travel,p.y+puff.dy*travel,p.z+puff.dz*travel,width,width,0,light);
+      for(let i=0;i<count;i++) {
+        const p=particles[i], age=tick-p.born;
+        if(age>=life) continue;
+        sample(age,p.size,p.speed,state);
+        const {travel,width,light}=state;
+        fx.sprite(TEX.smoke,tint,p.x+p.dx*travel,p.y+p.dy*travel,p.z+p.dz*travel,width,width,0,light);
       }
-      if (smoke[0].age>=10) smoke.shift();
       return true;
     },
   });
 }
 
+const venomCloud:Step=(at,c)=>smokeTrail(c.scene,at,(_,out)=>out.copyFrom(at),'poison');
+const wave=powerWave(undefined,{
+  reach:waveReach,
+  trail(c,feet,dx,dz) {
+    smokeTrail(c.scene,feet,(n,out)=>out.set(feet.x+dx*n*.6,feet.y,feet.z+dz*n*.6),'wave');
+  },
+});
+
 const twister=(desktop:boolean):Step=>dw2AtAttackTime((_at,c)=>{
   const start=entityPos(c.caster,0,new Vector3()), dir=facing(c), born=fxNow();
-  const path:PointSource=out=>{
-    const d=ageTicks(fxNow()-born)*.1;
+  const onTick:SmokePath=(tick,out)=>{
+    const d=tick*.1;
     out.set(start.x+dir.x*d,0,start.z+dir.z*d);
     out.y=groundAt(out.x,out.z,start.y);
     return out;
   };
+  const path:PointSource=out=>{onTick(ageTicks(fxNow()-born),out);return out;};
   const aim:PointSource=out=>{path(out);out.y+=.8;return out;};
   const p=path(new Vector3());
   effects.spawn('model',c.scene,p,heroSkillEffect({model:MODEL.storm,blendMesh:0,scale:.9,seconds:ticks(59),
     // The double-sided funnel overlaps itself in the additive browser pass.
     // Keep the texture visible under the lightning. Never tint the smoke or bolts.
     colour:desktop?[.4,.4,.4]:RGBS.white,follow:path,yaw:-entityYaw(c.caster),fadeTail:10/59,uvStart:stormPhase(0),uvScroll:.1},c.caster));
-  if (desktop) nativeStorm(path,c.scene,p);
+  if (desktop) smokeTrail(c.scene,p,onTick,'storm');
   else effects.spawn('particles',c.scene,p,{recipe:stormSmoke,rate:25,seconds:ticks(59),follow:path});
   lighting.skillSpot(c.scene,8,'storm',lightFollow(path));
   dw2Sfx('Sound/sTornado',p);
@@ -194,6 +224,10 @@ const iceStorm=dw2AtAttackTime(iceStormTrail((shard,count,c,chips,fire)=>{
 }));
 
 export function installPcSpells(desktop: boolean) {
+  if(desktop) {
+    SKILL_VISUALS[1]={...SKILL_VISUALS[1],impact:poisonCloud(undefined,venomCloud)};
+    SKILL_VISUALS[11]={...SKILL_VISUALS[11],impact:wave};
+  }
   SKILL_VISUALS[14]={...SKILL_VISUALS[14],area:inferno};
   SKILL_VISUALS[39]={...SKILL_VISUALS[39],area:iceStorm};
   SKILL_VISUALS[5] = {...SKILL_VISUALS[5],area:flame,enhanced:SKILL_VISUALS[5]?.enhanced ?? {area:SKILL_VISUALS[5]?.area}};

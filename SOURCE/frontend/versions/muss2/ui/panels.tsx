@@ -1,3 +1,6 @@
+import { Merchant } from '@/modules/npc_shop';
+import { Economy } from '@/modules/economy/economy';
+import { setGameViewInset } from '@/controllers/camera';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { useLayoutEffect,useRef } from 'react';
@@ -17,7 +20,7 @@ import { JEWELS, VIP_PLANS } from '../features/state';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { CombatPad } from './combat_pad';
 import { BossBoards, Stone } from './stone';
-import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex, snapCssPixel } from './layout';
+import { pcPane, boardScale, calendarRows, choiceTile, resetY, portraitIndex, snapCssPixel, pcRightColumns, portraitScale } from './layout';
 import './style.less';
 import './stone.less';
 import './pc_windows.less';
@@ -48,7 +51,7 @@ const Portrait = observer(() => {
   const cls = portraitIndex(Hero.charClass, touch);
   return <div className={'muss2-portrait' + (f.compact ? ' compact' : '')} onPointerDown={e => e.stopPropagation()}>
     <Atlas x={f.compact ? 688 : 0} y={0} sw={f.compact ? 272 : 680} sh={288} width={f.compact ? 136 : 340} height={144} />
-    <Atlas x={192 * cls} y={368} sw={192} sh={192} width={90} height={90} style={{ left: 13, top: 14 }} />
+    <Atlas x={192 * cls} y={368} sw={192} sh={192} width={90} height={90} style={touch ? {left:13,top:14} : {left:"var(--face-x,13px)",top:"var(--face-y,14px)"}} />
     {!f.compact && <><span className="hero-name">{Hero.name} {f.star?.rank ? `| ${stars(f.star.rank)}` : ''}</span>
       <span className="hero-level">Level: {Hero.level}</span><span className="hero-reset">Reset: {nativeCharacter.resets}</span>
       <Fps /><span className="hero-ping">MS: {NetStats.roundTripMs === null ? '--' : Math.round(NetStats.roundTripMs)}</span></>}
@@ -181,6 +184,14 @@ export const NativeHud = observer(() => {
   const ref=useRef<HTMLDivElement>(null);
   const factor=MuWindows.hudScale;
   const {width}=useUiViewport();
+  const portrait = touch ? 1 : portraitScale(factor, f.compact);
+  const inset = touch ? 0 : pcRightColumns(MuWindows.isOpen('inventory'),MuWindows.isOpen('character_info'),
+    !!Merchant.npcShop || Economy.vaultOpen || Economy.mixOpen || Economy.tradeOpen || Economy.myShopOpen);
+  useLayoutEffect(()=>{
+    if (touch) return;
+    setGameViewInset(inset);
+    return ()=>setGameViewInset(0);
+  },[touch,inset]);
   const bar=MuWindows.scaleOf('bottom-bar');
   useLayoutEffect(()=>{
     if(touch) return;
@@ -192,14 +203,17 @@ export const NativeHud = observer(() => {
       hud.style.setProperty('--frame-offset',(snapCssPixel(edge,ratio)-edge)+'px');
       hud.style.setProperty('--hud-left',snapCssPixel(8,ratio)+'px');
       hud.style.setProperty('--hud-top',snapCssPixel(17,ratio)+'px');
+      hud.style.setProperty('--pc-portrait-scale',String(portrait));
+      hud.style.setProperty('--face-x',snapCssPixel(13*portrait,ratio)/portrait+'px');
+      hud.style.setProperty('--face-y',snapCssPixel(14*portrait,ratio)/portrait+'px');
     };
     align();
     window.addEventListener('resize',align);
     return ()=>{
       window.removeEventListener('resize',align);
-      for(const key of ['--frame-offset','--hud-left','--hud-top']) hud.style.removeProperty(key);
+      for(const key of ['--frame-offset','--hud-left','--hud-top','--face-x','--face-y','--pc-portrait-scale']) hud.style.removeProperty(key);
     };
-  },[touch,width,bar]);
+  },[touch,width,bar,portrait]);
   useLayoutEffect(()=>{
     const hud=ref.current?.closest<HTMLElement>('.hud');
     hud?.style.setProperty('--v56-scale',String(factor));

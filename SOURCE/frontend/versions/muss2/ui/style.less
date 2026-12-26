@@ -249,6 +249,10 @@
     }
     &[data-layout="pc"] .muss2-portrait {
       top:var(--hud-top,17px); left:var(--hud-left,8px);
+      transform:scale(var(--pc-portrait-scale,1));
+      .hud-fold { left:315px; top:4px; width:18px; height:21px; padding:0; }
+      &.compact .hud-fold { left:116px; top:13px; }
+      .hero-level, .hero-reset, .hero-fps, .hero-ping { overflow:hidden; text-overflow:ellipsis; }
     }
     .native-shortcuts { transform-origin:right bottom; transform:scale(var(--v56-dock,1)); bottom:calc(68px * var(--v56-scale,1)); }
     .spell-preview { transform:translateX(-50%) scale(min(1,var(--v56-scale,1))); transform-origin:top center; }

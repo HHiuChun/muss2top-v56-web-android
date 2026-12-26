@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client PC và Web PC 0.25.0
+# Muss2.top V56 · Client PC và Web PC 0.26.0
 
-[**Bản thử 0.25.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.25.0) · **muss2v250001**
+[**Bản thử 0.26.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.26.0) · **muss2v260001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.24.0 | [Gói cập nhật · 24.2 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CAP_NHAT_TU_0_24.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CAP_NHAT_TU_0_24.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.23 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 902 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.25.0/MUSS2TOP_WEB_PC_V56_0_25_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.25.0 | [Gói cập nhật · 34.7 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CAP_NHAT_TU_0_25.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CAP_NHAT_TU_0_25.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.24 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 932 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.26.0/MUSS2TOP_WEB_PC_V56_0_26_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Web PC 0.25 hiệu chỉnh góc nhìn và tỷ lệ nhân vật trong game theo thông số V56. Màn hình mật độ điểm ảnh cao có bộ đệm 3D lớn hơn. Khung chân dung và thanh công cụ căn theo điểm ảnh. Ảnh tên bản đồ giữ vùng gốc 166 × 90.
+Bản 0.26 giữ chiều cao khung chân dung khi gập, căn tâm cảnh theo các bảng nhân vật và hành trang, chỉnh nhịp ánh sáng Classic 25 Hz và chuyển động khói của Poison, Power Wave và Twister.
 
-Đã chỉnh ánh sáng Energy Ball và Ice, hiệu ứng Twister và nhịp sáng của các skill dùng bốn mức sáng gốc. Xem [hướng dẫn thử 32 skill ngoại tuyến](DOC_CAP_NHAT.txt) và KIEM_TRA/0_25 trong ZIP. Các tùy chọn thu phóng đã lưu có thể ảnh hưởng hình ảnh. Đã thử đăng nhập và đăng ký đến bước nhập thông tin trên Sub PK, chưa sử dụng tài khoản thật.
+[Hướng dẫn thử 116 skill và cập nhật](DOC_CAP_NHAT.txt). Xem ảnh và kết quả trong KIEM_TRA/0_26 của gói tải. Đã thử đến màn hình đăng nhập và đăng ký Sub PK. Dev cần nghiệm thu bằng nhân vật thật. Chưa đối chiếu từng khung hình với V56 trên Windows.
 
 ## Đăng ký và thử chung với PC
 

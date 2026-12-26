@@ -55,3 +55,11 @@ are for offline previews only. The selection scene uses its own class scales.
 The desktop profile reads the boom, height backoff, angle and field of view from the supplied CGMCameraWorld and MoveMainCamera defaults. The main view uses 432 of 480 logical lines. The camera maps this rectangle onto the full drawing buffer, preserving the area behind the HUD. Existing saved field-of-view and rendering preferences still apply. Additional display samples stop at 2x or 3840 by 2160 pixels. The original HUD and map title are positioned independently of the 3D render scale.
 
 pc_lighting.ts follows the 25 Hz light samples in MoveEffect. Energy Ball uses its remaining lifetime. Ice uses the native negative ground contribution. Twister emits one smoke puff per tick, braking it to 40 percent of its previous speed. The funnel intensity of 0.4 is a browser compensation for overlapping additive faces. The mobile profile retains its former lighting, projection, controls and preview pages.
+
+## Desktop V56 0.26
+
+In desktop Classic, each timed skill light takes its envelope sample at 25 Hz.
+Flickering projectile lights end with the source. Poison, Power Wave and
+Twister share a fixed ring of smoke cards per cast. The wave mesh, light
+and smoke advance by 60 cm per tick. Smoke outlives the emitter. Other
+profiles continue to use their existing effects.

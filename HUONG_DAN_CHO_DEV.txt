@@ -1,7 +1,7 @@
-﻿Muss2.top 0.25.0 (muss2v250001)
+﻿Muss2.top 0.26.0 (muss2v260001)
 Xem DOC_CAP_NHAT.txt để triển khai và kiểm tra phần hình ảnh. Hướng dẫn gốc tiếp theo vẫn áp dụng.
 
-MUSS2.TOP | HƯỚNG DẪN BÀN GIAO WEB PC 0.25.0
+MUSS2.TOP | HƯỚNG DẪN BÀN GIAO WEB PC 0.26.0
 
 1. Kiểm tra trước khi cấu hình
 Mở PowerShell trong thư mục vừa giải nén. Dùng đường dẫn ngắn. Chạy
@@ -10,7 +10,7 @@ Mở PowerShell trong thư mục vừa giải nén. Dùng đường dẫn ngắn
 Ở cửa sổ PowerShell thứ hai chạy
   .\KIEM_TRA_2012R2.ps1 -CheckRunning
   Invoke-RestMethod http://127.0.0.1:57080/build.json
-Mã bản mong đợi là muss2v250001. Kiểm tra toàn bộ mất vài phút, thực hiện trước khi sửa cấu hình hoặc chuẩn bị mã nguồn. Có thể dùng CHAY_WEB.cmd thay cho lệnh chạy PowerShell. Nếu cổng đã bận, chọn cùng một giá trị -Port cho các script, ví dụ 57081 và dùng URL tương ứng.
+Mã bản mong đợi là muss2v260001. Kiểm tra toàn bộ mất vài phút, thực hiện trước khi sửa cấu hình hoặc chuẩn bị mã nguồn. Có thể dùng CHAY_WEB.cmd thay cho lệnh chạy PowerShell. Nếu cổng đã bận, chọn cùng một giá trị -Port cho các script, ví dụ 57081 và dùng URL tương ứng.
 
 2. Kiến trúc
 Trình duyệt lấy trang và tài nguyên từ gateway. WebSocket chuyển yêu cầu đến ConnectServer và GameServer được cho phép trong muss2.web.config.json. Cấu hình gốc trỏ đến 160.30.161.189, ConnectServer 44405, cổng game 55901 và 55902. Sub PK có mã 20. Đây là danh sách đích cho phép, không chứng minh từng kênh đang mở. Không kết nối từ trình duyệt tới SQL. Không cần nhập chuỗi kết nối SQL, không chạy các tệp mẫu hoặc migration của dự án nền.

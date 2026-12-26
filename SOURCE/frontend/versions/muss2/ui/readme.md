@@ -83,3 +83,13 @@ still starts in town.
 ## Web PC 0.21
 
 PC signup keeps the shared login screen and replaces its optional registration action. The three native fields and 213x188 frame follow RegisterWin.cpp. Sign-up is online only, on HTTPS or a secure local context. A success fills the ID only. Do not log or persist signup fields.
+
+## Desktop V56 0.26
+
+The desktop portrait swaps its 340 and 136 pixel frames at the same
+height and retains the user's scale preference. The inventory and stats
+panels reserve their side columns through the projection, keeping picking,
+model size and effects aligned. The offline skill bar includes the player
+skill rows from all seven classes and the shared set. Use fxpreview=1 and
+optionally skill=215 to open the corresponding page. The bar calls only
+the visual steps. Some steps need a valid target, summon or equipment.

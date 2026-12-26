@@ -8,26 +8,40 @@ export const energyStrength = (seconds: number) => Math.max(0, 20 - tickAt(secon
 
 export function nativeLight(recipe: LightRecipe, random = Math.random): LightRecipe {
   const f = recipe.flicker;
-  if (!f || recipe.intensityAt || f.min !== .7 || f.max !== 1 || f.steps !== 4) return recipe;
+  if (!f || recipe.intensityAt || recipe.pulse) {
+    return recipe.seconds || recipe.attack || recipe.release ? { ...recipe, sampleHz:25 } : recipe;
+  }
+  // AddTerrainLight applies the final sample at full strength before removal.
+  const step = (f.max - f.min) / Math.max(1, f.steps - 1);
   let tick = -1, value = 1;
-  return { ...recipe, flicker: undefined, intensityAt: seconds => {
+  return { ...recipe, sampleHz:25, release:0, flicker: undefined, intensityAt: seconds => {
     const now = tickAt(seconds);
     if (tick !== now) {
       tick = now;
-      value = (7 + Math.floor(random() * 4)) * .1;
+      value = f.min + Math.floor(random() * f.steps) * step;
     }
     return value;
   }};
 }
 
 // ZzzEffectParticle.cpp:1242-1248,5353-5359. One 64px smoke card, ten ticks.
-export function stormPuff(age: number, scale: number, velocity: number) {
-  return {
-    travel: velocity * (1 - .4 ** (age + 1)) / .6,
-    width: .64 * (scale + .1 * (age + 1)),
-    light: (10 - age) / 8,
-  };
+const travel = Array.from({length:50},(_,i)=>(1 - .4 ** (i+1)) / .6);
+export function stormPuff(age:number, scale:number, velocity:number, out={travel:0,width:0,light:0}) {
+  out.travel = velocity * travel[age];
+  out.width = .64 * (scale + .1 * (age + 1));
+  out.light = (10 - age) / 8;
+  return out;
 }
+
+// ZzzEffectParticle.cpp:1268-1278,5385-5389.
+export function poisonPuff(age:number, scale:number, velocity:number, out={travel:0,width:0,light:0}) {
+  out.travel = velocity * travel[age];
+  out.width = .64 * (scale + .05 * (age+1));
+  out.light = (50-age) / 50;
+  return out;
+}
+
+export const waveReach = (seconds:number) => Math.min(20,tickAt(seconds)) * .6;
 
 export function installDesktopLighting() {
   configureClassicSkillLight(nativeLight);

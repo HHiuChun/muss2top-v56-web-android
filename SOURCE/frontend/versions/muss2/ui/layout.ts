@@ -58,6 +58,15 @@ export function snapCssPixel(offset: number, ratio: number): number {
   return Math.round(offset * ratio) / ratio;
 }
 
+// V56 noria_hud_hd.c:219-223. Folding swaps the atlas crop, not the face size.
+// The rest of the interface still observes the player's compact UI preference.
+export const portraitScale = (factor:number, compact:boolean) =>
+  Math.min(1.25, factor / (compact ? .85 : 1));
+
+// GetScreenWidth, ZzzInventory.cpp:8524-8632.
+export const pcRightColumns = (bag:boolean, stats:boolean, pair:boolean) =>
+  (pair || (bag && stats) ? 380 : bag || stats ? 190 : 0) / 640;
+
 export function screenFactor(width:number,height:number):number {
   return Math.max(.7,Math.min(1,width/960,height/540));
 }

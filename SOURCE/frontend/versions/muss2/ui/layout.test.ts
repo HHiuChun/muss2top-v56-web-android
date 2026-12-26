@@ -49,6 +49,22 @@ it('fits BimNewUIVIP and BimNewUIRanking within the viewport',()=>{
   expect(pcPane('vip',320,240).scale*250).toBeLessThanOrEqual(310);
 });
 
+import { portraitScale, pcRightColumns } from './layout';
+it('retains the same 90 px face in both native frames at each preference',()=>{
+  for(const scale of [.8,1,1.25]){
+    expect(portraitScale(scale,false)).toBeCloseTo(scale);
+    expect(portraitScale(scale*.85,true)).toBeCloseTo(scale);
+  }
+});
+it('reserves 190 of 640 per side panel without counting the same slot twice',()=>{
+  expect(pcRightColumns(false,false,false)).toBe(0);
+  expect(pcRightColumns(true,false,false)).toBe(190/640);
+  expect(pcRightColumns(false,true,false)).toBe(190/640);
+  expect(pcRightColumns(true,true,false)).toBe(380/640);
+  expect(pcRightColumns(true,false,true)).toBe(380/640);
+  expect(pcRightColumns(true,true,true)).toBe(380/640);
+});
+
 import { screenFactor } from './layout';
 it('reduces a short or narrow playfield uniformly, keeping the screen edges usable',()=>{
  expect(screenFactor(1280,720)).toBe(1);

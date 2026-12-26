@@ -1,7 +1,28 @@
 import { it, expect } from 'vitest';
 import { nativeData } from '../data';
-import { nativeLight, energyStrength, stormPuff } from './pc_lighting';
+import { poisonPuff, waveReach, nativeLight, energyStrength, stormPuff } from './pc_lighting';
 import { pcSpells, ringWeight, glowWeight, ageTicks, arcSteps } from './pc_fx';
+
+it('uses all fifty poison samples, keeping the first and last frame in the native bounds',()=>{
+ const start=poisonPuff(0,.8,.4), end=poisonPuff(49,.8,.4);
+ expect(start.width).toBeCloseTo(.64*.85);
+ expect(end.width).toBeCloseTo(.64*3.3);
+ expect(start.light).toBe(1);
+ expect(end.light).toBeCloseTo(.02);
+ expect(end.travel).toBeCloseTo(2/3);
+ expect(poisonPuff(1,.8,.4).travel-start.travel).toBeCloseTo(.16);
+});
+it('locks every Power Wave sample to the mesh and caps it at 20 * 60 cm',()=>{
+ expect([0,.02,.04,.03999,.4,.8,.99].map(waveReach)).toEqual([0,0,.6,0,6,12,12]);
+});
+it('holds all classic luminosity palettes at 25 Hz and does not fade twice',()=>{
+ const light=nativeLight({color:[1,1,1],range:2,seconds:1.6,release:.2,flicker:{min:.4,max:.7,steps:4}},()=>.99);
+ expect(light.release).toBe(0);
+ expect(light.intensityAt?.(.019)).toBeCloseTo(.7);
+ const timed=nativeLight({color:[1,1,1],range:2,seconds:.4,release:.4});
+ expect(timed.sampleHz).toBe(25);
+ expect(timed.release).toBe(.4);
+});
 
 it('follows the 20 lifetime samples of the native Energy Ball, including the last live tick',()=>{
  for(let i=0;i<=20;i++) expect(energyStrength(i/25)).toBeCloseTo((20-i)*.2);
