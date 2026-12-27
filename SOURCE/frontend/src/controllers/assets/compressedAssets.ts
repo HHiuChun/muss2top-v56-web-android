@@ -3,6 +3,7 @@
  * fallback to the plain file on every read. See assets/readme.md.
  */
 
+import { desktopEntry, desktopUrl, readDesktop } from './desktopBytes';
 import { liteFailed, liteUrl } from './liteAssets';
 
 /** Written beside every compressible asset by `tools/compressAssets.ts`. */
@@ -191,6 +192,12 @@ export async function fetchAsset(
     }
   }
 
+  const entry = desktopEntry(url);
+  if (entry) {
+    const bytes = await readDesktop(entry);
+    if (bytes) return { bytes, fromSidecar: true };
+    return { bytes: await plainBytes(url), fromSidecar: false };
+  }
   const packed = await fromSidecar(url);
 
   return packed
@@ -210,6 +217,9 @@ export async function fetchAssetBytes(url: string): Promise<Uint8Array> {
 export async function prefetchAsset(url: string): Promise<void> {
   const lite = liteUrl(url);
   if (lite) return void (await fetch(lite).then(res => res.body?.cancel(), () => {}));
+
+  const entry = desktopEntry(url);
+  if (entry) return void (await fetch(desktopUrl(entry)).then(res => res.body?.cancel(), () => {}));
 
   const sidecar =
     CAN_UNPACK && enabled && isCompressedAsset(url) && !!answered && (await answered) && enabled;

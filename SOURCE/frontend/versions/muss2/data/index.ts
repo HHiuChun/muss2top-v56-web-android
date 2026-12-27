@@ -4,6 +4,7 @@ import { FULL_TILES } from '../../shared/maps/recipes';
 import {season6Data} from '../../season6/data';
 import { isMobileDevice } from '@/controllers/interface/mobile';
 import {nativeAssets,nativeAssetPaths} from './assets';
+import desktopFiles from './desktopFiles.json';
 import samplers from './effect_samplers.json';
 
 // LoadData.cpp:119-126. The converter marks OZT layers BLEND except for
@@ -30,6 +31,7 @@ export const nativeData:VersionData={...season6Data,
     ...Object.fromEntries(['1/newui_menu_red','1/newui_menu_blue','1/newui_menu_AG','2/newui_menu_SD','2/newui_exbar','2/newui_menu_phucloi']
       .map(name=>'partCharge1/Look-'+name+'.OZJ').map(path=>[path,path])),
   },
+  desktopFiles: isMobileDevice() ? undefined : desktopFiles,
   desktopView: isMobileDevice() ? undefined : {
     moveTable: 'Local/Eng/MoveReq_eng.bmd',
     distance:1000, backoff:100, tilt:48.5, fov:35, sceneHeight:432/480, maxRatio:2, mapTitleTop:220/480,

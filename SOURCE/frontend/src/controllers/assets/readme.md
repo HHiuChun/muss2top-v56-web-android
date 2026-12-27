@@ -1,5 +1,12 @@
 # assets
 
+A desktop profile may install a digest index before the first terrain prefetch.
+Run node tools/muss2/desktopAssets.mjs dist /path/to/client-reference/Data after building.
+The original files stay in place. Only exact local paths qualify. An absent
+decoder or secure context, ?nogz, a rejected download or a size or SHA-256 mismatch
+selects the original. The player rig shares exact linear source key objects across
+tracks in one container. Babylon playback targets and arrays are separate.
+
 Model preparation records the original GLB alpha mode as `metadata.sourceAlpha` before
 texture-script brightness changes it. Explicit native lit replacement passes use that
 source alpha mode without inheriting an additive texture-script material.

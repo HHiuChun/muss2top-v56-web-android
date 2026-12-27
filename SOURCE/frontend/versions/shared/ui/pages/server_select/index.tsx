@@ -158,7 +158,10 @@ const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
     <div className="servers-page">
       <div className="server-sel-win" style={{ width: WIN_WIDTH, height: WIN_HEIGHT }}>
         {Session.connectionLost && (
-          <div className="servers-notice">{t('servers.connectionLost')}</div>
+          <div className="servers-notice" style={Session.lossDetails ? { top: 'max(8px, calc(50% - 44vh))', pointerEvents: 'none' } : undefined}>
+            {t('servers.connectionLost')}
+            {Session.lossDetails && <div style={{ fontSize: 11, color: '#ffe7ae' }}>{Session.lossDetails}</div>}
+          </div>
         )}
         {groups.length === 0 ? (
           <div className="servers-loading">{t('servers.loading')}</div>

@@ -1,4 +1,5 @@
 // Public API of the assets controller: code outside this folder imports from here.
+export { installDesktopFiles } from './desktopBytes';
 export { evictUnusedContainers, loadGLTF } from './modelLoader';
 export { prefetchItemIcons } from './itemIconPack';
 export { localisedNpcName } from './mu/npcNameFile';

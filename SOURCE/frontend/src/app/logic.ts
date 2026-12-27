@@ -90,6 +90,8 @@ import { summonDisplayName } from '../modules/scope/objects';
 import { PingPacket } from '@versions/shared/packets/ClientToServerPackets';
 
 import { Hero } from '../modules/hero';
+import { installDesktopFiles } from '../controllers/assets';
+import { sessionClock } from '../controllers/net';
 import { liveDue } from './backgroundTick';
 import { attackSpeedOf,magicSpeedOf } from '../modules/hero/characterStats';
 import { Session } from '../modules/session';
@@ -127,6 +129,7 @@ onNpcNamesChanged(() => {
 
 // The names are wanted from the first monster on screen, not from the first
 // time a quest window or a language change asks for them.
+if (gameVersion.data.desktopFiles) installDesktopFiles(gameVersion.data.desktopFiles);
 void loadNpcNames();
 
 /**
@@ -140,7 +143,11 @@ const PING_INTERVAL_MS = 5000;
 let lastPing=-Infinity;
 // The background worker and the timer share one deadline. No catch-up burst on resume.
 export function pumpSession(now:number) {
-  if (AppState.uiState !== UIState.World || !Session.gsSocket || Session.transferringMap) return;
+  if (!Session.gsSocket || Session.transferringMap) return;
+  // The server starts the logged-in timer before a character appears.
+  const page = AppState.uiState;
+  if (page !== UIState.World && !((page === UIState.Characters || page === UIState.LoadingWorld)
+      && sessionClock.accepted(Session.gsSocket))) return;
   if (gameVersion.protocol.livePacket && !liveDue(now,lastPing)) return;
   lastPing=now;
   const tick=Math.floor(now) >>> 0;

@@ -2,6 +2,7 @@ import { asciiBytes, type GameVersion } from '@/version/contract';
 import { gameVersion as season6 } from '../season6';
 import { eventEntry } from './features/adventure';
 import { nativeLoginPacket, nativeLivePacket } from './features/login';
+import { isMobileDevice } from '@/controllers/interface/mobile';
 import { nativeData } from './data';
 
 export * as packets from './packets';
@@ -17,6 +18,7 @@ export const gameVersion: GameVersion = {
   serialBytes: asciiBytes('MuKiUCT6'.padEnd(16, '\0')),
   protocol: { ...season6.protocol, eventEntry, questDialogSelection: true, serverPushesQuestList: true, loginPacket: nativeLoginPacket, loginPasswordFieldSize: 20, serverChangeAuthenticationSize: 72,
     extraTalkTargets: [567, 580],
+    integrityRequest: isMobileDevice() ? undefined : (code, size) => code === 3 && (size === 5 || size === 6),
     livePacket: nativeLivePacket, serverSelectionOnInterruption:true, nativeMoveList: true,
     // MoveReq uses gate 1 for both Aida rows. Use Data/Move/Move.xml only for preview.
     previewMoveGates: { 23: 119, 24: 140 },

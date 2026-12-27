@@ -54,6 +54,8 @@ export interface VersionProtocol {
   loginPacket?(fields: LoginPacketFields): DataView;
   /** Native keep-alive with the live character's physical and magical rates. */
   livePacket?(tick:number, attack:number, magic:number): DataView;
+  /** Observe the timing of client integrity requests without storing their content. */
+  readonly integrityRequest?: (code: number, size: number) => boolean;
   readonly serverSelectionOnInterruption?: boolean;
   readonly nativeMoveList?: boolean;
   /** Offline destinations for move rows with placeholder gates in the client file. */
@@ -90,6 +92,7 @@ export type LoginPacketFields = { username: Uint8Array; password: Uint8Array; ve
 export interface VersionData {
   /** Alternate UI textures drawn with the original linear sampling. */
   readonly linearInterfaceSheets?: Readonly<Record<string,string>>;
+  readonly desktopFiles?: Readonly<Record<string, { size: number; sha: string }>>;
   /** Optional desktop camera calibration and drawing-buffer density cap. */
   readonly desktopView?: {
     readonly distance: number;

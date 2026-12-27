@@ -1,3 +1,4 @@
+import { sessionClock } from "../sessionClock";
 import { EventBus } from "@/core/eventBus";
 import { ConnectServerPackets, ServerToClientPackets } from "../packets";
 import { SimpleModulusDecryptor, SimpleModulusKeys } from "../encryption";
@@ -192,6 +193,8 @@ export function createSocket({ wsAddress, tcpIP, tcpPort }: Options) {
           ? packet.getUint8(1)
           : (packet.getUint8(1) << 8) | packet.getUint8(2);
 
+      const check = gameVersion.protocol.integrityRequest;
+      if (check) sessionClock.received(socket, check(packetCode, decodedLength));
       const packetsByCode = packetsCacheByCode[packetCode] ?? [];
 
       const pDef =
@@ -266,6 +269,7 @@ export function createSocket({ wsAddress, tcpIP, tcpPort }: Options) {
 
   socket.addEventListener("close", (event) => {
     console.log(`${LOG_PREFIX}closed:`, event);
+    sessionClock.closed(socket, event.code);
     EventBus.emit('wsClosed', { socket });
   });
 

@@ -1,0 +1,82 @@
+{
+  "game-assets-muss2/player/player.glb": {
+    "size": 10817592,
+    "sha": "f5a47874fe784209400801e091336e5f06b0661bc6f52fb91232a8f99058d1bd"
+  },
+  "data/world1/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "e91a3c9588116d5e0e2f5073b1b124cc4839a95ac2eaf14453cc38397d1ad72b"
+  },
+  "data/world11/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "6d30fce11f845a1ef6cb598f87f092aca6711f0a33450f2a1d2a37bac9897275"
+  },
+  "data/world2/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "c805e1536df259f53736f12cc6acc662634063dca99fb1084d3ac33af28e4830"
+  },
+  "data/world3/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "ed32dcc31545468a81c5aaeaf63ee36fb62130af8b0a2c260adcec8a6717bca9"
+  },
+  "data/world32/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "778f2b8917d92eb5c9803d1f44ef7458ac14dbc841621457060c2a0c38072ec0"
+  },
+  "data/world34/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "0f9935f5ca522e32f90e979ed70d71e27a887ab282c62a8fec436e3648a822b6"
+  },
+  "data/world35/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "e97f9acf934ca7bc12ad7cceb160af0d00528075165d6ebe56a40dba864f76e6"
+  },
+  "data/world38/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "3bae5e601fb21a868182f3e38caf58881b564039467a4011e461924e6f092cda"
+  },
+  "data/world39/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "d84d9f4346ceedba63361e589d14398e2e7f265ed36cab03056b1ff64b6f3e7d"
+  },
+  "data/world4/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "c8297ded98fee40c57b5a8858784572fba7931a14005058f03c1a54bda439116"
+  },
+  "data/world42/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "11ae10677f600dead347148372806c93b07b875f9d7e66bbac24b48f0fd042bd"
+  },
+  "data/world5/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "fb3e7811a940f2c78288074f5939db4fdc8c4980931ab404f2fd94a0320cb8ab"
+  },
+  "data/world52/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "3ebbe9443c6bcf5a8c55aaed5c3b2cb96065e5e1122001c9c04846338cf3612b"
+  },
+  "data/world57/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "24795fb3bc3f197bd876510cec95b27399b85928ba77a08920ab7a6671b29321"
+  },
+  "data/world58/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "a871201b9d8a942d601c252b85c4e7b88a69625a26b0c02091cbaff335bd726b"
+  },
+  "data/world7/mini_map.ozt": {
+    "size": 1048624,
+    "sha": "cf9d0252c38af4221d1aa8aa76473e1dcbfd0a02b230809a9a5af10931206862"
+  },
+  "data/world8/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "0a3a3f6c94ef84352e2d08b62a9644eb5653a466c860400eb592f5646417de61"
+  },
+  "data/world9/mini_map.ozt": {
+    "size": 4194352,
+    "sha": "3ce40cc6cd38fcf206cdc831b7824a623995e51eb9fc1ec6dca0f73d43aef64e"
+  },
+  "data/world92/mini_map.ozt": {
+    "size": 1049119,
+    "sha": "272b44bd85c32a37afcd06db416f4459ee3d80808e4c3b5c74dc78639e3e4c96"
+  }
+}

@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client Windows và Web PC 0.34.0
+# Muss2.top V56 · Client Windows và Web PC 0.35.0
 
-[**Bản thử 0.34.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.34.0) · **muss2v340001**
+[**Bản thử 0.35.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.35.0) · **muss2v350001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.33.0 | [Gói cập nhật · 23.2 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CAP_NHAT_TU_0_33.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CAP_NHAT_TU_0_33.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.32 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1023 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.34.0/MUSS2TOP_WEB_PC_V56_0_34_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.34.0 | [Gói cập nhật · 42.6 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CAP_NHAT_TU_0_34.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CAP_NHAT_TU_0_34.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.33 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1062 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Nhấn **M** trong game để mở bảng di chuyển. Bản 0.34.0 dùng 27 dòng theo client, cuộn xuống để chọn bốn điểm còn lại. Nếu mạng chậm, đợi thông báo tải danh sách. Chỉ bấm **Thử lại** khi web báo lỗi tải. Các biểu tượng kỹ năng và buff trên Web PC dùng ảnh Look-2 của client V56.
+Web PC tải bản nén của mô hình người chơi và 19 bản đồ nhỏ. Trình duyệt đối chiếu SHA-256 sau khi giải nén và có thể dùng lại tệp gốc. Các hoạt ảnh dùng chung phần dữ liệu trùng khớp. Giữ nguyên giao diện Web Mobi.
 
-Xem [hướng dẫn](DOC_CAP_NHAT.txt) và ảnh trong KIEM_TRA/0_34. Đã đi qua 31 điểm ngoại tuyến và kiểm tra màn hình đăng nhập Sub PK. Dev cần xác nhận di chuyển, phí Zen và thời gian treo khi chơi bằng tài khoản thật trên VPS.
+Nếu bị ngắt, ghi giờ rớt và dòng GS hoặc WS bên dưới thông báo. Xem [hướng dẫn](DOC_CAP_NHAT.txt) và KIEM_TRA/0_35 trong ZIP để đối chiếu nhật ký trên VPS. Đã thử đến màn hình đăng nhập Sub PK. Chưa xác nhận hết lỗi sau khi vào nhân vật trên server thật.
 
 ## Đăng ký và thử chung với PC
 

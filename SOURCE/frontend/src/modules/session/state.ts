@@ -2,6 +2,7 @@ import { action, makeObservable, observable, runInAction } from 'mobx';
 import { t } from '@/i18n';
 import {
   NetStats,
+  sessionClock,
   SimpleModulusEncryptor,
   SimpleModulusKeys,
   Xor32Encryptor,
@@ -88,6 +89,11 @@ export const Session = new (class {
    * list reads it to show the notice.
    */
   connectionLost = false;
+  lossDetails = '';
+
+  reportLoss(serverExit: boolean) {
+    this.lossDetails = sessionClock.summary(this.gsSocket, serverExit);
+  }
 
   loginProcessing = false;
 
@@ -155,6 +161,7 @@ export const Session = new (class {
         this.failMapTransfer(gameVersion.protocol.mapTransfer?.timeout ?? t('notify.connectionLost'));
         return;
       }
+      this.reportLoss(false);
       this.gsSocket = undefined;
       this.encryptor = undefined;
       this.cancelLoginRetry();
@@ -271,6 +278,7 @@ export const Session = new (class {
    * fresh one; a token login gets its replacement without asking.
    */
   onLoginAccepted(): void {
+    sessionClock.accept(this.gsSocket);
     this.saveLoginData();
     if (!this.lastLogin.token && this.keepsLoginTokens) this.sendToGS(LoginTokenRequestPacket.createPacket().buffer);
   }
@@ -329,7 +337,11 @@ export const Session = new (class {
       packet = this.encryptor.Encrypt(packet);
     }
 
-    if (this.gsSocket?.readyState === WebSocket.OPEN) this.gsSocket.send(packet);
+    if (this.gsSocket?.readyState === WebSocket.OPEN) {
+      this.gsSocket.send(packet);
+      if (gameVersion.protocol.livePacket && buffer.byteLength >= 3 && buffer.getUint8(2) === 14)
+        sessionClock.sent(this.gsSocket);
+    }
   }
 
   connectToConnectServer() {
@@ -361,6 +373,7 @@ export const Session = new (class {
   connectToGameServer(ip: string, port: number, fallbackHost: string | null = null) {
     runInAction(() => {
       this.connectionLost = false;
+      this.lossDetails = '';
     });
 
     this.lastGameServer = { host: ip, port, fallbackHost };
@@ -372,6 +385,7 @@ export const Session = new (class {
     });
 
     this.gsSocket = socket;
+    if (gameVersion.protocol.integrityRequest) sessionClock.open(socket);
 
     this.encryptor = new SimpleModulusEncryptor();
     this.encryptor.encryptionKeys = SimpleModulusKeys.CreateEncryptionKeys([
@@ -466,6 +480,7 @@ export const Session = new (class {
       return;
     }
     this.transferAccepted = true;
+    sessionClock.accept(this.gsSocket);
   }
 
   acceptMapEntry(): boolean {
@@ -657,6 +672,8 @@ export const Session = new (class {
       username: observable,
       password: observable,
       connectionLost: observable,
+      lossDetails: observable,
+      reportLoss: action,
       loginError: observable,
       loginProcessing: observable,
       rememberLogin: observable,

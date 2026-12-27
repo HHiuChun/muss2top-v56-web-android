@@ -1,5 +1,12 @@
 # net
 
+The opted-in desktop game socket has a weak timing record in sessionClock.ts.
+T is socket age, H is time since the last live send, R since the last decoded frame,
+G the longest completed live interval and C time since a client check request.
+All times are rounded seconds. A dash means no sample. GS means an exit response,
+WS a socket close code. These are observations, never a verdict on the cause.
+The check hook receives only a code and length and never issues a reply.
+
 The network layer: the game socket, packet encryption, the active version's packet set, the
 small side protocols the proxy speaks (band, ping, admin, escrow, chat server) and the net
 readouts. Handlers for packets live in `src/modules/<module>/net.ts`, not here.

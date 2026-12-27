@@ -14,6 +14,7 @@ import {
   type Mesh,
   type Node,
 } from '../render/babylon/exports';
+import { shareRigKeys } from './rigKeys';
 import { BMD } from './bmd';
 
 import {
@@ -694,6 +695,9 @@ function loadContainer(
         if (group.isStarted) group.stop(true);
       }
 
+      if (gameVersion?.data?.desktopFiles && fileName.toLowerCase() === 'player.glb') {
+        shareRigKeys(container.animationGroups.flatMap(g => g.targetedAnimations.map(t => t.animation)));
+      }
       return container;
     })
     .catch(error => {

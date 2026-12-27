@@ -1,5 +1,10 @@
 # session
 
+Opted-in game sockets start their pre-world timer only on login acceptance.
+A handoff blocks live traffic until map entry succeeds. Unexpected exits show
+the timing code documented in controllers/net/readme.md on the server list.
+No account data or message bodies are kept in the timing record.
+
 The connection life cycle: connect server, game server, login, leaving a session, getting back in
 after a dropped socket, and the per-session stats. It owns the connection (`Session`): the sockets,
 the client-to-server encryption, the login fields and the offline flag.

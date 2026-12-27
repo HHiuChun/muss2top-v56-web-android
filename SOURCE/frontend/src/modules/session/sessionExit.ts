@@ -146,6 +146,7 @@ export const SessionExit = new (class _SessionExit {
     });
 
     if (interrupted) {
+      Session.reportLoss(true);
       Session.connectionLost=true;
       Session.loginProcessing=false;
       this.leave('servers');
