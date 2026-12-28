@@ -1,5 +1,14 @@
 # MUSS2 native features
 
+Web PC uses the optional Sub PK deployment profile in assets/pc-check/server.json.
+The web checksum binds the current request to the checked web entry module.
+The client verifies the entire module digest. The legacy four-byte report is
+a content checksum only. This does not attest Windows files, hardware, or the
+player. A native-only deployment must use its own supported verifier instead.
+Missing or stale policy, a different module, a different server, an unaccepted
+socket or a map transfer cannot start a new response. Late work is discarded.
+No account, identity or transaction is resent.
+
 The wire codecs follow the supplied V56 `star_client_wire.h`, ResetRules quote extension,
 `CustomPacketData.h` and native `CustomBuyVip.txt`. All state changes remain on the game
 server. The browser never edits jewel balances, VIP status or reset results optimistically.

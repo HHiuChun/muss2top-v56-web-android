@@ -257,9 +257,14 @@ export class Muss2RegistrationPacket extends ShortPacket {
   static readonly SubCode = 0x12;
   static readonly Length = 5;
 }
-const desktopPackets=isMobileDevice()?[]:[Muss2RegistrationPacket,DesktopF332,DesktopF333,DesktopBF00,DesktopBF01,DesktopBF02,DesktopBF03,DesktopBF04,DesktopBF06,DesktopBF07,DesktopBF08,DesktopBF09,DesktopF702,DesktopF704,DesktopF706,DesktopF807,DesktopFFF6,DesktopFB60];
+export class Muss2ClientCheckPacket extends ShortPacket {
+  static readonly Name = 'Muss2ClientCheck';
+  static readonly Code = 3;
+  static readonly Length = 6;
+}
+const desktopPackets=isMobileDevice()?[]:[Muss2ClientCheckPacket,Muss2RegistrationPacket,DesktopF332,DesktopF333,DesktopBF00,DesktopBF01,DesktopBF02,DesktopBF03,DesktopBF04,DesktopBF06,DesktopBF07,DesktopBF08,DesktopBF09,DesktopF702,DesktopF704,DesktopF706,DesktopF807,DesktopFFF6,DesktopFB60];
 export const ServerToClientPackets = [...desktopPackets,...base.filter(p=>
-  !desktopPackets.some(d=>d.Code===Number(p.Code)&&'SubCode' in p&&d.SubCode===Number(p.SubCode)) && p.Name!=='StoreItemList' && !nativeCodes.has(p.Code) &&
+  !desktopPackets.some(d=>d.Code===Number(p.Code)&&'SubCode' in p&&'SubCode' in d&&d.SubCode===Number(p.SubCode)) && p.Name!=='StoreItemList' && !nativeCodes.has(p.Code) &&
   !(p.Code===185 && 'SubCode' in p && [3,5].includes(Number(p.SubCode))) &&
   !(p.Code===191 && 'SubCode' in p && [11,12,13].includes(Number(p.SubCode)))),
   Muss2TeleportPacket, Muss2Viewport, Service48, Service178, Service179, Service180, Service181, Service182, Service183, Service187, Service185_3, Service185_5, Service191_11, Service191_12, Service191_13,

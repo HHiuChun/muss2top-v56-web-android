@@ -1,5 +1,9 @@
 # MUSS2 packet additions
 
+Web PC recognizes the six-byte V56 client check request on its game socket.
+The handler validates the complete request before passing it to the web profile.
+The mobile packet set does not register this addition.
+
 Adds the exact V56 Star, Boss and Calendar F3:E2 sizes, FC:69 ResetRules quote,
 native custom reply code 35 and extended character information/calculation frames.
 The base Season 6 lists and their handlers remain intact. Financial requests are emitted by

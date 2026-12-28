@@ -7,6 +7,7 @@ class Clock {
   gap?: number;
   check?: number;
   code?: number;
+  result?: 'pending' | 'blocked' | 'sent';
 }
 const clocks = new WeakMap<WebSocket, Clock>();
 
@@ -33,6 +34,10 @@ export const sessionClock = {
     if (c.heartbeat !== undefined) c.gap = Math.max(c.gap ?? 0, now - c.heartbeat);
     c.heartbeat = now;
   },
+  checkResult(socket: WebSocket, result: 'pending' | 'blocked' | 'sent') {
+    const c = clocks.get(socket);
+    if (c) c.result = result;
+  },
   closed(socket: WebSocket, code: number) {
     const c = clocks.get(socket);
     if (c) c.code = code;
@@ -43,6 +48,7 @@ export const sessionClock = {
     const seconds = (n?: number) => n === undefined ? '-' : Math.round(n / 1000);
     const age = (at?: number) => seconds(at === undefined ? undefined : now - at);
     return [serverExit ? 'GS' : 'WS' + (c.code ?? '-'), 'T' + age(c.start), 'H' + age(c.heartbeat),
-      'R' + age(c.rx), 'G' + seconds(c.gap), 'C' + age(c.check)].join(' ');
+      'R' + age(c.rx), 'G' + seconds(c.gap), 'C' + age(c.check)].join(' ') +
+      (c.result ? ' K' + ({ pending: '?', blocked: '!', sent: '+' }[c.result]) : '');
   },
 };

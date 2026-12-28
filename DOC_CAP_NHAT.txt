@@ -1,32 +1,38 @@
-﻿Muss2.top | Web PC 0.35.0 | muss2v350001
+﻿Muss2.top | Web PC 0.36.0 | muss2v360001
 
-Gói cập nhật dành cho 0.34.0. Nếu cài mới hoặc đang dùng 0.33 trở về trước, tải bộ đầy đủ 0.35.0.
+1. Phạm vi
 
-1. Kiểm tra Web PC
+Gói cập nhật dùng cho cả 0.34.0 và 0.35.0. Bản cũ hơn hoặc cài mới cần bộ đầy đủ. Không thay GameServer, DataServer, SQL, APK hay client Windows. Web Mobi không đăng ký chức năng kiểm tra mới.
 
-Mở /choi.html?mobile=0. Kiểm tra /build.json ghi muss2v350001. Thử chọn nhân vật, chuyển bản đồ bằng phím M, mở minimap và chơi ở Sub PK ít nhất 10 phút. Đối chiếu thao tác, nhân vật, kỹ năng, ánh sáng và HUD với V56. Kiểm tra thêm khi đổi tab và chuyển cửa sổ. Không tự gửi lại giao dịch khi mất kết nối.
+Trong mã GameServer bàn giao, sau khi lấy dữ liệu nhân vật, Sub gửi yêu cầu kiểm tra client và mở bộ đếm CheckSumTime. Nếu thiếu phản hồi hơn 60 giây có thể mất phiên dù web vẫn gửi tín hiệu duy trì. 0.36 bổ sung phản hồi kiểm tra nội dung Web PC theo cấu hình riêng của trang triển khai. Web chỉ nhận yêu cầu trên đúng kết nối Sub PK đã đăng nhập. Kết quả đến muộn sau khi đổi phiên bị bỏ qua. Không gửi lại giao dịch hoặc thông tin đăng nhập.
 
-Trên HTTPS hoặc localhost, trình duyệt hỗ trợ sẽ tải các tệp pc-*.bin trong /assets/. 20 bản nén gồm một mô hình người chơi và 19 bản đồ nhỏ. Cần phục vụ .bin dưới dạng application/octet-stream, không chuyển hướng sang HTML. Chạy lại bản dựng từ mã nguồn thì sau khi build, từ SOURCE/frontend chạy lệnh sau với hai đường dẫn tương ứng. Giữ nguyên tệp gốc.
-node tools/muss2/desktopAssets.mjs <dist> <client-reference/Data>
+Trang thử dùng cấu hình Sub PK cục bộ, chưa đối chiếu được cấu hình đang chạy trên VPS. Khi máy chủ yêu cầu kiểm tra tệp Windows, không triển khai tính năng này. Giữ nguyên chính sách và dùng bộ xác thực được chủ máy chủ hỗ trợ. Web không cung cấp bằng chứng về tệp Windows, phần cứng hay danh tính. SHA-256 đối chiếu toàn bộ tệp đầu vào của web với bản phát hành. Báo cáo gửi lên là giá trị kiểm tra nội dung Web PC gắn với yêu cầu. GameServer tham chiếu ở chế độ cho phép không xác thực toàn bộ SHA-256. Không dùng cơ chế này thay cho kiểm soát bảo mật máy chủ.
 
-Có thể thêm &nogz vào URL game để so sánh với bản gốc. KIEM_TRA/0_35/performance.json là số đo Edge ngoại tuyến khi mở mới, cùng tuyến 3 bản đồ. Bộ nhớ là heap JavaScript sau thu gom rác, không phải RAM tổng hay VRAM. Lưu lượng thực tế phụ thuộc cache và máy chủ. Gói cài đặt có thêm tệp nén để duy trì khả năng dùng lại tệp gốc.
+2. Cài đặt trên VPS
 
-2. Cài đặt và quay lui
+Đối chiếu SHA-256 ZIP. Chuẩn bị một bản web riêng để thử trước khi chuyển lưu lượng. Với gói cập nhật, tạo bản sao của phiên bản hiện tại, thay toàn bộ dist\assets bằng thư mục tương ứng trong gói, cập nhật dist\index.html và dist\build.json. Chép SOURCE\frontend vào cây mã phát triển để đồng bộ công cụ và mã nguồn. Giữ cấu hình riêng, runtime, client-reference và ghi công Ctrl+F8. Chỉ công khai web qua trình chạy và proxy. Không cho truy cập thư mục chứa mã nguồn, tệp cấu hình GameServer, công cụ hoặc toàn bộ gói ZIP.
 
-Đối chiếu SHA-256. Giữ nguyên bản đang dùng để có thể quay lui. Tạo bản sao của web 0.34.0 ở thư mục triển khai riêng. Trong bản sao, thay thư mục dist\assets bằng thư mục tương ứng trong ZIP và cập nhật dist\index.html cùng dist\build.json. Chép SOURCE\frontend vào dự án phát triển để đồng bộ mã. Giữ nguyên cấu hình riêng, tài nguyên, client-reference, runtime và phần ghi công Ctrl+F8. Không đưa thư mục nguồn hoặc toàn bộ gói ZIP vào web root.
-Kiểm tra /build.json hiển thị muss2v350001 và làm mới cache trang. Thử cả mobile=1 và mobile=0 trước khi chuyển lưu lượng. Khi cần quay lui, trỏ lại bản cũ và làm mới cache HTML. Không thay đổi APK, cơ sở dữ liệu, GameServer hay DataServer.
+Hồ sơ kích hoạt chỉ dùng tại đúng nơi triển khai nên ZIP không kèm hồ sơ của trang thử. Từ thư mục gói đã giải nén, mở PowerShell. Đặt $Dist thành đường dẫn đến thư mục dist của bản mới và $Common thành đường dẫn tới GameServerInfo - Common.dat thực tế của Sub PK đang chạy. Đối chiếu đúng đường dẫn cùng dev quản trị. Chạy lệnh sau cho bản phát hành này.
 
-3. Chẩn đoán khi phiên đang chơi bị ngắt
+& '.\SOURCE\frontend\tools\muss2\InstallWebPcProfile.ps1' -Dist $Dist -GameServerCommon $Common -ExpectedModuleSha256 'b9e2bbf36610afd8aa0887a9664a4c167bd411ea03a9c8b94f92fabdc6cd7272'
 
-Khi xảy ra lỗi, lưu giờ kèm múi giờ và dòng chữ nhỏ dưới thông báo. Không gửi ID, mật khẩu, IP, nhật ký thô hoặc gói tin. GS nghĩa là web nhận được yêu cầu thoát trong game. WS và số là mã đóng WebSocket, ví dụ WS1011. Một mã riêng lẻ không xác định được máy chủ nào gây lỗi.
+Công cụ đọc cấu hình tại chỗ, xác nhận chính sách Sub PK và đối chiếu tệp assets/index-Cpes0Rvu.js. Nếu tương thích, công cụ ghi dist\assets\pc-check\server.json. Không ghi thông tin đăng nhập, đường dẫn nội bộ hoặc nội dung tệp cấu hình máy chủ vào hồ sơ công khai. Nếu công cụ dừng, không chuyển lưu lượng. Kiểm tra phiên bản, đúng Sub, đường dẫn và liên hệ dev. Không hạ mức kiểm tra máy chủ để cài. Không sao chép server.json giữa các địa điểm hoặc tái sử dụng sau khi thay cấu hình hay đổi bản dựng. Khi đổi chính sách máy chủ, cần triển khai lại từ bản sạch.
 
-Các số tính bằng giây. T là thời gian từ khi tạo kết nối đến Sub. H là thời gian từ lúc web gửi tín hiệu duy trì cuối cùng. R là thời gian từ gói cuối đã đọc. G là khoảng cách lớn nhất giữa hai tín hiệu đã gửi. C là thời gian từ yêu cầu kiểm tra client gần nhất. Dấu gạch ngang nghĩa là chưa ghi nhận. H nhỏ không chứng minh GameServer đã nhận và chấp nhận gói.
+Cấu hình IIS để đường dẫn /assets/pc-check/server.json trả JSON và luôn lấy đúng bản đang chạy. Làm mới cache trang, JSON và tệp JS. Bảo đảm HTTPS, WebSocket và /build.json trả về muss2v360001. Thử /choi.html?mobile=0 và /choi.html?mobile=1. Khi cần quay lui, chuyển lại nguyên bản cũ và làm mới cache. Không trộn hai phiên bản.
 
-Trên VPS, dev đối chiếu giờ đó trong log GameServer Sub PK và IIS/ARR. Có thể dùng PowerShell đọc một tệp log GameServer bằng lệnh sau từ thư mục chứa gói đã giải nén.
-& .\KIEM_TRA\0_35\DocKetNoi.ps1 -LogFile 'duong-dan-toi-tep-log'
-Công cụ chỉ in thời gian, nhóm lỗi và số dòng trên máy đọc. Có thể có nhiều người chơi cùng thời điểm. Kiểm tra đúng phiên tại chỗ. Không có dòng phù hợp cũng không loại trừ lỗi.
+3. Nghiệm thu sau khi vào nhân vật
 
-CheckTimeout là CheckSumTime Error. Đối chiếu khi có C gần 60 giây và GS. Nguồn GameServer bàn giao có kiểm tra riêng sau khi vào nhân vật, độc lập với tín hiệu duy trì. Client Windows có xử lý kiểm tra, trình duyệt chưa có cơ chế xác thực tương đương. Nếu đúng lỗi, dev cần tích hợp xác thực phiên web được máy chủ hỗ trợ. Không giả lập kết quả kiểm tra hoặc tắt bảo vệ.
-CheckRejected là kết quả kiểm tra bị từ chối. NoLiveResponse chỉ mốc không nhận tín hiệu hợp lệ sau đăng nhập. BeforeLogin là chờ trước đăng nhập. Với LatencyCheck hoặc SpeedCheck hãy kiểm tra độ trễ, thời gian và chỉ số thật trong đúng bản server. Nếu chỉ thấy WS, đối chiếu thêm log relay, IIS và đường truyền.
+Dev đăng nhập Sub PK trên Web PC với tài khoản được phép, đi lại, dùng kỹ năng, chuyển bản đồ bằng M, treo ít nhất 10 phút, rồi thử đổi tab. Đối chiếu giờ có múi giờ và log của chính phiên trên GameServer, IIS và relay. Thử lại sau khi đăng xuất rồi vào nhân vật khác. Không gửi thông tin tài khoản hay toàn bộ log lên mạng.
 
-Kiểm tra thật dừng ở màn hình đăng nhập, không dùng tài khoản. Kiểm tra qua mốc ba phút là mô phỏng. Chưa xác nhận nguyên nhân trên VPS hoặc đã hết lỗi trong game. Không thay cơ chế bảo vệ, không tự đăng nhập hoặc tự lặp giao dịch.
+Nếu mất kết nối, ghi giờ và dòng GS hoặc WS bên dưới thông báo. GS nghĩa là nhận lệnh thoát, WS kèm số là mã đóng của WebSocket. K+ nghĩa là web đã gửi, chưa xác nhận server đã nhận. K! nghĩa là kiểm tra tại trang không thành công. Kiểm tra đúng phiên bản JS, HTTPS, hồ sơ tại nơi cài và dữ liệu cache. K? nghĩa là khi ngắt vẫn đang chờ. Không có K có thể do chưa nhận được yêu cầu phù hợp.
+
+Các số tính bằng giây. T là thời gian từ lúc tạo phiên Sub, H là thời gian từ lần gửi tín hiệu duy trì gần nhất, R từ gói cuối đã đọc, G là khoảng cách lớn nhất giữa hai tín hiệu đã gửi, C là thời gian từ yêu cầu kiểm tra gần nhất. Dấu gạch ngang là chưa có mẫu. Để trống màn hình đăng nhập khoảng 90 giây là tình huống khác với đang chơi.
+
+Để lọc một tệp log cục bộ, từ thư mục gói chạy lệnh sau khi đặt $LogFile thành đường dẫn log của đúng Sub.
+& '.\KIEM_TRA\0_36\DocKetNoi.ps1' -LogFile $LogFile
+
+CheckTimeout ứng với CheckSumTime Error. CheckRejected là kết quả kiểm tra bị từ chối. NoLiveResponse liên quan đến tín hiệu duy trì. Đối chiếu cả giới hạn độ trễ và tốc độ nếu có LatencyCheck hoặc SpeedCheck. Công cụ chỉ in loại lỗi, giờ và số dòng. Không có dòng khớp chưa đủ để loại trừ nguyên nhân.
+
+4. Bằng chứng
+
+Xem KIEM_TRA\0_36. Trình duyệt dùng kết nối mô phỏng trong hơn 4 phút. Hàm xử lý GameServer cục bộ nhận dữ liệu từ bản thử trình duyệt và được kiểm tra bằng đồng hồ mô phỏng 10 phút. Phiên thật dừng ở ô mật khẩu. Chưa nghiệm thu trong game bằng tài khoản thật hoặc xác nhận chính sách máy chủ đang chạy. Không kết luận mọi trường hợp rớt sau 2 đến 3 phút đều do CheckSumTime.

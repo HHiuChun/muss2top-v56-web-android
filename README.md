@@ -1,6 +1,6 @@
-# Muss2.top V56 · Client Windows và Web PC 0.35.0
+# Muss2.top V56 · Client Windows và Web PC 0.36.0
 
-[**Bản thử 0.35.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.35.0) · **muss2v350001**
+[**Bản thử 0.36.0**](https://github.com/HHiuChun/muss2top-v56-web-android/releases/tag/v0.36.0) · **muss2v360001**
 
 ## Client PC Windows V56
 
@@ -12,12 +12,12 @@ Giải nén toàn bộ ZIP vào thư mục mới, mở **VaoGame.exe** rồi ch�
 
 | Web đang chạy | Tải về | Cách dùng |
 | --- | --- | --- |
-| 0.34.0 | [Gói cập nhật · 42.6 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CAP_NHAT_TU_0_34.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CAP_NHAT_TU_0_34.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
-| 0.33 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1062 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.35.0/MUSS2TOP_WEB_PC_V56_0_35_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
+| 0.34.0 hoặc 0.35.0 | [Gói cập nhật · 42.6 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.36.0/MUSS2TOP_WEB_PC_V56_0_36_CAP_NHAT_TU_0_34_0_35.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.36.0/MUSS2TOP_WEB_PC_V56_0_36_CAP_NHAT_TU_0_34_0_35.zip.sha256) | [Cập nhật và quay lui](DOC_CAP_NHAT.txt) |
+| 0.33 hoặc cũ hơn, cài mới | [Bộ đầy đủ Windows x64 · 1070 MB](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.36.0/MUSS2TOP_WEB_PC_V56_0_36_CHO_DEV.zip) · [SHA-256](https://github.com/HHiuChun/muss2top-v56-web-android/releases/download/v0.36.0/MUSS2TOP_WEB_PC_V56_0_36_CHO_DEV.zip.sha256) | [Cài đặt bộ đầy đủ](DOC_TRUOC_CHO_DEV.txt) |
 
-Web PC tải bản nén của mô hình người chơi và 19 bản đồ nhỏ. Trình duyệt đối chiếu SHA-256 sau khi giải nén và có thể dùng lại tệp gốc. Các hoạt ảnh dùng chung phần dữ liệu trùng khớp. Giữ nguyên giao diện Web Mobi.
+**Dev cần đọc** [hướng dẫn cập nhật](DOC_CAP_NHAT.txt) trước khi triển khai. Khi Sub PK cho phép kiểm tra nội dung Web PC, dùng công cụ đi kèm để lập cấu hình riêng tại nơi cài. Bản ZIP không kèm cấu hình kích hoạt của trang thử.
 
-Nếu bị ngắt, ghi giờ rớt và dòng GS hoặc WS bên dưới thông báo. Xem [hướng dẫn](DOC_CAP_NHAT.txt) và KIEM_TRA/0_35 trong ZIP để đối chiếu nhật ký trên VPS. Đã thử đến màn hình đăng nhập Sub PK. Chưa xác nhận hết lỗi sau khi vào nhân vật trên server thật.
+Web PC kiểm tra nội dung mô-đun và phản hồi yêu cầu của đúng phiên. Web Mobi giữ nguyên. Đã kiểm tra với mã GameServer cục bộ và mô phỏng trong trình duyệt. Cần nghiệm thu sau khi vào nhân vật trên VPS.
 
 ## Đăng ký và thử chung với PC
 

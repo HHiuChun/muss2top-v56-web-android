@@ -21,7 +21,8 @@ import { DesktopServices } from './desktop_services';
 import { validTradeFrame } from './desktop_frames';
 import { CloseNpcRequestPacket } from '../../shared/packets/ClientToServerPackets';
 import { ItemSerializer } from '@/controllers/item_rules';
-import { packetSocket } from '@/controllers/net';
+import { packetSocket, sessionClock } from '@/controllers/net';
+import { WebCheck, isCheck } from './web_check';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { Ecs } from '@/ecs/current';
 import { ObjectHitPacket, ObjectHitExtendedPacket, ExperienceGainedExtendedPacket, CharacterStatIncreaseResponsePacket, CharacterCreationSuccessfulPacket } from '../../shared/packets/ServerToClientPackets';
@@ -115,6 +116,18 @@ export function installNativeFeatures() {
   if (installed) return;
   installed = true;
   if(!isMobileDevice()){
+    const check = new WebCheck();
+    EventBus.on('Muss2ClientCheck', p => {
+      const socket = packetSocket(p);
+      if (!socket || !isCheck(p)) return;
+      const valid = () => source(p) && !Session.transferringMap && sessionClock.accepted(socket)
+        && Session.lastGameServer?.host === '160.30.161.189' && Session.lastGameServer.port === 55901;
+      if (!valid()) return;
+      sessionClock.checkResult(socket,'pending');
+      void check.receive(socket,p,valid,reply => Session.sendToGS(reply)).then(result => {
+        if (result !== 'stale' && valid()) sessionClock.checkResult(socket,result);
+      });
+    });
     installTradeProfile({
       accept:(p,head,open)=>current(p)&&validTradeFrame(p,head,open),
       // Trade.cpp:478 and ItemManager.cpp:2449 reject early confirms.

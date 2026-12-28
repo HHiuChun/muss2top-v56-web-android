@@ -1,5 +1,9 @@
 # net
 
+K? means a web module check is pending, K! that the local check could not
+complete, and K+ that the client submitted its report. Only the server can
+confirm receipt and acceptance.
+
 The opted-in desktop game socket has a weak timing record in sessionClock.ts.
 T is socket age, H is time since the last live send, R since the last decoded frame,
 G the longest completed live interval and C time since a client check request.

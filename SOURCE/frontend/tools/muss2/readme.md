@@ -1,5 +1,12 @@
 # MUSS2.TOP browser adaptation
 
+InstallWebPcProfile.ps1 is for a fresh Web PC staging folder. It checks the
+owner's actual Sub PK policy and the entry module against a known release hash.
+The optional web profile is separate from the native Windows client verifier.
+A required native verifier, missing settings or any mismatch stops installation.
+Keep server checks intact. Only a public, build-specific manifest is written.
+Repeat the policy check on every server change. Do not copy policies between sites.
+
 The browser renderer is the licensed OpenMu-Client-Babylon engine. Its project credits remain
 unchanged and reachable with Ctrl+F8. MUSS2's Windows client remains the reference for assets
 and server behavior. No Windows executable or DLL runs inside the browser.
